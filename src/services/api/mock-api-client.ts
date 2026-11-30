@@ -1016,12 +1016,13 @@ function syncGoalOccurrenceTask(
       owned.add(task.id);
       taskIdsByUser.set(ownerId, owned);
     }
-    task.title = (occurrence.snapshotNextAction ?? occurrence.snapshotMinimumActionText).slice(
-      0,
-      255,
-    );
+    task.title = (
+      occurrence.snapshotNextAction ??
+      occurrence.snapshotMinimumActionText ??
+      occurrence.snapshotStandardActionText
+    ).slice(0, 255);
     task.description =
-      `기본: ${occurrence.snapshotStandardActionText}\n최소: ${occurrence.snapshotMinimumActionText}`.slice(
+      `기본: ${occurrence.snapshotStandardActionText}\n최소: ${occurrence.snapshotMinimumActionText ?? '미설정'}`.slice(
         0,
         255,
       );

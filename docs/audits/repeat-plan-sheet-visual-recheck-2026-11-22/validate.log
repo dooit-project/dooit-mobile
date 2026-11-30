@@ -1,0 +1,28 @@
+
+> dooit-mobile@1.0.0 validate
+> npm run typecheck && npm run lint && npm run format:check && npm run docs:check && npm run check:release-static && npm test
+
+
+> dooit-mobile@1.0.0 typecheck
+> tsc --noEmit
+
+
+> dooit-mobile@1.0.0 lint
+> expo lint --max-warnings=0
+
+
+> dooit-mobile@1.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+[warn] docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/00-current-state.json
+[warn] docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/01-normal-390-layout.json
+[warn] docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/01-normal-390-state.json
+[warn] docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/02-normal-320-layout.json
+[warn] docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/03-normal-430-layout.json
+[warn] docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/04-normal-short-layout.json
+[warn] docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/05-create-discard-state.json
+[warn] docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/06-create-discard-repeat-state.json
+[warn] docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/07-create-discard-stable-state.json
+[warn] docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/08-create-focus-settled-state.json
+[warn] Code style issues found in 10 files. Run Prettier with --write to fix.

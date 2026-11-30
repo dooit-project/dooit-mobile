@@ -1,0 +1,224 @@
+{
+  "capturedAt": "2026-11-21T16:21:59.470Z",
+  "documentWidth": 390,
+  "route": "/plan",
+  "rows": [
+    {
+      "alignment": "text-block",
+      "bounds": {
+        "height": 26.5,
+        "width": 145.609375,
+        "x": 38,
+        "y": 319.046875
+      },
+      "icons": [
+        {
+          "height": 26.5,
+          "width": 24,
+          "x": 38,
+          "y": 319.046875
+        }
+      ],
+      "name": "button:0",
+      "text": {
+        "height": 24,
+        "width": 113.609375,
+        "x": 70,
+        "y": 320.296875
+      },
+      "titleLine": null
+    },
+    {
+      "alignment": "text-block",
+      "bounds": {
+        "height": 26.5,
+        "width": 155.5078125,
+        "x": 38,
+        "y": 660.546875
+      },
+      "icons": [
+        {
+          "height": 26.5,
+          "width": 24,
+          "x": 38,
+          "y": 660.546875
+        }
+      ],
+      "name": "button:1",
+      "text": {
+        "height": 24,
+        "width": 123.5078125,
+        "x": 70,
+        "y": 661.796875
+      },
+      "titleLine": null
+    }
+  ],
+  "schemaVersion": 1,
+  "targets": [
+    {
+      "bounds": {
+        "height": 44,
+        "width": 46.2109375,
+        "x": 323.7890625,
+        "y": 157.046875
+      },
+      "minimum": 44,
+      "name": "control:0"
+    },
+    {
+      "bounds": {
+        "height": 66,
+        "width": 350,
+        "x": 20,
+        "y": 231.046875
+      },
+      "minimum": 44,
+      "name": "control:1"
+    },
+    {
+      "bounds": {
+        "height": 45.5,
+        "width": 350,
+        "x": 20,
+        "y": 309.046875
+      },
+      "minimum": 44,
+      "name": "control:2"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 77,
+        "x": 20,
+        "y": 430.546875
+      },
+      "minimum": 44,
+      "name": "control:3"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 77,
+        "x": 105,
+        "y": 430.546875
+      },
+      "minimum": 44,
+      "name": "control:4"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 77,
+        "x": 190,
+        "y": 430.546875
+      },
+      "minimum": 44,
+      "name": "control:5"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 77,
+        "x": 275,
+        "y": 430.546875
+      },
+      "minimum": 44,
+      "name": "control:6"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 77,
+        "x": 20,
+        "y": 482.546875
+      },
+      "minimum": 44,
+      "name": "control:7"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 77,
+        "x": 105,
+        "y": 482.546875
+      },
+      "minimum": 44,
+      "name": "control:8"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 77,
+        "x": 190,
+        "y": 482.546875
+      },
+      "minimum": 44,
+      "name": "control:9"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 350,
+        "x": 20,
+        "y": 538.546875
+      },
+      "minimum": 44,
+      "name": "control:10"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 350,
+        "x": 20,
+        "y": 594.546875
+      },
+      "minimum": 44,
+      "name": "control:11"
+    },
+    {
+      "bounds": {
+        "height": 45.5,
+        "width": 350,
+        "x": 20,
+        "y": 650.546875
+      },
+      "minimum": 44,
+      "name": "control:12"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 350,
+        "x": 20,
+        "y": 708.046875
+      },
+      "minimum": 44,
+      "name": "control:13"
+    },
+    {
+      "bounds": {
+        "height": 48,
+        "width": 350,
+        "x": 20,
+        "y": 792.046875
+      },
+      "minimum": 44,
+      "name": "control:14"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 350,
+        "x": 20,
+        "y": 784
+      },
+      "minimum": 44,
+      "name": "control:15"
+    }
+  ],
+  "viewport": {
+    "height": 844,
+    "width": 390
+  }
+}

@@ -1,3 +1,59 @@
+# 최신 Design QA — 기존 구현 커밋 전 확인
+
+2026-11-30 · [검사 결과와 잔여 범위](./docs/qa/repeat-plan-checkpoint-2026-11-30.md)
+
+- 모바일714개 및 출시 정적 검사 통과. validate는 코드·형식·링크 이후 대표 캡처40일 경과로 종료했다.
+- 디자인 컨셉·밀도는 아래 보정 필요 판정을 유지한다. 다음 단계는 기존 선택2의 보정 시안을 먼저 보여주는 것이다. 실제 앱 디자인은 아직 바꾸지 않았다.
+
+final result: 기능 구현 커밋 전 검사 완료, 디자인 보정 필요
+
+---
+
+# 이전 Design QA — 작성 시트의 기존 컨셉 대조
+
+2026-11-24 · [이번 실제 dark/light 대조](./docs/audits/repeat-plan-theme-cohesion-2026-11-24/README.md)
+
+- 기존 흰 바탕/파란 강조와 시스템 dark의 차이, light에서도 남는 제목/목표색·속성 행 정렬·시트 빈 공간을 확인했다. 앞선 기능 검토 pass는 유지하지만 이를 컨셉 일치 승인으로 확장했던 판단을 정정한다.
+- 제품 코드는 바꾸지 않았다. 다음은 기존 선택2의 보정 시안을 먼저 보여주는 단계이며 새 오늘 실행 UI 구현으로 넘어가지 않는다. native/OS 키보드/다른 폭은 이번에 재검증하지 않았다.
+
+final result: 기존 디자인 컨셉 일치 보정 필요, 실제 390 Web 비교 완료
+
+---
+
+# 이전 Design QA — 선택2 독립 시각·기능 검토 완료
+
+2026-11-22 · [최종 결과·계약·후속 범위](./docs/integration/OPTIONAL_MINIMUM_ACTION_2026-11-22.md)
+
+- [독립 시각 재검토](./docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/README.md)에서 닫은 뒤 앱 조작/초점 복귀, 하단 저장, 인접 ARIA 오류의 필수3건 해소를 확인했다. 새 기하14개와 관련35개 통과. 표식0행인 마지막 옵션 측정1개는 불완전/실패로 별도 기록했다.
+- [독립 기능 검토](./docs/audits/repeat-plan-sheet-functional-review-2026-11-22/README.md)에서 최소 실천 없는 생성·기존 값 저장 재조회·취소·공유 모달과 관련35개/경계15개가 통과했다. 전체714개는 수정 구현자의 실행 근거다.
+- 최신 validate는 코드·형식·링크 통과 뒤 기존 대표 screenshot32일 만료에서 종료한다. 아래 당시 감사 산출물6개 형식 오류는 원본 보존 후 정리됐다. 요일 취소 후 일시적 오류 안내 P3, native/OS키보드/light/실서버·배포 미확인은 남는다.
+
+final result: 명시한 mock Web 범위 독립 검토 pass, 미커밋·미푸시·미배포
+
+---
+
+# 이전 Design QA — 선택2 필수 발견 수정 자체 검증
+
+2026-11-22 · [필수3건의 수정·실제 재검증](./docs/audits/repeat-plan-sheet-fix-2026-11-22/README.md)
+
+- 공유 inert 소유권으로 신규/기존 수정 버리기4회 뒤 root 해제·호출 위치 초점 복귀를 확인했다. CTA는 하단 footer에 두고 필드 오류와 설명의 aria 연결·스크롤을320/390/430 및 짧은 높이에서 검사했다. Task 상세/선택 메뉴/미저장 확인도 재검증했다.
+- 전체 Jest714개와 코드 검사는 통과했다. validate의 기존 독립 감사 문서6개 포맷 실패, 별도 docs:check의 기존 canonical screenshot32일 만료를 기록했고 과거 원본은 보존했다. native/OS 키보드/운영은 미검증이다.
+
+final result: 수정 자체 검증 완료, 독립 재검토 대기
+
+---
+
+# 최신 Design QA — 선택2 작성 시트 자체 감사
+
+2026-11-22 · [실제 캡처·DOM·검증 한계](./docs/audits/repeat-plan-creation-sheet-2026-11-22/README.md)
+
+- Orca mock Web320/390/430 및 짧은 높이에서 선택2의 작성·설정·오류·취소·기존 수정을 실제 확인하고 새 DOM 기하 검사를 통과했다. 기본 브라우저 host 장애에 따른 fallback과 mobile emulation 한계는 감사에 기록했다.
+- 자동 코드 검사는 통과했으며 필수 validate의 기존 대표 screenshot32일 경과 실패를 구분했다. native/OS 키보드/운영 API 및 독립 검토는 완료하지 않았다.
+
+final result: 자체 Web 검사 완료, 독립 검토 대기
+
+---
+
 # 최신 Design QA — 달력 전체 흐름 재검토
 
 2026-11-02 · [실제 화면·발견 사항](./docs/audits/calendar-flow-recheck-2026-11-02/README.md)

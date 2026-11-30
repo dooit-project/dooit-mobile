@@ -68,7 +68,6 @@ describe('Plan full-content request', () => {
     { standardMinutes: '1.5' },
     { minimumMinutes: '0' },
     { standardMinutes: '1441' },
-    { minimum: ' ' },
   ])('rejects invalid content before saving: %j', (patch) => {
     expect(() =>
       buildGoalPlanRequest(
@@ -78,4 +77,44 @@ describe('Plan full-content request', () => {
       ),
     ).toThrow();
   });
+});
+
+it('creates one action without a minimum and preserves the complete long action', () => {
+  const standard = '긴 행동'.repeat(100);
+  const request = buildGoalPlanRequest({ ...initialGoalPlanValues('2026-11-22'), standard }, 7);
+  expect(request.standardAction.text).toBe(standard);
+  expect(request.name).toBe('반복할 일');
+  expect(request.minimumAction).toBeNull();
+});
+it('clears minimum explicitly but retains all other full replacement fields', () => {
+  const values = initialGoalPlanValues('2026-11-22', original);
+  expect(buildGoalPlanRequest({ ...values, minimum: '' }, 7, original)).toMatchObject({
+    name: original.name,
+    standardAction: original.standardAction,
+    minimumAction: null,
+    schedule: original.schedule,
+    nextAction: original.nextAction,
+  });
+  expect(initialGoalPlanValues('2026-11-22', { ...original, minimumAction: null }).minimum).toBe(
+    '',
+  );
+});
+
+it.each([
+  ['standard', { standard: '' }],
+  ['startDate', { startDate: '2026-02-30' }],
+  ['effectiveFromDate', { effectiveFromDate: '2026-02-30' }],
+  ['days', { days: [] }],
+  ['standardMinutes', { standardMinutes: '1.5' }],
+])('identifies the invalid %s field for its adjacent explanation and focus', (field, patch) => {
+  try {
+    buildGoalPlanRequest(
+      { ...initialGoalPlanValues('2026-11-22', original), ...patch },
+      7,
+      original,
+    );
+    throw new Error('Expected validation failure');
+  } catch (error) {
+    expect(error).toMatchObject({ name: 'GoalPlanValidationError', field });
+  }
 });

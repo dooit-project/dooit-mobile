@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "viewport": {
+    "width": 390,
+    "height": 480
+  },
+  "documentWidth": 390,
+  "rows": [
+    {
+      "name": "summary-0",
+      "alignment": "text-block",
+      "bounds": {
+        "x": 38,
+        "y": -578.1953125,
+        "width": 113.9921875,
+        "height": 26.5
+      },
+      "text": {
+        "x": 70,
+        "y": -576.9453125,
+        "width": 81.9921875,
+        "height": 24
+      },
+      "icons": [
+        {
+          "x": 38,
+          "y": -578.1953125,
+          "width": 24,
+          "height": 26.5
+        }
+      ]
+    },
+    {
+      "name": "summary-1",
+      "alignment": "text-block",
+      "bounds": {
+        "x": 38,
+        "y": -520.6953125,
+        "width": 155.5078125,
+        "height": 26.5
+      },
+      "text": {
+        "x": 70,
+        "y": -519.4453125,
+        "width": 123.5078125,
+        "height": 24
+      },
+      "icons": [
+        {
+          "x": 38,
+          "y": -520.6953125,
+          "width": 24,
+          "height": 26.5
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "name": "닫기",
+      "minimum": 44,
+      "bounds": {
+        "x": 323.7890625,
+        "y": 98.8046875,
+        "width": 46.2109375,
+        "height": 44
+      }
+    },
+    {
+      "name": "할 일",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": -666.1953125,
+        "width": 350,
+        "height": 66
+      }
+    },
+    {
+      "name": "반복   매일  ›",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": -588.1953125,
+        "width": 350,
+        "height": 45.5
+      }
+    },
+    {
+      "name": "시작일   오늘부터  ›",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": -530.6953125,
+        "width": 350,
+        "height": 45.5
+      }
+    },
+    {
+      "name": "추가 설정 · 선택 접기",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": -473.1953125,
+        "width": 350,
+        "height": 44
+      }
+    },
+    {
+      "name": "별도 계획 이름 · 120자 이내",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": -389.1953125,
+        "width": 350,
+        "height": 48
+      }
+    },
+    {
+      "name": "시작할 상황 · 선택",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": -301.1953125,
+        "width": 350,
+        "height": 48
+      }
+    },
+    {
+      "name": "최소 실천 · 선택",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": -213.1953125,
+        "width": 350,
+        "height": 66
+      }
+    },
+    {
+      "name": "평소 분량 · 선택",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": -107.1953125,
+        "width": 350,
+        "height": 48
+      }
+    },
+    {
+      "name": "평소 예상 시간(분) · 선택",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": -19.1953125,
+        "width": 350,
+        "height": 48
+      }
+    },
+    {
+      "name": "작은 버전의 분량 · 선택",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 68.8046875,
+        "width": 350,
+        "height": 48
+      }
+    },
+    {
+      "name": "작은 버전의 예상 시간(분) · 선택",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 156.8046875,
+        "width": 350,
+        "height": 48
+      }
+    },
+    {
+      "name": "다음에 시작할 행동 · 선택",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 244.8046875,
+        "width": 350,
+        "height": 48
+      }
+    },
+    {
+      "name": "수정 적용일",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 332.8046875,
+        "width": 350,
+        "height": 48
+      }
+    },
+    {
+      "name": "잠시 멈추기",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 448.8046875,
+        "width": 84.125,
+        "height": 44
+      }
+    },
+    {
+      "name": "계획 보관",
+      "minimum": 44,
+      "bounds": {
+        "x": 112.125,
+        "y": 448.8046875,
+        "width": 72.015625,
+        "height": 44
+      }
+    },
+    {
+      "name": "변경 저장",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 420,
+        "width": 350,
+        "height": 44
+      }
+    }
+  ],
+  "cta": [
+    {
+      "x": 20,
+      "y": 420,
+      "width": 350,
+      "height": 44
+    }
+  ],
+  "errors": [
+    {
+      "field": "수정 적용일",
+      "invalid": "true",
+      "describedby": "_r_2c_",
+      "input": {
+        "x": 20,
+        "y": 332.8046875,
+        "width": 350,
+        "height": 48
+      },
+      "description": {
+        "x": 20,
+        "y": 388.8046875,
+        "width": 350,
+        "height": 18
+      },
+      "text": "수정 적용일을 올바른 연도·월·일로 입력해 주세요.",
+      "focus": true
+    }
+  ]
+}

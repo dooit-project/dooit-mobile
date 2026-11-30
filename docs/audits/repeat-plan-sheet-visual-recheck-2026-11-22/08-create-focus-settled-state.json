@@ -1,0 +1,11 @@
+{
+  "dialogs": 0,
+  "focus": {
+    "label": "반복 계획 추가",
+    "tag": "BUTTON",
+    "text": "반복 계획 추가"
+  },
+  "height": 844,
+  "rootInert": false,
+  "width": 390
+}

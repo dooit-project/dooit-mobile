@@ -127,7 +127,7 @@ export function createMockGoalOccurrenceStore(deps: Dependencies) {
       snapshotPlanName: plan.name,
       snapshotTriggerText: plan.triggerText,
       snapshotStandardActionText: plan.standardAction.text,
-      snapshotMinimumActionText: plan.minimumAction.text,
+      snapshotMinimumActionText: plan.minimumAction?.text ?? null,
       snapshotNextAction: plan.nextAction,
     };
   }
@@ -200,6 +200,8 @@ export function createMockGoalOccurrenceStore(deps: Dependencies) {
     const variant = request.actionVariant;
     if (variant !== 'STANDARD' && variant !== 'MINIMUM' && variant !== 'UNKNOWN')
       invalid('실천 종류를 확인해 주세요.');
+    if (variant === 'MINIMUM' && record.occurrence.snapshotMinimumActionText == null)
+      invalid('이 회차에는 최소 실천이 없어요.');
     if (typeof request.practicedAt !== 'string') invalid('실천 시각을 확인해 주세요.');
     const zone = text(request.practicedTimeZone, 50) ?? record.occurrence.timeZone;
     try {

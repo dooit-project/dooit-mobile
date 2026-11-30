@@ -1,0 +1,34 @@
+
+> dooit-mobile@1.0.0 validate
+> npm run typecheck && npm run lint && npm run format:check && npm run docs:check && npm run check:release-static && npm test
+
+
+> dooit-mobile@1.0.0 typecheck
+> tsc --noEmit
+
+
+> dooit-mobile@1.0.0 lint
+> expo lint --max-warnings=0
+
+/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/node_modules/expo/node_modules/@expo/cli/build/src/utils/errors.js:130
+    throw error;
+    ^
+
+Error: EPERM: operation not permitted, mkdir '/Users/hyunseung/.expo'
+    at Object.mkdirSync (node:fs:1760:26)
+    at write (/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/node_modules/@expo/json-file/build/JsonFile.js:228:27)
+    at setSync (/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/node_modules/@expo/json-file/build/JsonFile.js:276:12)
+    at JsonFile.set (/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/node_modules/@expo/json-file/build/JsonFile.js:108:16)
+    at getAnonymousId (/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/node_modules/expo/node_modules/@expo/cli/build/src/api/user/UserSettings.js:191:18)
+    at new Telemetry (/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/node_modules/expo/node_modules/@expo/cli/build/src/utils/telemetry/Telemetry.js:30:66)
+    at getTelemetry (/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/node_modules/expo/node_modules/@expo/cli/build/src/utils/telemetry/index.js:43:21)
+    at record (/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/node_modules/expo/node_modules/@expo/cli/build/src/utils/telemetry/index.js:59:29)
+    at recordCommand (/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/node_modules/expo/node_modules/@expo/cli/build/src/utils/telemetry/index.js:66:12)
+    at /Users/hyunseung/IdeaProjects/dooit/dooit-mobile/node_modules/expo/node_modules/@expo/cli/build/bin/cli:274:9 {
+  errno: -1,
+  code: 'EPERM',
+  syscall: 'mkdir',
+  path: '/Users/hyunseung/.expo'
+}
+
+Node.js v26.13.0

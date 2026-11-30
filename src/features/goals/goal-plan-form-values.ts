@@ -37,48 +37,65 @@ export function initialGoalPlanValues(today: string, plan?: GoalPlanResponse): G
     startDate: plan?.schedule.startDate ?? today,
     days: plan ? [...plan.schedule.days] : goalPlanDays.map((day) => day.value),
     standard: plan?.standardAction.text ?? '',
-    minimum: plan?.minimumAction.text ?? '',
+    minimum: plan?.minimumAction?.text ?? '',
     standardAmount: plan?.standardAction.targetAmount ?? '',
-    minimumAmount: plan?.minimumAction.targetAmount ?? '',
+    minimumAmount: plan?.minimumAction?.targetAmount ?? '',
     standardMinutes: plan?.standardAction.estimatedMinutes?.toString() ?? '',
-    minimumMinutes: plan?.minimumAction.estimatedMinutes?.toString() ?? '',
+    minimumMinutes: plan?.minimumAction?.estimatedMinutes?.toString() ?? '',
     nextAction: plan?.nextAction ?? '',
     effectiveFromDate: today,
   };
 }
+export class GoalPlanValidationError extends Error {
+  constructor(
+    public field: keyof GoalPlanValues,
+    message: string,
+  ) {
+    super(message);
+    this.name = 'GoalPlanValidationError';
+  }
+}
+
 export function buildGoalPlanRequest(
   values: GoalPlanValues,
   goalId: number,
   plan?: GoalPlanResponse,
 ): GoalPlanCreateRequest & GoalPlanUpdateRequest {
-  const name = values.name.trim(),
+  const name =
+      values.name.trim() ||
+      (values.standard.trim().length <= 120 ? values.standard.trim() : '반복할 일'),
     standard = values.standard.trim(),
     minimum = values.minimum.trim();
+  function invalid(field: keyof GoalPlanValues, message: string): never {
+    throw new GoalPlanValidationError(field, message);
+  }
+  if (!standard) invalid('standard', '할 일을 입력해 주세요.');
   if (!name || name.length > goalPlanLimits.name)
-    throw new Error('계획 이름을 120자 이내로 입력해 주세요.');
-  if (
-    !isLocalDateString(values.startDate) ||
-    (plan && !isLocalDateString(values.effectiveFromDate))
-  )
-    throw new Error('시작일과 수정 적용일을 올바른 연도·월·일로 입력해 주세요.');
+    invalid('name', '계획 이름을 120자 이내로 입력해 주세요.');
+  if (!isLocalDateString(values.startDate))
+    invalid('startDate', '시작일을 올바른 연도·월·일로 입력해 주세요.');
+  if (plan && !isLocalDateString(values.effectiveFromDate))
+    invalid('effectiveFromDate', '수정 적용일을 올바른 연도·월·일로 입력해 주세요.');
   if (
     !values.days.length ||
     values.days.some((value) => !goalPlanDays.some((day) => day.value === value))
   )
-    throw new Error('반복할 요일을 하나 이상 선택해 주세요.');
-  if (!standard || !minimum || standard.length > 500 || minimum.length > 500)
-    throw new Error('기본 행동과 최소 행동을 각각 500자 이내로 입력해 주세요.');
-  if (
-    values.trigger.length > 200 ||
-    values.nextAction.length > 300 ||
-    values.standardAmount.length > 100 ||
-    values.minimumAmount.length > 100
-  )
-    throw new Error('입력한 문장의 길이를 확인해 주세요.');
-  function minutes(raw: string) {
+    invalid('days', '반복할 요일을 하나 이상 선택해 주세요.');
+  for (const field of ['standard', 'minimum'] as const) {
+    if (values[field].trim().length > 500) invalid(field, '행동을 500자 이내로 입력해 주세요.');
+  }
+  for (const [field, limit] of [
+    ['trigger', 200],
+    ['nextAction', 300],
+    ['standardAmount', 100],
+    ['minimumAmount', 100],
+  ] as const) {
+    if (values[field].length > limit) invalid(field, `문장을 ${limit}자 이내로 입력해 주세요.`);
+  }
+  function minutes(raw: string, field: 'standardMinutes' | 'minimumMinutes') {
     if (!raw.trim()) return null;
     if (!/^\d+$/.test(raw.trim()) || Number(raw) < 1 || Number(raw) > 1440)
-      throw new Error('예상 시간은 1~1440분의 정수로 입력해 주세요.');
+      invalid(field, '예상 시간은 1~1440분의 정수로 입력해 주세요.');
     return Number(raw);
   }
   return {
@@ -94,13 +111,15 @@ export function buildGoalPlanRequest(
     standardAction: {
       text: standard,
       targetAmount: values.standardAmount.trim() || null,
-      estimatedMinutes: minutes(values.standardMinutes),
+      estimatedMinutes: minutes(values.standardMinutes, 'standardMinutes'),
     },
-    minimumAction: {
-      text: minimum,
-      targetAmount: values.minimumAmount.trim() || null,
-      estimatedMinutes: minutes(values.minimumMinutes),
-    },
+    minimumAction: minimum
+      ? {
+          text: minimum,
+          targetAmount: values.minimumAmount.trim() || null,
+          estimatedMinutes: minutes(values.minimumMinutes, 'minimumMinutes'),
+        }
+      : null,
     nextAction: values.nextAction.trim() || null,
     ...(plan ? { effectiveFromDate: values.effectiveFromDate } : {}),
   };

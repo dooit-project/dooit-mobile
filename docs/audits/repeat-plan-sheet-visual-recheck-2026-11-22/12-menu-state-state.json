@@ -1,0 +1,11 @@
+{
+  "dialogs": 0,
+  "focus": {
+    "label": "나의 플래너 메뉴 열기",
+    "tag": "BUTTON",
+    "text": ""
+  },
+  "height": 844,
+  "rootInert": false,
+  "width": 390
+}

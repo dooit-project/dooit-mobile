@@ -1,0 +1,19 @@
+
+> dooit-mobile@1.0.0 validate
+> npm run typecheck && npm run lint && npm run format:check && npm run docs:check && npm run check:release-static && npm test
+
+
+> dooit-mobile@1.0.0 typecheck
+> tsc --noEmit
+
+
+> dooit-mobile@1.0.0 lint
+> expo lint --max-warnings=0
+
+
+> dooit-mobile@1.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+[warn] docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/32-edit-discard-repeat-state.json
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.

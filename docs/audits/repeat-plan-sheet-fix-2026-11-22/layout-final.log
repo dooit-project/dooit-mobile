@@ -1,0 +1,18 @@
+
+> dooit-mobile@1.0.0 check:ui-layout
+> node scripts/check-ui-layout.js docs/audits/repeat-plan-sheet-fix-2026-11-22/06-normal-320.json docs/audits/repeat-plan-sheet-fix-2026-11-22/06-normal-390.json docs/audits/repeat-plan-sheet-fix-2026-11-22/06-normal-430.json docs/audits/repeat-plan-sheet-fix-2026-11-22/07-short-390.json docs/audits/repeat-plan-sheet-fix-2026-11-22/08-empty-error-390.json docs/audits/repeat-plan-sheet-fix-2026-11-22/10-option-preserved.json docs/audits/repeat-plan-sheet-fix-2026-11-22/20-balanced-days-390.json docs/audits/repeat-plan-sheet-fix-2026-11-22/21-date-error-320x844.json docs/audits/repeat-plan-sheet-fix-2026-11-22/21-date-error-390x480.json docs/audits/repeat-plan-sheet-fix-2026-11-22/21-date-error-390x844.json docs/audits/repeat-plan-sheet-fix-2026-11-22/21-date-error-430x844.json docs/audits/repeat-plan-sheet-fix-2026-11-22/22-last-field-error-short.json docs/audits/repeat-plan-sheet-fix-2026-11-22/28-final-reopened-390.json docs/audits/repeat-plan-sheet-fix-2026-11-22/29-days-error-final.json
+
+docs/audits/repeat-plan-sheet-fix-2026-11-22/06-normal-320.json: 2행 / 6조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-fix-2026-11-22/06-normal-390.json: 2행 / 6조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-fix-2026-11-22/06-normal-430.json: 2행 / 6조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-fix-2026-11-22/07-short-390.json: 2행 / 6조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-fix-2026-11-22/08-empty-error-390.json: 2행 / 6조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-fix-2026-11-22/10-option-preserved.json: 2행 / 13조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-fix-2026-11-22/20-balanced-days-390.json: 2행 / 15조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-fix-2026-11-22/21-date-error-320x844.json: 2행 / 12조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-fix-2026-11-22/21-date-error-390x480.json: 2행 / 12조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-fix-2026-11-22/21-date-error-390x844.json: 2행 / 12조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-fix-2026-11-22/21-date-error-430x844.json: 2행 / 12조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-fix-2026-11-22/22-last-field-error-short.json: 2행 / 17조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-fix-2026-11-22/28-final-reopened-390.json: 2행 / 6조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-fix-2026-11-22/29-days-error-final.json: 2행 / 15조작 영역 기하 검사 통과

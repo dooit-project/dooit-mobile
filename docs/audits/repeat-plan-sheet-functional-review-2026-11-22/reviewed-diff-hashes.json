@@ -1,0 +1,902 @@
+[
+  {
+    "path": "design-qa.md",
+    "sha256": "a4ed231616f602c74cbbd85a61d303c8598ea9090feb2ec4ab10ef21682d6b72"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/01-normal-390.json",
+    "sha256": "e7da5e4db54be6a8b8900066b578d810ba257978cc9c223cd833960965cddc94"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/01-normal-390.png",
+    "sha256": "625844604ee980ffcdee74be72fbb502ebaf19ffaf10a9190be9dda53d16fa65"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/02-settings-390.json",
+    "sha256": "8e23ec595573b2e79934ecb7b8e7a71b92fa755b7620434ee85193ceceaa256f"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/02-settings-390.png",
+    "sha256": "9786af6ffd357fa9e78b393a2dc1abb735dd841b82bd600070b4b3b3bc689e13"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/03-empty-error-390.json",
+    "sha256": "4d04992a7bb1e70d74a31a3ad838a862399c6dcc3aa2c6b9ba53824a023613ca"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/03-empty-error-390.png",
+    "sha256": "c68b31aa9a65bc3ecb506a52d8cd4c1babe5e4b234ec6904d4fcadcb91615c20"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/04-days-error-390.json",
+    "sha256": "0b97b1012f9aaa45a93d0fb73ecd0e4e179d65794b7db47f36c92b31896eed48"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/04-days-error-390.png",
+    "sha256": "e88c4b1c65e2dc61b6bc9b75779004fa34988c5fbf26c2f734daa58f2955d19d"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/05-discard-390.png",
+    "sha256": "7cd9297c7f8beb215997bcd8f901f5a63bb04f5f796a39b467ab7e57af1c16b1"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/06-existing-edit-390.json",
+    "sha256": "39218e60f039b02973cb3ab5205fba306fc46ff38b6b68cc87d6952b05ba826f"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/06-existing-edit-390.png",
+    "sha256": "b6494ad89cd100531c0fc8c022527fd6c83ae498fc03915b1f49a49db6761948"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/07-optional-edit-390.json",
+    "sha256": "54827ff588f1be1ed86c4d716e5c7fe592946bc6dbecf8d1e16787d148feebba"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/07-optional-edit-390.png",
+    "sha256": "79650f69bd56d62cb8171f5e06987fabbc8026b5bb083d4664ddaa0593014251"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/08-date-error-390.json",
+    "sha256": "f33ae8b4415fd13054b15d4c3be6a143692f3047ec0d39c749b41bcf5133a6d8"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/08-date-error-390.png",
+    "sha256": "891b3412143ae3b331e3383e4a924366f89d8778315536a523936afa61b1512a"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/09-long-action-390.json",
+    "sha256": "06ff19132b70f5acf07d819337ca1316e71a7f29aed336f8b210827d0de64571"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/09-long-action-390.png",
+    "sha256": "2e4519898d6a889b4948f15593ceb80719e12b8b920c8f59d667c6b0fac08ffd"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/README.md",
+    "sha256": "ca0eae3d9e2c225e9c8659d333061e6f4ea75b2e84ddf16c1f0d2950a6f84897"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/jest.log",
+    "sha256": "83b45a76b98b42285c9f7f0a573f1f20c0d9f9ccbd6d2660e17694541b5c7f71"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/layout.log",
+    "sha256": "c8073c1ffdf1ed470691067ee98e4a6adf2ce9592f79c310938435f1422e83e8"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/normal-320.json",
+    "sha256": "eb2313efba7d015ec28ae317d443ab50bb6b6b1f5ef4554c0523ef6fe9460801"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/normal-320.png",
+    "sha256": "791ccaacb63eaa4e2df48031f5dbf201df42e161167dc31e8d23c7d59f9d4dd1"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/normal-430.json",
+    "sha256": "e342bf8366839777d9ef370c01360b68a96da8019367a8441acc8aab51b4d2e2"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/normal-430.png",
+    "sha256": "a2409b760a93fdeca7672c7de2d582f0aad18198c19b8dc12f120c4af8c01a80"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/release-static.log",
+    "sha256": "6b5716f124a30ec4bdac9d57d1c03cd6b190f9338a7a28df1a5074928e7cfcf6"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/short-height-390.json",
+    "sha256": "a870beea439af0fd8b0026b2684286d21ccaccfa807341b598aeeced8fcc60dc"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/short-height-390.png",
+    "sha256": "b30e96c3d4f4295b3f539625ba794b70e19d4d9830e46ca64048ff90512e53a8"
+  },
+  {
+    "path": "docs/audits/repeat-plan-creation-sheet-2026-11-22/validate.log",
+    "sha256": "53e5547be885352c6515a5ba7c55c36077b516e99bca5fe438dd16cb5cda80ad"
+  },
+  {
+    "path": "docs/audits/repeat-plan-input-baseline-2026-11-21/01-current-form-390.png",
+    "sha256": "7d8702fcd291c857114081464c1c5b4a54ef489470877bda7dc0ace50105ba9a"
+  },
+  {
+    "path": "docs/audits/repeat-plan-input-baseline-2026-11-21/02-form-after-scroll-390.png",
+    "sha256": "cf67c5066127a6a86878bb0cd115beb2ab23c36961361c990cacf24a5b6105d1"
+  },
+  {
+    "path": "docs/audits/repeat-plan-input-baseline-2026-11-21/03-minimum-required-error-390.png",
+    "sha256": "95df74d334ca7fe6bbb74e23c93ee23a8f7e78bdbe32a4b79138c593d9831cf7"
+  },
+  {
+    "path": "docs/audits/repeat-plan-input-baseline-2026-11-21/README.md",
+    "sha256": "6d25f93b0769137c4a21856cd31539c677d8ef36811b0cb9bb9f2b3790d2b612"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/00-before-fix-create.json",
+    "sha256": "76f823c422177dffa62e0419a3c968ebda74f73485f3167fd0f08dea21c3abba"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/00-before-fix-create.png",
+    "sha256": "961839f33cefdde81a27c551d3d61d4fd0fb78d6295bffc608911868dc75dc53"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/00-before-fix-inert.png",
+    "sha256": "c73e69d6cca68b5367e22b7350a3610ab02aa9e99fc266dbf7f5363c43bde92b"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/01-fixed-normal-390.json",
+    "sha256": "3c1137012b308e8b3e6bce621ae79a15ec59157e225a0e093bf892f014aef8a5"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/01-fixed-normal-390.png",
+    "sha256": "7909f58514b966253906426ac2780a4f3cac0cfa8468609bfd35b97a8a52e531"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/02-after-discard-0-create.png",
+    "sha256": "ffcdfd5589c9531e27de399c9b046ad3a6695cd820c88980ac0490ea3e9fdd5f"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/04-verified-discard-0-create.png",
+    "sha256": "1194f866d059df01598334572f74fe002203d12ff66aaec908a3f827adc106a5"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/04-verified-discard-1-edit.png",
+    "sha256": "adea4fc7e3f3a51705c74b37572b57fe1709f284539df7789d1bd9b351d248b4"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/04-verified-discard-2-create.png",
+    "sha256": "6f427b44b2833bcdb17dcbd67f2e0566d0e0bf97305a0c7190ced4f00222d38e"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/04-verified-discard-3-edit.png",
+    "sha256": "adea4fc7e3f3a51705c74b37572b57fe1709f284539df7789d1bd9b351d248b4"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/05-verified-reopened.json",
+    "sha256": "3c1137012b308e8b3e6bce621ae79a15ec59157e225a0e093bf892f014aef8a5"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/05-verified-reopened.png",
+    "sha256": "66e51bfa6fc3e64ffb3bcdb94c8f10aab771cb380c24955fb3eaa140e809c8b8"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/06-normal-320.json",
+    "sha256": "1ae5fbfa4bdc89c2d80052141b7374ede3765014f614103fefc46589eb7f2f18"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/06-normal-320.png",
+    "sha256": "7db21b7c7f3fbf8d006231283622ef2c35e7740f4a27ac2db3af6c9d6cd1eb78"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/06-normal-390.json",
+    "sha256": "3c1137012b308e8b3e6bce621ae79a15ec59157e225a0e093bf892f014aef8a5"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/06-normal-390.png",
+    "sha256": "c7757b3d5f0a7b4db21dcd88ebaf2650f51586b300a37b334e811b10103f7c05"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/06-normal-430.json",
+    "sha256": "736af1bc54794acab271baa3faee5b823107e57c0e301f89ac62fd5bfad5f701"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/06-normal-430.png",
+    "sha256": "340e335c6afdfc22ecba5c0832256bc7157aaf610fac5e4bbfb0fa413a83ab0c"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/07-short-390.json",
+    "sha256": "848dd3987eab1e53a478239ee530f419f98229812412576c7fba75a65aa9a9d0"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/07-short-390.png",
+    "sha256": "a75e5fd0c8ee163b0161c2bb059de0c8e815c0d1312541aa4a4a6b5ee0f90638"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/08-empty-error-390.json",
+    "sha256": "1e185156406b30bd095e7e7cffaac47decba570c24edcd51bdaaeee8e583b66e"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/08-empty-error-390.png",
+    "sha256": "06bb9a20a93853ed0db73ea936266a3363573d73c2142a4acb2b525276a897fc"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/09-attempt-render-scale.json",
+    "sha256": "71a0c1a68804fed7db12c850c296257a2fcb3ff3b9caa2d368dc840ae07f7acf"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/09-attempt-render-scale.png",
+    "sha256": "9b436237a94082d081433b7ff1928bc720daed80be098dfba7ac6aea612c32e9"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/10-option-preserved.json",
+    "sha256": "48c58305a626878f3132fc2916f5af2ee797e73c7a6989ba74553e64f46a2479"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/10-option-preserved.png",
+    "sha256": "7cd0ea0f2933228797c052ec1d331adb514ecc18304397aa33b378eea56b692a"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/11-existing-date-error-390.json",
+    "sha256": "e326cf51896128e18cbf9169539d4de0b268de680e6a96b61b0a8664549b59ac"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/11-existing-date-error-390.png",
+    "sha256": "0b647f130238e70cb7dc641e85aa94b3a5a2f081e8227e5672c1f499ff405f74"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/12-attempt-before-repeat-focus-fix.json",
+    "sha256": "d9ab262248ef88ab4f33f163036b57144ceea4c0ae0c0ec93fea4bd90cdc0b99"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/12-attempt-before-repeat-focus-fix.png",
+    "sha256": "84c626a0175c702753126b73a627aa370b40f6d139a98271494450cf0097d773"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/12-date-error-320x844.json",
+    "sha256": "9f2c0ee3844fda43aeaf6a452fb376c5547938a11d5f763e07c90ff9caf77718"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/12-date-error-320x844.png",
+    "sha256": "2d3a56f60b2837ca8b799d6217ad9c558a11f702f380b56621831025fe72fc0c"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/12-date-error-430x844.json",
+    "sha256": "0b2e1447926a9e8b759ca4da88a1e08cd02be1c1085c698e18bdab9404dd1fd6"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/12-date-error-430x844.png",
+    "sha256": "9f75217c2879e77ad29b13f0a414d84f5267f59bb2948a103a19ccc3d1ae3b67"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/13-last-field-error-short.json",
+    "sha256": "812c7dbf3775b8ff2f23734bf7d2f6a8da23845fe9202572d2bb6b14a79c9b8a"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/13-last-field-error-short.png",
+    "sha256": "8b5852447ea0951e9765216bf06181e253142cbfa7fd4f73c8426ff21d8b5fe1"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/20-balanced-days-390.json",
+    "sha256": "71a0c1a68804fed7db12c850c296257a2fcb3ff3b9caa2d368dc840ae07f7acf"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/20-balanced-days-390.png",
+    "sha256": "129e03c34a46fa786506aecc481fcf1ffb26904e2f4731d919116e11dbca6892"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/21-date-error-320x844.json",
+    "sha256": "8ce423b1580ee3e814a24f8c15b9dbb7b3e5c7ee899b69c5a2d2b5d68a2f8b1c"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/21-date-error-320x844.png",
+    "sha256": "83d55a15e05d77c59edd3c368449fa1d50bbfbeaf49c7850599cc19eb3373cf6"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/21-date-error-390x480.json",
+    "sha256": "86711cd7a4c5919df2e8c5933efdbd5c6d5de6c4abd7bf5295a2e04a71d3a9fc"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/21-date-error-390x480.png",
+    "sha256": "7e091b2218b51acb3deb1b5d2c47229593dc63f25c86fa38b30884320bbafd32"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/21-date-error-390x844.json",
+    "sha256": "23c7fd87620dace6ab601b3ecb95c7cd6edadec888d2a3154d587dcfff8773f3"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/21-date-error-390x844.png",
+    "sha256": "0b647f130238e70cb7dc641e85aa94b3a5a2f081e8227e5672c1f499ff405f74"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/21-date-error-430x844.json",
+    "sha256": "9a65bdde30538857b7d91b412dd2022188ec03e8a5523d0867330245ddbd0a53"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/21-date-error-430x844.png",
+    "sha256": "aa18ab98433d0b49c2d97480add86568d6b32192e0a3e50f1b590a17909a049f"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/22-last-field-error-short.json",
+    "sha256": "8fcdb400a4b81118f222a6af3d267634b3d6ba8eb4e78c199e0f9dc8843c5e60"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/22-last-field-error-short.png",
+    "sha256": "8b5852447ea0951e9765216bf06181e253142cbfa7fd4f73c8426ff21d8b5fe1"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/24-task-action-menu.png",
+    "sha256": "5780c1b51183a2fba4ac31ca7e46851c37a352bfd4ccd1547feb361ddf139f5f"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/25-task-dirty-confirm.png",
+    "sha256": "db5b5ee054fcf2ade1aa644dbc1de02f00b93ca6ca194342c278ae2ae13ef856"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/26-task-after-discard.png",
+    "sha256": "2abc883c6669695156e413f0564dc9c6442cb08e3db16054a58ecef24538719f"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/27-task-reopened.png",
+    "sha256": "8e681db0d4f0d4d9216a46510b48bb6427d1b46d509c3f4e1a1c124ec78e296e"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/28-final-reopened-390.json",
+    "sha256": "3c1137012b308e8b3e6bce621ae79a15ec59157e225a0e093bf892f014aef8a5"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/28-final-reopened-390.png",
+    "sha256": "408538334250e9fe4d68ea7d9d69d2b88170456a667987bd1117c8a5db810c70"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/29-days-error-final.json",
+    "sha256": "1250c56bdc334a82fc630bb61d78b1669d72fdc5e79cc4941c75854f8888237f"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/29-days-error-final.png",
+    "sha256": "17d65fc111665d3447ce32aee75ca2f66dcef992fa1e9da112584d5e6baf98da"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/README.md",
+    "sha256": "b467cd398df05d507da8eaba7dc193c71bae11e74e25609800aa301c64881e0f"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/actions.jsonl",
+    "sha256": "4d64b9a02b387ae4e5c4d28d600807e2c43703ea8ea8fc9bf46f31410368316e"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/docs.log",
+    "sha256": "e7e3a24909a9bbbcbabefb1de282e1cd7d99937b4566be56c7e56c3cd8a0ad5e"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/format.log",
+    "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/jest.log",
+    "sha256": "fa193fca4063b89ab8b359b113a82dbdc94a3b659d1d175e7ee508a87d234204"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/layout-final.log",
+    "sha256": "1ae23ce9b0fc150cdbacc0463d3a1f72642207e75afee3d55a298d7a8a51ecea"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/lint.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/static.log",
+    "sha256": "6b5716f124a30ec4bdac9d57d1c03cd6b190f9338a7a28df1a5074928e7cfcf6"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/target-tests.log",
+    "sha256": "9832b3e2152347d92f4e8616af6d330e83e18f93e5cf5a1407d6b5e9e3a05d72"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/typecheck.log",
+    "sha256": "5303a4266db938f1e3f5c5c8a2f2900c228c08e5a25a459e5a9f26b196d6c8dc"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-fix-2026-11-22/validate.log",
+    "sha256": "d3dce59aa68a15fada0031c612aab650f35f259662efd051cbcc7b0d862a4e7a"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/01-normal-390.json",
+    "sha256": "b4b3d69c91c3c586f4a2ba4fe4acd365fa571e23ad35b85d4cc6854568c2c562"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/01-normal-390.png",
+    "sha256": "633eb791cfa9cad03d6b4c1a9dc53bf77301e9835a6249a20f2fa89b132834f4"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/02-days-390.json",
+    "sha256": "4f35a9583a8dcc5d2e9826a5fdd6c65ab7939bcc842dd5a628814f665be2f171"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/02-days-390.png",
+    "sha256": "9786af6ffd357fa9e78b393a2dc1abb735dd841b82bd600070b4b3b3bc689e13"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/03-date-390.png",
+    "sha256": "da8bc416073ba78d0385d399668e113cc54b74938a2e72abe00dc84e9d75593d"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/04-optional-390.png",
+    "sha256": "284b5b95d13c79973b4779e7dc9d46a0cb2d0f84fde0582403319f2ed0efc735"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/05-normal-320.json",
+    "sha256": "6c49acfa2f6ce2a60c2072254bfccc6939b2436b355f89e9632127ab6db8513b"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/05-normal-320.png",
+    "sha256": "5db279b001e0d872b7eb3fcf7467ee7c42182ae2136cbe86040e847646937654"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/06-normal-430.json",
+    "sha256": "75a9bf0e959bfde7128b76a4e76a5d7bf5331ecccfba2552fc160969b3edc4da"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/06-normal-430.png",
+    "sha256": "2ddd43c0f0206eec3ce50d9aba88d2a55d02ad6e7a7214fde2fae2d03376567e"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/07-short-390.json",
+    "sha256": "0922b63425d9bf5ff4338b719b798de4731904fcb713f8475dae0ee74c68afcb"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/07-short-390.png",
+    "sha256": "94874072cc6a153d186c38cc2c34fdf45e7d20bd9a2fffccecdf1e1e8e5025ac"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/08-empty-error.png",
+    "sha256": "8aedc13506e854df312c49085d197257883bb20c602447658c2d879a0ac2ee82"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/09-days-error.png",
+    "sha256": "e88c4b1c65e2dc61b6bc9b75779004fa34988c5fbf26c2f734daa58f2955d19d"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/10-discard.png",
+    "sha256": "57522246925a3fb7939a74db23e8a88d4f604b94547aeffbe924d5c3b676ca91"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/11-existing-edit.png",
+    "sha256": "91afc49c9286db80cfa8110d6483b907556067128f624901756818e5b8592ee3"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/12-existing-options.png",
+    "sha256": "79650f69bd56d62cb8171f5e06987fabbc8026b5bb083d4664ddaa0593014251"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/13-long-390.png",
+    "sha256": "fe06296458053d5d1d965d19d2ccf2953ce17bd14ed871ad345dc3dc69e1e1a0"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/14-long-320.png",
+    "sha256": "c92843c54b3aba62ce743cbcd6872670f610e8a2ea37758606ac4ac911e969a9"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/15-date-error.png",
+    "sha256": "56d2a6ffc5be8bfa5d67543073db25efe247d3cda366568ef351353c0fd3766d"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/16-after-discard.png",
+    "sha256": "b0502c784ecf213cfeca29e451aa1bdb4d36db4db2284b148b22d364513978b9"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/17-reference-matched-390.png",
+    "sha256": "ea9fc3aadf1e7d772535df5bf98d09004994b43cf64e8489930da6e7ec41be42"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/18-discard-reproduced.png",
+    "sha256": "62b7bf568576b52af1e686d1ee397cfc08bddc5558a98a3d11a403be492b40d9"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/19-matched-actual-390.json",
+    "sha256": "f3a11970cf4a2c80bfdaf7db75d826c069eb8d6930d39e527163b7eb5e21b894"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/19-matched-actual-390.png",
+    "sha256": "f99ac9a4bd506c396bd98e656e5317065647b0d8d8660be112ea1138f6390b68"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/README.md",
+    "sha256": "b09d8e5d0a755b0d85160c6cdc9dfe95c62bef43034685239639d8e8bfb3f015"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/actions.jsonl",
+    "sha256": "247663bc4f93e183516e72063e05e0ba6e160469484aeda826be09abc73cd428"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/layout.log",
+    "sha256": "6db1c66a180af8fc1a9d834f68f0fbf3f204dd53c05776a499623fb5183d61bd"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/00-current-state.json",
+    "sha256": "063b178493e3008121427348074661f82f31c12282601683fd5202b5d403c07f"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/01-normal-390-layout.json",
+    "sha256": "91d55a205cd4e0956120c38cea16879356ce4709e93f0be386897d547a3528cc"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/01-normal-390-state.json",
+    "sha256": "9a2bf94a7c866c7a825945be474bb9d38cd763ecc984ee583b985370a9c896e6"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/01-normal-390.png",
+    "sha256": "5fc3448be4bb891e53a91220db9e7545ec5e660679dda0b0426c80a9e3c06ee2"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/02-normal-320-layout.json",
+    "sha256": "009672852df9a72053979bcaf7e71dcb4d22299feed4909b50b7c9f0dad2b90f"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/02-normal-320.png",
+    "sha256": "f31230e90c68085ea0eb62b3d3a7879b133fd78e4c5d789d020be5577658ddef"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/03-normal-430-layout.json",
+    "sha256": "891f396ee6f6c0ad14f1ba649c7b0b36effb5b353195e10e021c6bec869adfca"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/03-normal-430.png",
+    "sha256": "73f36668094d19018a867c71c4e08d3af957eeda6f4de6b8ecc878e26ca69263"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/04-normal-short-layout.json",
+    "sha256": "afab17fa8d0254777beb0f04a75b85dc5591f7080c438a111b8108f2fdb7b33f"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/04-normal-short.png",
+    "sha256": "38680cc2f8f1d54a1006c2cf309d76de301ac350343c93ae3c140d4a443cc1ec"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/05-create-discard-state.json",
+    "sha256": "a8f632aa767f8d2c97eaefee7f10dc6c1c04f8116a50f97e96ec7f08698d03a9"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/05-create-discard.png",
+    "sha256": "692188620ba6d1488fe2dfb2b57d3e1633671bd659189ffed4bbf76f524f24e0"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/06-create-discard-repeat-state.json",
+    "sha256": "063b178493e3008121427348074661f82f31c12282601683fd5202b5d403c07f"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/07-create-discard-stable-state.json",
+    "sha256": "07e2758dff37f123b02387197caa3f632e047adcea787734cddbfe1665fadeeb"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/08-create-focus-settled-state.json",
+    "sha256": "a8f632aa767f8d2c97eaefee7f10dc6c1c04f8116a50f97e96ec7f08698d03a9"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/09-edit-continue.png",
+    "sha256": "c6d4b5af5d09c6e707888ae76e3ba1ed4b1f116be822758162e0a89995a43de2"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/10-edit-discard-state.json",
+    "sha256": "220c4f768f83f3384ae4acc8a436546b2fcec40b1c801303e9c1d79eeb84d43a"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/10-edit-discard.png",
+    "sha256": "b61b7bb65a4426d88a92655129cb6e2c9e43f75ec8723b73c9e47c0890b5ab5e"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/11-menu-after-discard.png",
+    "sha256": "756157806f71ebced5746eaccc8a901b2ee11cadf7da2879dc08e34173e1d088"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/12-menu-state-state.json",
+    "sha256": "27b9225ca5d76cdc8a7fe523fed2e0f8d7b1fef9aadaa49cf6a527270a603b8b"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/13-task-menu.png",
+    "sha256": "5780c1b51183a2fba4ac31ca7e46851c37a352bfd4ccd1547feb361ddf139f5f"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/14-task-discard-confirm.png",
+    "sha256": "7f497de8f3cd976064ce70a057c33e5394c5417f5ac88b5e39ec669f91cf4563"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/15-task-discard-state.json",
+    "sha256": "09a0de130174bee32b50e4dce27e635e816194864900035159af9428a6a702d5"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/15-task-discard.png",
+    "sha256": "279eecad374deee913ef8fe1bd2885bc45c04bc96ab02f5bf863fe04d57c948d"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/16-task-reopened.png",
+    "sha256": "8e681db0d4f0d4d9216a46510b48bb6427d1b46d509c3f4e1a1c124ec78e296e"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/17-date-error-390-error.json",
+    "sha256": "957db9d64351d59463f6626431fed897b684faae33d615219a748b434130406f"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/17-date-error-390-layout.json",
+    "sha256": "8c3e63806c8edd9f5c000b060758243bdf5b93cb958a6d071bcd9e6685790314"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/17-date-error-390.png",
+    "sha256": "0b647f130238e70cb7dc641e85aa94b3a5a2f081e8227e5672c1f499ff405f74"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/18-date-repeat-390-error.json",
+    "sha256": "957db9d64351d59463f6626431fed897b684faae33d615219a748b434130406f"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/19-date-error-320-error.json",
+    "sha256": "79834872687ab1f6d9401fc6e484a7ecb12fc51cce9f58282c52519fd4229e97"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/19-date-error-320-layout.json",
+    "sha256": "7d0d55951c0b9a24e904d2ebece021e6a610fae2afc5e6d4d1f36627132d7662"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/19-date-error-320.png",
+    "sha256": "83d55a15e05d77c59edd3c368449fa1d50bbfbeaf49c7850599cc19eb3373cf6"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/20-date-error-430-error.json",
+    "sha256": "cdfdac297acb84e8f389f507c43337f55687ae3d16d3ee058d15147b07219aed"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/20-date-error-430-layout.json",
+    "sha256": "c0bcfbc14b693a2b6402494990e2bb22a0051f8bab845812c2574cf1a5a0bf47"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/20-date-error-430.png",
+    "sha256": "aa18ab98433d0b49c2d97480add86568d6b32192e0a3e50f1b590a17909a049f"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/21-date-error-short-error.json",
+    "sha256": "0833e471a763d781ba5d5c4acdd5ad7aed4a861cbe43192b01347c0879a3229e"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/21-date-error-short-layout.json",
+    "sha256": "4dc8c99a3ba74499ce4c86d68cc1610303fcc7ecad08ed64ab40b728224381da"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/21-date-error-short.png",
+    "sha256": "7e091b2218b51acb3deb1b5d2c47229593dc63f25c86fa38b30884320bbafd32"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/22-last-option-error-short-error.json",
+    "sha256": "8f0b4381be6d5b01af5ebd2ddf7bffa20bd805de656bd08f48d9608e47a2773a"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/22-last-option-error-short-layout.json",
+    "sha256": "3c30cb3a4634559d5194b7a3664470b401c878d285f2692b14017765c69da8c1"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/22-last-option-error-short.png",
+    "sha256": "68766799c0346a597d4f81b29483ef25bf5cb9d7f0be99305ca746cef37a7ea1"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/23-last-option-repeat-error.json",
+    "sha256": "8f0b4381be6d5b01af5ebd2ddf7bffa20bd805de656bd08f48d9608e47a2773a"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/24-long-320-layout.json",
+    "sha256": "92a5e5cc2989ccb511732ffb0f0b723f9a895bdff0cbbbc721bbf0bc31b8e355"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/24-long-320.png",
+    "sha256": "c938ad5665447670d65fc7108eebbccfbfbcea795b0038ca5f0f877a877815de"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/25-long-430-layout.json",
+    "sha256": "5c79e909a5334023478b34a5568a0caf4c85e0325478315ccb1bb864de939e73"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/25-long-430.png",
+    "sha256": "3d574abe0d2f74d283c6846ee81235dd4aca48e1949ad2a60718a1e7727d7f1b"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/26-empty-error-error.json",
+    "sha256": "49f54bde45df9b5460c1e81ccc32ab40dc24453834b5f30ff4736efcdabab58c"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/26-empty-error.png",
+    "sha256": "00d575f2425f5717e385d5200ae5a60836b032bca97682ad6094f58c113473fc"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/27-days-390-layout.json",
+    "sha256": "2dd97df45cc00cfb9aaae0f16616206875b0b6180983aa4fd0f8e7ad85ad01aa"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/27-days-390.png",
+    "sha256": "fe2a465b8fdab94a65aaaf91ed56bd2113b7539bcdcb06814fb01cfbd35f8abd"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/28-days-320-layout.json",
+    "sha256": "5280caf37789c3a50ce83f7b0509b339427818ca482cf2762766126983022687"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/28-days-320.png",
+    "sha256": "5f010f137f9dd63c85ec51542cb692fff938ae4fc2314486ea22f2b44af3af20"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/29-days-430-layout.json",
+    "sha256": "715f13177db48cb4dbb1a3943e37b737b29dc169490b0d669148c37e22c8e856"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/29-days-430.png",
+    "sha256": "7de301c55bde07f12084a7e26c1638efc2f45310593923e5776eff5c732e5639"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/30-days-error-error.json",
+    "sha256": "bf8b0dfebceb4fd8c4191dea5ca43f5658c4d771e31c27cdf4ba4b83e6f0017f"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/30-days-error-layout.json",
+    "sha256": "825b5ec3b1622041ed5e2f3a12945a6c324796f7ba169da07cd8eda4bc5b85fa"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/30-days-error.png",
+    "sha256": "4c253cb47db2c39a27366348f1dd40110a148bb5e9f9ff08bd6b2c0bfbf93cff"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/31-options-retained.png",
+    "sha256": "b95b93911137a3247e536b857ee3147ce56dd30276a1f26a25b66219d0b603ca"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/32-edit-discard-repeat-state.json",
+    "sha256": "220c4f768f83f3384ae4acc8a436546b2fcec40b1c801303e9c1d79eeb84d43a"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/33-menu-stable.png",
+    "sha256": "0fbc8ae7f45b257f77b8d68cfa76562c9c2ab5e46b233b73ed0ba68b735ca85a"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/README.md",
+    "sha256": "8910dfabc4eb12fd4364e60f46db53508ba6c8e10df5c89bc84ccdcc13548648"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/actions.jsonl",
+    "sha256": "1dcbedfd772ffd19d0a688a00ae253b765044d5506445679e4d844270fb0061d"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/docs-delivery.log",
+    "sha256": "e7e3a24909a9bbbcbabefb1de282e1cd7d99937b4566be56c7e56c3cd8a0ad5e"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/format-delivery.log",
+    "sha256": "874ff8a45b66189e1b092674aea6bb79fc2ca24ad6abf4220ee8bee52557871b"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/format-final.log",
+    "sha256": "f6254bf4e8dd280c7ba4ab539a8a878c409fed8778fa63ffbe2335d32fbda94b"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/format.log",
+    "sha256": "c16080b6901e94b847fecfc5dfa589b74b3e4ef887ffb76d5b35f1acf3044692"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/layout.log",
+    "sha256": "e46b0ecb71ed6199243423e3e2f8ece0c2fba1afe736f5623124683c4b43269c"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/related-tests.log",
+    "sha256": "00034269aa0d5fd5c3c6254afc70078fb4d578a98952c816b3504ef12d640b22"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/validate-final.log",
+    "sha256": "f8141b267f75fc07005de49ef4c3fdff05e408d43cf9cf2bf8aba65a106f0b61"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/validate-formatted.log",
+    "sha256": "53e5547be885352c6515a5ba7c55c36077b516e99bca5fe438dd16cb5cda80ad"
+  },
+  {
+    "path": "docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/validate.log",
+    "sha256": "8df8a184442afcfc48e482502594dc47be451b374460d7140db9da96550071ca"
+  },
+  {
+    "path": "docs/design/repeat-plan-input-options-2026-11-21/01-single-page.png",
+    "sha256": "ca4ba626303bf8eedd897018426e87a72a38d03759de6f9a3837e00c9b0027c8"
+  },
+  {
+    "path": "docs/design/repeat-plan-input-options-2026-11-21/02-creation-sheet.png",
+    "sha256": "2517d9081da33c884e6a7baa9bd44352bbe8195a045bb3bb3ddb25d76be1b314"
+  },
+  {
+    "path": "docs/design/repeat-plan-input-options-2026-11-21/03-inline-creation.png",
+    "sha256": "f0713dc1a402828d6d140d813384aeb99ac390223e12a6946812562189a71daa"
+  },
+  {
+    "path": "docs/design/repeat-plan-input-options-2026-11-21/04-creation-sheet-refined.png",
+    "sha256": "1eacff93d066cbb825d188cf4f8624960f2afc5156cd001ee71fe50d51ac2fa9"
+  },
+  {
+    "path": "docs/design/repeat-plan-input-options-2026-11-21/PROMPTS.md",
+    "sha256": "3a35fe131f2122838f84bc35e6177a06e5fe634b220be55b7d2e725e617583d7"
+  },
+  {
+    "path": "docs/design/repeat-plan-input-options-2026-11-21/README.md",
+    "sha256": "16cf9c9df54d5c512cda3de177ca36287514978bd6da89ae17a42ea6967d3f24"
+  },
+  {
+    "path": "docs/design/repeat-plan-input-options-2026-11-21/SELECTED_REFINEMENT_PROMPT.md",
+    "sha256": "9e7dfd85179d05dd66045cf8db2812979d9e0ebc7343e69f66ab85a4258fa0a3"
+  },
+  {
+    "path": "docs/design/repeat-plan-input-options-2026-11-21/SELECTED_REVIEW.md",
+    "sha256": "88d84e8a2b64f4cfa5bcf96d33b2b8ef1b02a6804f37f79093105b71493e291a"
+  },
+  {
+    "path": "docs/design/today-goal-execution-2026-11-19/01-execution-sheet.png",
+    "sha256": "58c29d710450f870c15904d7d63da9c9591c33cb5182a49287dfb2d6ccd60302"
+  },
+  {
+    "path": "docs/design/today-goal-execution-2026-11-19/README.md",
+    "sha256": "90216bad95f9aa6b537dbe25d4b06030c4c1dfab7017ae94690b2080b1de574d"
+  },
+  {
+    "path": "docs/product/ROADMAP.md",
+    "sha256": "3166c9c5d6fbe00afb1fe0bad8788ce8ca007bd737e41c37484da004f79168a5"
+  },
+  {
+    "path": "src/components/ui/__tests__/modal-isolation.test.ts",
+    "sha256": "e70a3f82ca34cb3b2317a85fd3fb57a47806ac685953be0efeb760c25f1d263b"
+  },
+  {
+    "path": "src/components/ui/confirm-dialog.tsx",
+    "sha256": "5eb7bebaab9340a8a8e6905313eae833842569d814d5c3ed30b6d9a1e1c94799"
+  },
+  {
+    "path": "src/components/ui/detail-sheet.tsx",
+    "sha256": "b494b05725f1265256f5d7d4f6ca860b520a17c37f38ef70100444dbef58b120"
+  },
+  {
+    "path": "src/components/ui/modal-isolation.ts",
+    "sha256": "dd28bbc8db2bad80a8ed1eac9a6da00632aee7cab822f9d826dac4ecfa0be1cb"
+  },
+  {
+    "path": "src/components/ui/use-action-menu.tsx",
+    "sha256": "c9e88073a6617b081cba73c8b9178fc8dd17c550735d36bb3fa78f0d160e40e3"
+  },
+  {
+    "path": "src/features/goals/__tests__/goal-plan-form-values.test.ts",
+    "sha256": "0997a976d6dd9b7560d8d36b7077e4ef8e6f99e69aec645ee74ef8a9af70a0c4"
+  },
+  {
+    "path": "src/features/goals/goal-plan-form-values.ts",
+    "sha256": "fcf708d9cfac188dbb9542732ecebc55ab0f85f9e347e13dc658575d92c5b001"
+  },
+  {
+    "path": "src/features/goals/goal-plan-form.tsx",
+    "sha256": "f4ebb949889bca4631580f4cd8f1a175e2ec0c07d55c41494e499d79063ff874"
+  },
+  {
+    "path": "src/features/goals/goal-plan-list.tsx",
+    "sha256": "7e2ed02d303ee3a3e27485f509b39dec785db28d0e1e3cc2cfda70d955b219d9"
+  },
+  {
+    "path": "src/services/api/__tests__/mock-goal-occurrence-store.test.ts",
+    "sha256": "55aed799cd4baf79912cc5eecaeff54fee8b8befcb0dbc2e3f503a2de7838531"
+  },
+  {
+    "path": "src/services/api/__tests__/mock-goal-plan-store.test.ts",
+    "sha256": "faa1621e886f83bcc3aa293b7f77710ad37e75f9ddcfb888c9ce092b622f5866"
+  },
+  {
+    "path": "src/services/api/mock-api-client.ts",
+    "sha256": "c5048785c999c4fd5af719f65fa5c3513abafb8046c13358dad6266da26f43ee"
+  },
+  {
+    "path": "src/services/api/mock-goal-occurrence-store.ts",
+    "sha256": "d71b4f0fe9c13d101337347093857054cea1ab6187512e23f2cc9646ff865a6c"
+  },
+  {
+    "path": "src/services/api/mock-goal-plan-store.ts",
+    "sha256": "c95f175cf7869d7acd24ceb45a49d57b17b2c57cbbfd07f109c0ee9c33e0877f"
+  },
+  {
+    "path": "src/types/goal-plan.ts",
+    "sha256": "93dde49fa15a8c82464b8bbdfabe576206e6838991d2eedf2bb0ceaefd0cdc0a"
+  }
+]

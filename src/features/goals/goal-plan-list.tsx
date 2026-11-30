@@ -31,6 +31,7 @@ export function GoalPlanList({
   const query = useGoalPlans(goal.id);
   const [editing, setEditing] = useState<number | 'create' | null>(null);
   const [snapshot, setSnapshot] = useState<GoalPlanResponse | undefined>();
+  const [goalSnapshot, setGoalSnapshot] = useState(goal);
   const [showArchived, setShowArchived] = useState(false);
   const readonly = goal.status === 'ARCHIVED';
   const selected = query.data?.find((plan) => plan.id === editing);
@@ -44,41 +45,28 @@ export function GoalPlanList({
   // A concurrent archive invalidates editing; never submit a new create when the original disappears.
   const unavailable =
     editing !== null && editing !== 'create' && (!selected || selected.status === 'ARCHIVED');
-  if (editing !== null)
-    return (
-      <View style={styles.section}>
-        {editing !== 'create' && !snapshot ? (
-          <InlineNotice
-            tone="warning"
-            message="선택한 계획을 수정할 수 없어요. 목록을 다시 확인해 주세요."
-            action={
-              <Button variant="ghost" onPress={() => setEditing(null)}>
-                목록으로
-              </Button>
-            }
-          />
-        ) : (
-          <GoalPlanForm
-            key={editing}
-            goalId={goal.id}
-            plan={snapshot}
-            blocked={
-              unavailable ||
-              readonly ||
-              Boolean(
-                snapshot &&
-                selected &&
-                (snapshot.currentVersion !== selected.currentVersion ||
-                  snapshot.status !== selected.status),
-              )
-            }
-            onDone={() => setEditing(null)}
-          />
-        )}
-      </View>
-    );
   return (
     <View style={styles.section}>
+      {editing !== null ? (
+        <GoalPlanForm
+          key={editing}
+          goalId={goal.id}
+          goalTitle={goal.title}
+          plan={snapshot}
+          blocked={
+            unavailable ||
+            readonly ||
+            JSON.stringify(goalSnapshot) !== JSON.stringify(goal) ||
+            Boolean(
+              snapshot &&
+              selected &&
+              (snapshot.currentVersion !== selected.currentVersion ||
+                snapshot.status !== selected.status),
+            )
+          }
+          onDone={() => setEditing(null)}
+        />
+      ) : null}
       {query.isPending ? (
         <ActivityIndicator
           accessibilityLabel="반복 계획을 불러오는 중"
@@ -142,6 +130,7 @@ export function GoalPlanList({
             accessibilityLabel={`${plan.name}, ${days}, 수정`}
             disabled={disabled}
             onPress={() => {
+              setGoalSnapshot(goal);
               setSnapshot(plan);
               setEditing(plan.id);
             }}
@@ -169,6 +158,7 @@ export function GoalPlanList({
         <AddItemRow
           disabled={disabled || query.isPending}
           onPress={() => {
+            setGoalSnapshot(goal);
             setSnapshot(undefined);
             setEditing('create');
           }}

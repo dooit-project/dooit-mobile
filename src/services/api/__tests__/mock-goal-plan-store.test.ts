@@ -20,6 +20,30 @@ describe('Goal Plan mock contract', () => {
     await mockApiClient.post('/api/v1/auth/guest');
   });
 
+  it('accepts omitted/null minimum and uses full replacement retain/clear semantics', async () => {
+    const created = await mockApiClient.post<GoalPlanResponse>('/api/v1/goal-plans', {
+      ...request,
+      minimumAction: undefined,
+    });
+    expect(created.minimumAction).toBeNull();
+    const path = `/api/v1/goal-plans/${created.id}`;
+    expect((await mockApiClient.patch<GoalPlanResponse>(path, request)).minimumAction).toEqual({
+      ...request.minimumAction,
+      targetAmount: null,
+    });
+    expect(
+      (await mockApiClient.patch<GoalPlanResponse>(path, { ...request, minimumAction: undefined }))
+        .minimumAction,
+    ).toBeNull();
+    expect(
+      (await mockApiClient.patch<GoalPlanResponse>(path, { ...request, minimumAction: null }))
+        .minimumAction,
+    ).toBeNull();
+    await expect(
+      mockApiClient.patch(path, { ...request, minimumAction: {} }),
+    ).rejects.toMatchObject({ status: 400, code: 10001 });
+  });
+
   it('supports independent and goal-specific plans; route goal overrides body goal', async () => {
     const goal = await createGoal();
     const independent = await createPlan();

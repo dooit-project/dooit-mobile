@@ -1,0 +1,18 @@
+
+> dooit-mobile@1.0.0 check:ui-layout
+> node scripts/check-ui-layout.js docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/01-normal-390-layout.json docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/02-normal-320-layout.json docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/03-normal-430-layout.json docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/04-normal-short-layout.json docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/17-date-error-390-layout.json docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/19-date-error-320-layout.json docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/20-date-error-430-layout.json docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/21-date-error-short-layout.json docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/22-last-option-error-short-layout.json docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/24-long-320-layout.json docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/25-long-430-layout.json docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/27-days-390-layout.json docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/28-days-320-layout.json docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/29-days-430-layout.json docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/30-days-error-layout.json
+
+docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/01-normal-390-layout.json: 2행 / 6조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/02-normal-320-layout.json: 2행 / 6조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/03-normal-430-layout.json: 2행 / 6조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/04-normal-short-layout.json: 2행 / 6조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/17-date-error-390-layout.json: 2행 / 10조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/19-date-error-320-layout.json: 2행 / 10조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/20-date-error-430-layout.json: 2행 / 10조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/21-date-error-short-layout.json: 2행 / 7조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/24-long-320-layout.json: 2행 / 9조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/25-long-430-layout.json: 2행 / 9조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/27-days-390-layout.json: 2행 / 16조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/28-days-320-layout.json: 2행 / 16조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/29-days-430-layout.json: 2행 / 16조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-visual-recheck-2026-11-22/30-days-error-layout.json: 2행 / 16조작 영역 기하 검사 통과

@@ -1,0 +1,25 @@
+
+> dooit-mobile@1.0.0 validate
+> npm run typecheck && npm run lint && npm run format:check && npm run docs:check && npm run check:release-static && npm test
+
+
+> dooit-mobile@1.0.0 typecheck
+> tsc --noEmit
+
+
+> dooit-mobile@1.0.0 lint
+> expo lint --max-warnings=0
+
+
+> dooit-mobile@1.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> dooit-mobile@1.0.0 docs:check
+> node scripts/check-doc-links.js && node scripts/check-screenshot-freshness.js
+
+All local document/source markdown links exist.
+Screenshot freshness check failed:
+Canonical screenshots are 32 days old (refresh every 30 days). Recapture and update docs/screenshots/manifest.json.

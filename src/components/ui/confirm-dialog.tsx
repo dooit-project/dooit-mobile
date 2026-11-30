@@ -4,6 +4,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { radii, spacing, useAppTheme } from '@/theme';
 
+import { isolateModal } from './modal-isolation';
+
 import { AppText } from './app-text';
 import { Button } from './button';
 import { focusControl } from './focus-control';
@@ -45,16 +47,7 @@ export function ConfirmDialog({
     if (Platform.OS !== 'web') return () => cancelAnimationFrame(frame);
     const dialog = dialogRef.current as unknown as HTMLElement | null;
     if (!dialog) return () => cancelAnimationFrame(frame);
-    const siblings: { element: HTMLElement; inert: boolean }[] = [];
-    // A nested route sheet must not remain keyboard/assistive-technology interactive.
-    for (let node: HTMLElement | null = dialog; node?.parentElement; node = node.parentElement) {
-      for (const child of node.parentElement.children) {
-        if (child !== node && child instanceof HTMLElement) {
-          siblings.push({ element: child, inert: child.inert });
-          child.inert = true;
-        }
-      }
-    }
+    const releaseIsolation = isolateModal(dialog);
     const trapTab = (event: KeyboardEvent) => {
       if (event.key !== 'Tab') return;
       const confirm = confirmRef.current as unknown as HTMLElement | null;
@@ -67,9 +60,7 @@ export function ConfirmDialog({
     return () => {
       cancelAnimationFrame(frame);
       document.removeEventListener('keydown', trapTab, true);
-      siblings.forEach(({ element, inert }) => {
-        element.inert = inert;
-      });
+      releaseIsolation();
       requestAnimationFrame(() => {
         if (
           restoreFocus.current &&

@@ -1,0 +1,16 @@
+PASS complete action 120
+PASS complete action 121
+PASS complete action 499
+PASS complete action 500
+PASS 501 rejected
+PASS explicit name120 retained
+PASS name121 rejected
+PASS blank minutes nullable ""
+PASS blank minutes nullable "   "
+PASS invalid minutes 0
+PASS invalid minutes 1.5
+PASS invalid minutes 1441
+PASS invalid minutes abc
+PASS minute boundary 1
+PASS minute boundary 1440
+15 independent boundary checks passed using transpiled actual modules; no app state injection

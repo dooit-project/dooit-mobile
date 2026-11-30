@@ -1,0 +1,124 @@
+{
+  "capturedAt": "2026-11-21T16:15:38.689Z",
+  "documentWidth": 430,
+  "route": "/plan",
+  "rows": [
+    {
+      "alignment": "text-block",
+      "bounds": {
+        "height": 26.5,
+        "width": 113.9921875,
+        "x": 38,
+        "y": 327.046875
+      },
+      "icons": [
+        {
+          "height": 26.5,
+          "width": 24,
+          "x": 38,
+          "y": 327.046875
+        }
+      ],
+      "name": "button:0",
+      "text": {
+        "height": 24,
+        "width": 81.9921875,
+        "x": 70,
+        "y": 328.296875
+      },
+      "titleLine": null
+    },
+    {
+      "alignment": "text-block",
+      "bounds": {
+        "height": 26.5,
+        "width": 155.5078125,
+        "x": 38,
+        "y": 384.546875
+      },
+      "icons": [
+        {
+          "height": 26.5,
+          "width": 24,
+          "x": 38,
+          "y": 384.546875
+        }
+      ],
+      "name": "button:1",
+      "text": {
+        "height": 24,
+        "width": 123.5078125,
+        "x": 70,
+        "y": 385.796875
+      },
+      "titleLine": null
+    }
+  ],
+  "schemaVersion": 1,
+  "targets": [
+    {
+      "bounds": {
+        "height": 44,
+        "width": 46.2109375,
+        "x": 363.7890625,
+        "y": 157.046875
+      },
+      "minimum": 44,
+      "name": "control:0"
+    },
+    {
+      "bounds": {
+        "height": 66,
+        "width": 390,
+        "x": 20,
+        "y": 239.046875
+      },
+      "minimum": 44,
+      "name": "control:1"
+    },
+    {
+      "bounds": {
+        "height": 45.5,
+        "width": 390,
+        "x": 20,
+        "y": 317.046875
+      },
+      "minimum": 44,
+      "name": "control:2"
+    },
+    {
+      "bounds": {
+        "height": 45.5,
+        "width": 390,
+        "x": 20,
+        "y": 374.546875
+      },
+      "minimum": 44,
+      "name": "control:3"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 390,
+        "x": 20,
+        "y": 432.046875
+      },
+      "minimum": 44,
+      "name": "control:4"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 390,
+        "x": 20,
+        "y": 784
+      },
+      "minimum": 44,
+      "name": "control:5"
+    }
+  ],
+  "viewport": {
+    "height": 844,
+    "width": 430
+  }
+}

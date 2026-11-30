@@ -1,0 +1,11 @@
+{
+  "dialogs": 0,
+  "focus": {
+    "label": "모달 회귀 검증 할 상세 보기",
+    "tag": "BUTTON",
+    "text": "모달 회귀 검증 할"
+  },
+  "height": 844,
+  "rootInert": false,
+  "width": 390
+}

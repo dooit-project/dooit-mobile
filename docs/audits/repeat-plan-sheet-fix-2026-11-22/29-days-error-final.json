@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "documentWidth": 390,
+  "rows": [
+    {
+      "name": "summary-0",
+      "alignment": "text-block",
+      "bounds": {
+        "x": 38,
+        "y": 327.046875,
+        "width": 145.609375,
+        "height": 26.5
+      },
+      "text": {
+        "x": 70,
+        "y": 328.296875,
+        "width": 113.609375,
+        "height": 24
+      },
+      "icons": [
+        {
+          "x": 38,
+          "y": 327.046875,
+          "width": 24,
+          "height": 26.5
+        }
+      ]
+    },
+    {
+      "name": "summary-1",
+      "alignment": "text-block",
+      "bounds": {
+        "x": 38,
+        "y": 668.546875,
+        "width": 155.5078125,
+        "height": 26.5
+      },
+      "text": {
+        "x": 70,
+        "y": 669.796875,
+        "width": 123.5078125,
+        "height": 24
+      },
+      "icons": [
+        {
+          "x": 38,
+          "y": 668.546875,
+          "width": 24,
+          "height": 26.5
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "name": "닫기",
+      "minimum": 44,
+      "bounds": {
+        "x": 323.7890625,
+        "y": 157.046875,
+        "width": 46.2109375,
+        "height": 44
+      }
+    },
+    {
+      "name": "할 일",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 239.046875,
+        "width": 350,
+        "height": 66
+      }
+    },
+    {
+      "name": "반복   요일 선택  ›",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 317.046875,
+        "width": 350,
+        "height": 45.5
+      }
+    },
+    {
+      "name": "월요일",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 438.546875,
+        "width": 77,
+        "height": 44
+      }
+    },
+    {
+      "name": "화요일",
+      "minimum": 44,
+      "bounds": {
+        "x": 105,
+        "y": 438.546875,
+        "width": 77,
+        "height": 44
+      }
+    },
+    {
+      "name": "수요일",
+      "minimum": 44,
+      "bounds": {
+        "x": 190,
+        "y": 438.546875,
+        "width": 77,
+        "height": 44
+      }
+    },
+    {
+      "name": "목요일",
+      "minimum": 44,
+      "bounds": {
+        "x": 275,
+        "y": 438.546875,
+        "width": 77,
+        "height": 44
+      }
+    },
+    {
+      "name": "금요일",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 490.546875,
+        "width": 77,
+        "height": 44
+      }
+    },
+    {
+      "name": "토요일",
+      "minimum": 44,
+      "bounds": {
+        "x": 105,
+        "y": 490.546875,
+        "width": 77,
+        "height": 44
+      }
+    },
+    {
+      "name": "일요일",
+      "minimum": 44,
+      "bounds": {
+        "x": 190,
+        "y": 490.546875,
+        "width": 77,
+        "height": 44
+      }
+    },
+    {
+      "name": "완료",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 546.546875,
+        "width": 350,
+        "height": 44
+      }
+    },
+    {
+      "name": "설정 변경 취소",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 602.546875,
+        "width": 350,
+        "height": 44
+      }
+    },
+    {
+      "name": "시작일   오늘부터  ›",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 658.546875,
+        "width": 350,
+        "height": 45.5
+      }
+    },
+    {
+      "name": "추가 설정 · 선택 ⌄",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 716.046875,
+        "width": 350,
+        "height": 44
+      }
+    },
+    {
+      "name": "추가하기",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 784,
+        "width": 350,
+        "height": 44
+      }
+    }
+  ],
+  "cta": [
+    {
+      "x": 20,
+      "y": 784,
+      "width": 350,
+      "height": 44
+    }
+  ],
+  "errors": [
+    {
+      "field": "반복   요일 선택  ›",
+      "invalid": "true",
+      "describedby": "_r_30_",
+      "input": {
+        "x": 20,
+        "y": 317.046875,
+        "width": 350,
+        "height": 45.5
+      },
+      "description": {
+        "x": 20,
+        "y": 374.546875,
+        "width": 350,
+        "height": 24
+      },
+      "text": "반복할 요일을 하나 이상 선택해 주세요.",
+      "focus": true
+    }
+  ]
+}

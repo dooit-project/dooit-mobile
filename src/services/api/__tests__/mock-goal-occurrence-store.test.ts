@@ -51,6 +51,42 @@ describe('Goal occurrence and Task integration', () => {
     return mockApiClient.get<TaskResponse>(`/api/v1/tasks/${id}`);
   }
 
+  it('keeps absent minimum nullable and rejects MINIMUM without mutating occurrence or task', async () => {
+    await setup({ minimumAction: null });
+    const [before] = await list();
+    expect(before.snapshotMinimumActionText).toBeNull();
+    const taskBefore = await task(before.linkedTaskId!);
+    await expect(
+      mockApiClient.put(`${PATH}/${before.id}/result`, {
+        actionVariant: 'MINIMUM',
+        practicedAt: `${TODAY}T12:00:00`,
+        occurrenceVersion: before.occurrenceVersion,
+      }),
+    ).rejects.toMatchObject({ status: 400, code: 10001 });
+    expect((await list())[0]).toEqual(before);
+    expect(await task(before.linkedTaskId!)).toEqual(taskBefore);
+  });
+
+  it('keeps a recorded minimum snapshot when a new full version removes the minimum', async () => {
+    const { plan, request } = await setup();
+    const [before] = await list();
+    await mockApiClient.put(`${PATH}/${before.id}/result`, {
+      actionVariant: 'MINIMUM',
+      practicedAt: `${TODAY}T12:00:00`,
+      occurrenceVersion: before.occurrenceVersion,
+    });
+    await mockApiClient.patch(`/api/v1/goal-plans/${plan.id}`, {
+      ...request,
+      minimumAction: null,
+      effectiveFromDate: TODAY,
+    });
+    const [recorded] = await list();
+    expect(recorded.snapshotMinimumActionText).toBe('3개 읽기');
+    expect(recorded.result?.actionVariant).toBe('MINIMUM');
+    const [future] = await list('2026-10-19', '2026-10-19');
+    expect(future.snapshotMinimumActionText).toBeNull();
+  });
+
   it('materializes inclusive ranges once, omits Tasks for past dates and avoids Task notifications', async () => {
     await setup();
     const rows = await list('2026-10-17', '2026-10-19');

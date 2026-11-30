@@ -1,0 +1,24 @@
+
+> dooit-mobile@1.0.0 validate
+> npm run typecheck && npm run lint && npm run format:check && npm run docs:check && npm run check:release-static && npm test
+
+
+> dooit-mobile@1.0.0 typecheck
+> tsc --noEmit
+
+
+> dooit-mobile@1.0.0 lint
+> expo lint --max-warnings=0
+
+
+> dooit-mobile@1.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+[warn] docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/01-normal-390.json
+[warn] docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/02-days-390.json
+[warn] docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/05-normal-320.json
+[warn] docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/06-normal-430.json
+[warn] docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/07-short-390.json
+[warn] docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/README.md
+[warn] Code style issues found in 6 files. Run Prettier with --write to fix.

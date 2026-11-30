@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "documentWidth": 390,
+  "active": "반복할 일 추가",
+  "rows": [
+    {
+      "name": "summary-0",
+      "alignment": "text-block",
+      "bounds": {
+        "x": 38,
+        "y": 325.046875,
+        "width": 113.9921875,
+        "height": 26.5
+      },
+      "text": {
+        "x": 70,
+        "y": 326.296875,
+        "width": 81.9921875,
+        "height": 24
+      },
+      "icons": [
+        {
+          "x": 38,
+          "y": 325.046875,
+          "width": 24,
+          "height": 26.5
+        }
+      ]
+    },
+    {
+      "name": "summary-1",
+      "alignment": "text-block",
+      "bounds": {
+        "x": 38,
+        "y": 382.546875,
+        "width": 155.5078125,
+        "height": 26.5
+      },
+      "text": {
+        "x": 70,
+        "y": 383.796875,
+        "width": 123.5078125,
+        "height": 24
+      },
+      "icons": [
+        {
+          "x": 38,
+          "y": 382.546875,
+          "width": 24,
+          "height": 26.5
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "name": "닫기",
+      "minimum": 44,
+      "bounds": {
+        "x": 323.7890625,
+        "y": 157.046875,
+        "width": 46.2109375,
+        "height": 44
+      }
+    },
+    {
+      "name": "반복   매일  ›",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 315.046875,
+        "width": 350,
+        "height": 45.5
+      }
+    },
+    {
+      "name": "시작일   오늘부터  ›",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 372.546875,
+        "width": 350,
+        "height": 45.5
+      }
+    },
+    {
+      "name": "추가 설정 · 선택 ⌄",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 430.046875,
+        "width": 350,
+        "height": 44
+      }
+    },
+    {
+      "name": "추가하기",
+      "minimum": 44,
+      "bounds": {
+        "x": 20,
+        "y": 486.046875,
+        "width": 350,
+        "height": 44
+      }
+    }
+  ]
+}

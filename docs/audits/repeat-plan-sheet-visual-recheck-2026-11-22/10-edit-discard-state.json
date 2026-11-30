@@ -1,0 +1,11 @@
+{
+  "dialogs": 0,
+  "focus": {
+    "label": "영단어 30개 외우기, 매일, 수정",
+    "tag": "BUTTON",
+    "text": "영단어 30개 외우기매일"
+  },
+  "height": 844,
+  "rootInert": false,
+  "width": 390
+}

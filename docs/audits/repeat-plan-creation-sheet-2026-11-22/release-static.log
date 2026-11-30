@@ -1,0 +1,42 @@
+
+> dooit-mobile@1.0.0 check:release-static
+> npm run check:release-assets && npm run check:android-apk && npm run check:web-route-fallback && npm run check:quick-capture-widget
+
+
+> dooit-mobile@1.0.0 check:release-assets
+> node scripts/check-release-assets-config.js
+
+✓ App display name is Dooit
+✓ App slug is dooit-mobile
+✓ Deep link scheme is dooit
+✓ Splash screen plugin is configured
+✓ Splash background keeps the white mark visible
+✓ assets/images/icon.png exists
+✓ assets/images/icon.png exists
+✓ assets/images/android-icon-foreground.png exists
+✓ assets/images/android-icon-background.png exists
+✓ assets/images/android-icon-monochrome.png exists
+✓ assets/images/favicon.png exists
+✓ assets/images/icon.png is 1024×1024
+✓ assets/images/android-icon-foreground.png is 512×512
+✓ assets/images/android-icon-background.png is 512×512
+✓ assets/images/android-icon-monochrome.png is 432×432
+✓ assets/images/favicon.png is 48×48
+✓ assets/images/splash-icon.png is 228×213
+
+Release assets/config check passed.
+
+> dooit-mobile@1.0.0 check:android-apk
+> node scripts/check-android-apk-config.js
+
+Android APK config check passed.
+
+> dooit-mobile@1.0.0 check:web-route-fallback
+> node scripts/check-web-route-fallback.js
+
+Web route fallback check passed.
+
+> dooit-mobile@1.0.0 check:quick-capture-widget
+> node scripts/check-quick-capture-widget-config.js
+
+Quick capture widget config check passed.

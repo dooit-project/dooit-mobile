@@ -18,6 +18,8 @@ import {
   useWindowDimensions,
 } from 'react-native';
 
+import { acquireInertElements } from './modal-isolation';
+
 import { radii, sizes, spacing, typography, useAppTheme } from '@/theme';
 import { AppIcon, type AppIconName } from './app-icon';
 import { AppText } from './app-text';
@@ -204,12 +206,10 @@ function ActionMenuOverlay({
     const menu = menuRef.current as unknown as HTMLElement | null;
     if (!host || !menu) return;
     // Keep the host visible but prevent background keyboard/screen-reader actions.
-    const siblings = [...(host.parentElement?.children ?? [])]
-      .filter((node): node is HTMLElement => node !== host && node instanceof HTMLElement)
-      .map((element) => ({ element, inert: element.inert }));
-    siblings.forEach(({ element }) => {
-      element.inert = true;
-    });
+    const siblings = [...(host.parentElement?.children ?? [])].filter(
+      (node): node is HTMLElement => node !== host && node instanceof HTMLElement,
+    );
+    const releaseIsolation = acquireInertElements(siblings);
     const entries = () => [...menu.querySelectorAll<HTMLElement>('[role="menuitem"]')];
     const keyDown = (event: KeyboardEvent) => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -260,9 +260,7 @@ function ActionMenuOverlay({
     document.addEventListener('keydown', keyDown, true);
     return () => {
       document.removeEventListener('keydown', keyDown, true);
-      siblings.forEach(({ element, inert }) => {
-        element.inert = inert;
-      });
+      releaseIsolation();
     };
   }, [anchorRef]);
   const choose = (item: MenuItem) => {

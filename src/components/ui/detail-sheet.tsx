@@ -23,6 +23,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { sizes, spacing, useAppTheme, useMobileLayout } from '@/theme';
 
+import { isolateModal } from './modal-isolation';
+
 let openingControl: HTMLElement | null = null;
 
 /** Capture the initiating control before the navigator hides its screen and blurs it. */
@@ -50,6 +52,7 @@ export function DetailSheet({
   header,
   notice,
   overlay,
+  footer,
   label,
   onClose,
   expanded = false,
@@ -63,6 +66,7 @@ export function DetailSheet({
   header: ReactNode;
   notice?: ReactNode;
   overlay?: ReactNode;
+  footer?: ReactNode;
   label: string;
   onClose: () => void;
   expanded?: boolean;
@@ -116,16 +120,7 @@ export function DetailSheet({
     if (!dialog) return;
     const previous = openingControl ?? (document.activeElement as HTMLElement | null);
     openingControl = null;
-    const siblings: { element: HTMLElement; inert: boolean }[] = [];
-    // Keep the route background visible, but remove it from keyboard/assistive navigation.
-    for (let node: HTMLElement | null = dialog; node?.parentElement; node = node.parentElement) {
-      for (const child of node.parentElement.children) {
-        if (child !== node && child instanceof HTMLElement) {
-          siblings.push({ element: child, inert: child.inert });
-          child.inert = true;
-        }
-      }
-    }
+    const releaseIsolation = isolateModal(dialog);
     const focusable = () =>
       [
         ...dialog.querySelectorAll<HTMLElement>(
@@ -174,9 +169,7 @@ export function DetailSheet({
       cancelAnimationFrame(frame);
       document.removeEventListener('keydown', onKeyDown, true);
       document.removeEventListener('focusin', containFocus);
-      siblings.forEach(({ element, inert }) => {
-        element.inert = inert;
-      });
+      releaseIsolation();
       // The stack can reveal its previous screen after this route unmounts.
       const restore = (remaining: number) => {
         const available = (element: HTMLElement) =>
@@ -189,8 +182,8 @@ export function DetailSheet({
           ? [...document.querySelectorAll<HTMLElement>('[aria-label]')].find((element) => {
               const label = element.getAttribute('aria-label') ?? '';
               return (
-                label.startsWith(returnLabelRef.current!) &&
-                label.endsWith('상세 보기') &&
+                (label === returnLabelRef.current ||
+                  (label.startsWith(returnLabelRef.current!) && label.endsWith('상세 보기'))) &&
                 available(element)
               );
             })
@@ -241,6 +234,7 @@ export function DetailSheet({
         ) : null}
         <ScrollView
           ref={scrollRef}
+          style={footer ? { flex: 1, minHeight: 0 } : undefined}
           onScroll={onScroll}
           scrollEventThrottle={16}
           automaticallyAdjustKeyboardInsets
@@ -255,6 +249,20 @@ export function DetailSheet({
         >
           {children}
         </ScrollView>
+        {footer ? (
+          <View
+            style={{
+              paddingHorizontal: screenPadding,
+              paddingTop: spacing[3],
+              paddingBottom: Math.max(insets.bottom, spacing[4]),
+              borderTopWidth: 1,
+              borderTopColor: theme.colors.border,
+              flexShrink: 0,
+            }}
+          >
+            {footer}
+          </View>
+        ) : null}
         {overlay}
       </Animated.View>
     </KeyboardAvoidingView>

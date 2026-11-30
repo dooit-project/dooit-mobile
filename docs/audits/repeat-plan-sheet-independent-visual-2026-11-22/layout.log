@@ -1,0 +1,10 @@
+
+> dooit-mobile@1.0.0 check:ui-layout
+> node scripts/check-ui-layout.js docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/01-normal-390.json docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/02-days-390.json docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/05-normal-320.json docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/06-normal-430.json docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/07-short-390.json docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/19-matched-actual-390.json
+
+docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/01-normal-390.json: 2행 / 5조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/02-days-390.json: 2행 / 14조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/05-normal-320.json: 2행 / 5조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/06-normal-430.json: 2행 / 5조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/07-short-390.json: 2행 / 5조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-independent-visual-2026-11-22/19-matched-actual-390.json: 2행 / 5조작 영역 기하 검사 통과

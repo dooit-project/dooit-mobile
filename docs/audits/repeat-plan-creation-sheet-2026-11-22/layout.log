@@ -1,0 +1,15 @@
+
+> dooit-mobile@1.0.0 check:ui-layout
+> node scripts/check-ui-layout.js docs/audits/repeat-plan-creation-sheet-2026-11-22/01-normal-390.json docs/audits/repeat-plan-creation-sheet-2026-11-22/02-settings-390.json docs/audits/repeat-plan-creation-sheet-2026-11-22/03-empty-error-390.json docs/audits/repeat-plan-creation-sheet-2026-11-22/04-days-error-390.json docs/audits/repeat-plan-creation-sheet-2026-11-22/06-existing-edit-390.json docs/audits/repeat-plan-creation-sheet-2026-11-22/07-optional-edit-390.json docs/audits/repeat-plan-creation-sheet-2026-11-22/08-date-error-390.json docs/audits/repeat-plan-creation-sheet-2026-11-22/09-long-action-390.json docs/audits/repeat-plan-creation-sheet-2026-11-22/normal-320.json docs/audits/repeat-plan-creation-sheet-2026-11-22/normal-430.json docs/audits/repeat-plan-creation-sheet-2026-11-22/short-height-390.json
+
+docs/audits/repeat-plan-creation-sheet-2026-11-22/01-normal-390.json: 2행 / 5조작 영역 기하 검사 통과
+docs/audits/repeat-plan-creation-sheet-2026-11-22/02-settings-390.json: 2행 / 14조작 영역 기하 검사 통과
+docs/audits/repeat-plan-creation-sheet-2026-11-22/03-empty-error-390.json: 2행 / 5조작 영역 기하 검사 통과
+docs/audits/repeat-plan-creation-sheet-2026-11-22/04-days-error-390.json: 2행 / 14조작 영역 기하 검사 통과
+docs/audits/repeat-plan-creation-sheet-2026-11-22/06-existing-edit-390.json: 2행 / 7조작 영역 기하 검사 통과
+docs/audits/repeat-plan-creation-sheet-2026-11-22/07-optional-edit-390.json: 2행 / 7조작 영역 기하 검사 통과
+docs/audits/repeat-plan-creation-sheet-2026-11-22/08-date-error-390.json: 2행 / 7조작 영역 기하 검사 통과
+docs/audits/repeat-plan-creation-sheet-2026-11-22/09-long-action-390.json: 2행 / 5조작 영역 기하 검사 통과
+docs/audits/repeat-plan-creation-sheet-2026-11-22/normal-320.json: 2행 / 5조작 영역 기하 검사 통과
+docs/audits/repeat-plan-creation-sheet-2026-11-22/normal-430.json: 2행 / 5조작 영역 기하 검사 통과
+docs/audits/repeat-plan-creation-sheet-2026-11-22/short-height-390.json: 2행 / 5조작 영역 기하 검사 통과

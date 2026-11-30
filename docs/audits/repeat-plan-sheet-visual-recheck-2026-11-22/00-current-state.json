@@ -1,0 +1,11 @@
+{
+  "dialogs": 2,
+  "focus": {
+    "label": "닫기",
+    "tag": "BUTTON",
+    "text": "×"
+  },
+  "height": 844,
+  "rootInert": true,
+  "width": 390
+}

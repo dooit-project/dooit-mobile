@@ -1,0 +1,18 @@
+{"focused": "@e957", "effects": {"settled": true, "page": "unchanged"}}
+{"pressed": "Enter", "effects": {"settled": true, "page": {"lines": ["    - button \"반복 화 · 수 · 목 · 금 · 토 · 일 ›\" [ref=e948]", "      - StaticText \"반복   화 · 수 · 목 · 금 · 토 · 일  ›\""], "removedLines": 2, "full": false, "truncated": false}}}
+{"focused": "@e958", "effects": {"settled": true, "page": "unchanged"}}
+{"pressed": "Enter", "effects": {"settled": true, "page": {"lines": ["    - button \"반복 수 · 목 · 금 · 토 · 일 ›\" [ref=e948]", "      - StaticText \"반복   수 · 목 · 금 · 토 · 일  ›\""], "removedLines": 2, "full": false, "truncated": false}}}
+{"focused": "@e959", "effects": {"settled": true, "page": "unchanged"}}
+{"pressed": "Enter", "effects": {"settled": true, "page": {"lines": ["    - button \"반복 목 · 금 · 토 · 일 ›\" [ref=e948]", "      - StaticText \"반복   목 · 금 · 토 · 일  ›\""], "removedLines": 2, "full": false, "truncated": false}}}
+{"focused": "@e960", "effects": {"settled": true, "page": "unchanged"}}
+{"pressed": "Enter", "effects": {"settled": true, "page": {"lines": ["    - button \"반복 금 · 토 · 일 ›\" [ref=e948]", "      - StaticText \"반복   금 · 토 · 일  ›\""], "removedLines": 2, "full": false, "truncated": false}}}
+{"focused": "@e961", "effects": {"settled": true, "page": "unchanged"}}
+{"pressed": "Enter", "effects": {"settled": true, "page": {"lines": ["    - button \"반복 토 · 일 ›\" [ref=e948]", "      - StaticText \"반복   토 · 일  ›\""], "removedLines": 2, "full": false, "truncated": false}}}
+{"focused": "@e962", "effects": {"settled": true, "page": "unchanged"}}
+{"pressed": "Enter", "effects": {"settled": true, "page": {"lines": ["    - button \"반복 일 ›\" [ref=e948]", "      - StaticText \"반복   일  ›\""], "removedLines": 2, "full": false, "truncated": false}}}
+{"focused": "@e963", "effects": {"settled": true, "page": "unchanged"}}
+{"pressed": "Enter", "effects": {"settled": true, "page": {"lines": ["    - button \"반복 요일 선택 ›\" [ref=e948]", "      - StaticText \"반복   요일 선택  ›\""], "removedLines": 2, "full": false, "truncated": false}}}
+{"focused": "@e947", "effects": {"settled": true, "page": "unchanged"}}
+{"pressed": "Enter", "effects": {"settled": true, "page": {"lines": ["    - alert", "      - StaticText \"반복할 요일을 하나 이상 선택해 주세요.\""], "removedLines": 0, "full": false, "truncated": false}}}
+{"focused": "@e956", "effects": {"settled": true, "page": "unchanged"}}
+{"pressed": "Enter", "effects": {"settled": true, "page": {"lines": [], "removedLines": 21, "full": false, "truncated": false}}}

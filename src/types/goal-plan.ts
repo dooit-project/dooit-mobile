@@ -53,7 +53,7 @@ export type GoalPlanCreateRequest = {
   triggerText?: string | null;
   schedule: GoalPlanScheduleRequest;
   standardAction: GoalPlanActionRequest;
-  minimumAction: GoalPlanActionRequest;
+  minimumAction?: GoalPlanActionRequest | null;
   nextAction?: string | null;
 };
 /** Full content replacement, including null/omitted goalId becoming independent. */
@@ -71,7 +71,7 @@ export type GoalPlanResponse = {
   triggerText: string | null;
   schedule: GoalPlanScheduleResponse;
   standardAction: GoalPlanActionResponse;
-  minimumAction: GoalPlanActionResponse;
+  minimumAction: GoalPlanActionResponse | null;
   nextAction: string | null;
   archivedAt: LocalDateTimeString | null;
   createdAt: LocalDateTimeString;
@@ -128,7 +128,7 @@ export type GoalPlanOccurrenceResponse = {
   snapshotPlanName: string;
   snapshotTriggerText: string | null;
   snapshotStandardActionText: string;
-  snapshotMinimumActionText: string;
+  snapshotMinimumActionText: string | null;
   snapshotNextAction: string | null;
   occurrenceVersion: number;
   result: GoalPracticeResultResponse | null;

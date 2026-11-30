@@ -1,0 +1,7 @@
+
+> dooit-mobile@1.0.0 docs:check
+> node scripts/check-doc-links.js && node scripts/check-screenshot-freshness.js
+
+All local document/source markdown links exist.
+Screenshot freshness check failed:
+Canonical screenshots are 32 days old (refresh every 30 days). Recapture and update docs/screenshots/manifest.json.

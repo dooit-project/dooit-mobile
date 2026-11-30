@@ -96,7 +96,7 @@ function copy(plan: GoalPlanResponse): GoalPlanResponse {
     ...plan,
     schedule: { ...plan.schedule, days: [...plan.schedule.days] },
     standardAction: { ...plan.standardAction },
-    minimumAction: { ...plan.minimumAction },
+    minimumAction: plan.minimumAction ? { ...plan.minimumAction } : null,
   };
 }
 
@@ -124,7 +124,7 @@ export function createMockGoalPlanStore(
       triggerText: text(request.triggerText, goalPlanLimits.triggerText),
       schedule: schedule(request.schedule),
       standardAction: action(request.standardAction),
-      minimumAction: action(request.minimumAction),
+      minimumAction: request.minimumAction == null ? null : action(request.minimumAction),
       nextAction: text(request.nextAction, goalPlanLimits.nextAction),
     };
   }
