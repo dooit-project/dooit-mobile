@@ -1,0 +1,14 @@
+
+> dooit-mobile@1.0.0 test
+> jest --runInBand --runTestsByPath src/features/goals/__tests__/goal-plan-form-values.test.ts src/services/api/__tests__/mock-goal-plan-store.test.ts src/services/api/__tests__/mock-goal-occurrence-store.test.ts src/components/ui/__tests__/confirm-dialog.test.tsx
+
+PASS src/features/goals/__tests__/goal-plan-form-values.test.ts
+PASS src/components/ui/__tests__/confirm-dialog.test.tsx
+PASS src/services/api/__tests__/mock-goal-occurrence-store.test.ts
+PASS src/services/api/__tests__/mock-goal-plan-store.test.ts
+
+Test Suites: 4 passed, 4 total
+Tests:       33 passed, 33 total
+Snapshots:   0 total
+Time:        0.692 s, estimated 1 s
+Ran all test suites within paths "src/features/goals/__tests__/goal-plan-form-values.test.ts", "src/services/api/__tests__/mock-goal-plan-store.test.ts", "src/services/api/__tests__/mock-goal-occurrence-store.test.ts", "src/components/ui/__tests__/confirm-dialog.test.tsx".

@@ -1,0 +1,185 @@
+{
+  "url": "http://localhost:8091/plan",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1,
+    "light": true
+  },
+  "active": {
+    "tag": "DIV",
+    "label": "반복할 일 추가",
+    "value": null,
+    "rect": {
+      "x": 0,
+      "y": 253.203125,
+      "width": 390,
+      "height": 590.796875,
+      "bottom": 844
+    },
+    "padding": ["0px", "0px", "0px", "0px"],
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "invalid": null,
+    "describedby": null,
+    "description": null,
+    "scrollTop": 0,
+    "scrollHeight": 591,
+    "clientHeight": 591
+  },
+  "root": {
+    "inert": true
+  },
+  "dialog": {
+    "tag": "DIV",
+    "label": "반복할 일 추가",
+    "value": null,
+    "rect": {
+      "x": 0,
+      "y": 253.203125,
+      "width": 390,
+      "height": 590.796875,
+      "bottom": 844
+    },
+    "padding": ["0px", "0px", "0px", "0px"],
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "invalid": null,
+    "describedby": null,
+    "description": null,
+    "scrollTop": 0,
+    "scrollHeight": 591,
+    "clientHeight": 591
+  },
+  "fields": [
+    {
+      "tag": "TEXTAREA",
+      "label": "할 일",
+      "value": "영단어 30개 외우기",
+      "rect": {
+        "x": 20,
+        "y": 381.203125,
+        "width": 350,
+        "height": 72,
+        "bottom": 453.203125
+      },
+      "padding": ["12px", "12px", "12px", "12px"],
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 70,
+      "clientHeight": 70
+    }
+  ],
+  "controls": [
+    {
+      "tag": "BUTTON",
+      "label": "닫기",
+      "value": "",
+      "rect": {
+        "x": 336,
+        "y": 268.203125,
+        "width": 44,
+        "height": 44,
+        "bottom": 312.203125
+      },
+      "padding": ["0px", "0px", "0px", "0px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 40,
+      "clientHeight": 40
+    },
+    {
+      "tag": "BUTTON",
+      "label": "반복, 매일, 변경",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 477.203125,
+        "width": 350,
+        "height": 64,
+        "bottom": 541.203125
+      },
+      "padding": ["12px", "0px", "12px", "0px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 64,
+      "clientHeight": 64
+    },
+    {
+      "tag": "BUTTON",
+      "label": "시작일, 오늘부터, 변경",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 541.203125,
+        "width": 350,
+        "height": 64,
+        "bottom": 605.203125
+      },
+      "padding": ["12px", "0px", "12px", "0px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 63,
+      "clientHeight": 63
+    },
+    {
+      "tag": "BUTTON",
+      "label": "추가 설정 · 선택",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 605.203125,
+        "width": 350,
+        "height": 48,
+        "bottom": 653.203125
+      },
+      "padding": ["0px", "0px", "0px", "0px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 48,
+      "clientHeight": 48
+    },
+    {
+      "tag": "BUTTON",
+      "label": "추가하기",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 746,
+        "width": 350,
+        "height": 48,
+        "bottom": 794
+      },
+      "padding": ["8px", "16px", "8px", "16px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 44,
+      "clientHeight": 44
+    }
+  ],
+  "scrolls": []
+}

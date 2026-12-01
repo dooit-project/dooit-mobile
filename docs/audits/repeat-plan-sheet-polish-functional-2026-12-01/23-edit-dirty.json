@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "fill",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--element",
+    "@e45",
+    "--value",
+    "버리기 전 임시 편집",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"17f70901-8add-4ba3-938e-9526a2b0cb53\",\n  \"ok\": true,\n  \"result\": {\n    \"filled\": \"@e45\",\n    \"effects\": {\n      \"settled\": true,\n      \"page\": {\n        \"lines\": [\n          \"        - textbox \\\"할 일\\\" [ref=e45]: 버리기 전 임시 편집\",\n          \"          - StaticText \\\"버리기 전 임시 편집\\\"\"\n        ],\n        \"removedLines\": 2,\n        \"full\": false,\n        \"truncated\": false\n      }\n    }\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

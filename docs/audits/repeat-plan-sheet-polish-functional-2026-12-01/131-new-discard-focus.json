@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "focus",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--element",
+    "@e159",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"1d291b4a-3368-415f-9532-9cacf31f7d2b\",\n  \"ok\": true,\n  \"result\": {\n    \"focused\": \"@e159\",\n    \"effects\": {\n      \"settled\": true,\n      \"page\": {\n        \"lines\": [\n          \"- alertdialog \\\"입력한 내용을 버릴까요?\\\"\",\n          \"  - generic\",\n          \"    - heading \\\"입력한 내용을 버릴까요?\\\" [level=1, ref=e158]\",\n          \"    - StaticText \\\"저장하지 않은 변경이 있어요.\\\"\",\n          \"  - generic\",\n          \"    - button \\\"버리기\\\" [ref=e159]\",\n          \"      - StaticText \\\"버리기\\\"\",\n          \"    - button \\\"계속 작성\\\" [ref=e160]\",\n          \"      - StaticText \\\"계속 작성\\\"\"\n        ],\n        \"removedLines\": 0,\n        \"full\": true,\n        \"truncated\": false\n      }\n    }\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

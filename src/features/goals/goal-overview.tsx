@@ -675,6 +675,7 @@ function GoalWorkspace({ scope }: { scope: string }) {
                   <GoalPlanList
                     key={current.key}
                     goal={current.value}
+                    goalColor={color(current)}
                     disabled={Boolean(confirmation) || status.isPending || menu || all}
                     onEditingChange={setPlansEditing}
                   />

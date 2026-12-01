@@ -1,0 +1,204 @@
+{
+  "url": "http://localhost:8091/plan",
+  "width": 390,
+  "height": 480,
+  "light": true,
+  "active": {
+    "tag": "TEXTAREA",
+    "label": "할 일",
+    "text": "",
+    "value": "",
+    "rect": {
+      "x": 20,
+      "y": 147.203125,
+      "width": 350,
+      "height": 72,
+      "bottom": 219.203125
+    },
+    "invalid": "true",
+    "describedby": "_r_5s_",
+    "expanded": null,
+    "selected": null
+  },
+  "rootInert": true,
+  "dialogs": [
+    {
+      "tag": "DIV",
+      "label": null,
+      "text": "반복할 일 추가\n토익 900점 받기\n\n할 일\n할 일을 입력해 주세요.\n\n반복\n매일\n\n\n시작일\n오늘부터\n\n\n추가 설정 · 선택\n추가하기\n반복과 시작일은 나중에도 바꿀 수 있어요.",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 480,
+        "bottom": 480
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "DIV",
+      "label": "반복할 일 추가",
+      "text": "반복할 일 추가\n토익 900점 받기\n\n할 일\n할 일을 입력해 주세요.\n\n반복\n매일\n\n\n시작일\n오늘부터\n\n\n추가 설정 · 선택\n추가하기\n반복과 시작일은 나중에도 바꿀 수 있어요.",
+      "rect": {
+        "x": 0,
+        "y": 19.203125,
+        "width": 390,
+        "height": 460.796875,
+        "bottom": 480
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    }
+  ],
+  "controls": [
+    {
+      "tag": "BUTTON",
+      "label": "닫기",
+      "text": "",
+      "value": "",
+      "rect": {
+        "x": 336,
+        "y": 34.203125,
+        "width": 44,
+        "height": 44,
+        "bottom": 78.203125
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "TEXTAREA",
+      "label": "할 일",
+      "text": "",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 147.203125,
+        "width": 350,
+        "height": 72,
+        "bottom": 219.203125
+      },
+      "invalid": "true",
+      "describedby": "_r_5s_",
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "DIV",
+      "label": null,
+      "text": "할 일을 입력해 주세요.",
+      "rect": {
+        "x": 20,
+        "y": 227.203125,
+        "width": 350,
+        "height": 18,
+        "bottom": 245.203125
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "BUTTON",
+      "label": "반복, 매일, 변경",
+      "text": "\n반복\n매일\n",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 269.203125,
+        "width": 350,
+        "height": 64,
+        "bottom": 333.203125
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "BUTTON",
+      "label": "시작일, 오늘부터, 변경",
+      "text": "\n시작일\n오늘부터\n",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 333.203125,
+        "width": 350,
+        "height": 64,
+        "bottom": 397.203125
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "BUTTON",
+      "label": "추가 설정 · 선택",
+      "text": "\n추가 설정 · 선택",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 397.203125,
+        "width": 350,
+        "height": 48,
+        "bottom": 445.203125
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "BUTTON",
+      "label": "추가하기",
+      "text": "추가하기",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 382,
+        "width": 350,
+        "height": 48,
+        "bottom": 430
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    }
+  ],
+  "scrolls": [
+    {
+      "rect": {
+        "x": 0,
+        "y": 95.203125,
+        "width": 390,
+        "height": 270.796875,
+        "bottom": 366
+      },
+      "top": 0,
+      "height": 366,
+      "client": 271
+    },
+    {
+      "rect": {
+        "x": 20,
+        "y": 147.203125,
+        "width": 350,
+        "height": 72,
+        "bottom": 219.203125
+      },
+      "top": 0,
+      "height": 70,
+      "client": 70
+    }
+  ]
+}

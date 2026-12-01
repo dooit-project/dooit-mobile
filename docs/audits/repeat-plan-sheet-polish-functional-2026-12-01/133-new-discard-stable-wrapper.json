@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "eval",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--expression",
+    "JSON.stringify((()=>{const box=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom}};const info=e=>({tag:e.tagName,label:e.getAttribute('aria-label'),text:e.innerText,value:e.value,rect:box(e),invalid:e.getAttribute('aria-invalid'),describedby:e.getAttribute('aria-describedby'),expanded:e.getAttribute('aria-expanded'),selected:e.getAttribute('aria-selected')});return {url:location.href,width:innerWidth,height:innerHeight,light:matchMedia('(prefers-color-scheme: light)').matches,active:info(document.activeElement),rootInert:document.getElementById('root')?.inert,dialogs:[...document.querySelectorAll('[role=dialog]')].map(info),controls:[...document.querySelectorAll('[role=dialog] button,[role=dialog] [role=button],input,textarea,[role=alert]')].map(info),scrolls:[...document.querySelectorAll('[role=dialog] *')].filter(e=>['auto','scroll'].includes(getComputedStyle(e).overflowY)).map(e=>({rect:box(e),top:e.scrollTop,height:e.scrollHeight,client:e.clientHeight}))}})())",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"76686341-cf7f-44bb-9e2f-8f81a2fb2e74\",\n  \"ok\": true,\n  \"result\": {\n    \"result\": \"{\\\"url\\\":\\\"http://localhost:8091/plan\\\",\\\"width\\\":390,\\\"height\\\":480,\\\"light\\\":true,\\\"active\\\":{\\\"tag\\\":\\\"BUTTON\\\",\\\"label\\\":\\\"반복 계획 추가\\\",\\\"text\\\":\\\"\\\\n반복 계획 추가\\\",\\\"value\\\":\\\"\\\",\\\"rect\\\":{\\\"x\\\":20,\\\"y\\\":344,\\\"width\\\":350,\\\"height\\\":56,\\\"bottom\\\":400},\\\"invalid\\\":null,\\\"describedby\\\":null,\\\"expanded\\\":null,\\\"selected\\\":null},\\\"rootInert\\\":false,\\\"dialogs\\\":[],\\\"controls\\\":[],\\\"scrolls\\\":[]}\",\n    \"origin\": \"http://localhost:8091/plan\"\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

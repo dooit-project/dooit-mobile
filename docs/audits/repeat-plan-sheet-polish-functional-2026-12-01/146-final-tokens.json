@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "eval",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--expression",
+    "JSON.stringify({field:[...document.querySelectorAll(\"textarea\")].map(e=>({value:e.value,padding:getComputedStyle(e).padding,fontSize:getComputedStyle(e).fontSize,lineHeight:getComputedStyle(e).lineHeight})),sheet:[...document.querySelectorAll(\"[role=dialog][aria-label]\")].map(e=>({height:e.getBoundingClientRect().height,top:e.getBoundingClientRect().top})),horizontalOverflow:document.documentElement.scrollWidth>innerWidth})",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"e5b673d1-7a22-4220-aa74-2b2ed7e3f0ab\",\n  \"ok\": true,\n  \"result\": {\n    \"result\": \"{\\\"field\\\":[{\\\"value\\\":\\\"영단어 30개 외우기\\\",\\\"padding\\\":\\\"12px\\\",\\\"fontSize\\\":\\\"16px\\\",\\\"lineHeight\\\":\\\"24px\\\"}],\\\"sheet\\\":[{\\\"height\\\":590.796875,\\\"top\\\":253.203125}],\\\"horizontalOverflow\\\":false}\",\n    \"origin\": \"http://localhost:8091/plan\"\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

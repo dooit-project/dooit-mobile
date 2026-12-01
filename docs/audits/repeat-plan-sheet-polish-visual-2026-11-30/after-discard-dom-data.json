@@ -1,0 +1,42 @@
+{
+  "active": {
+    "background": "rgba(0, 0, 0, 0)",
+    "clientHeight": 480,
+    "color": "rgb(0, 0, 0)",
+    "describedby": null,
+    "font": "16px \"Apple SD Gothic Neo\"",
+    "fontSize": "16px",
+    "gap": "normal",
+    "inert": false,
+    "invalid": null,
+    "label": null,
+    "lineHeight": "normal",
+    "margin": "0px",
+    "padding": "0px",
+    "rect": {
+      "bottom": 480,
+      "height": 480,
+      "width": 390,
+      "x": 0,
+      "y": 0
+    },
+    "scrollHeight": 480,
+    "scrollTop": 0,
+    "tag": "BODY",
+    "text": "\ndooit\nA little is a beginning.\n일정\n󰄰\n공유 시트 확인\n\n오전 9:00\n\n할 일 추가\n토익 900점 받기\n\n전체 목표\n토익 900점 받기\n\n\n단어 복습\n매일\n\n반복 계획 추가"
+  },
+  "controls": [],
+  "dialogs": [],
+  "root": {
+    "ariaHidden": null,
+    "inert": false
+  },
+  "scrolls": [],
+  "url": "http://localhost:8091/plan",
+  "viewport": {
+    "dpr": 1,
+    "height": 480,
+    "light": true,
+    "width": 390
+  }
+}

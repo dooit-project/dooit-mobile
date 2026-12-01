@@ -1,0 +1,11 @@
+{
+  "id": "6f65666a-1534-479e-8b0d-4ebdea444162",
+  "ok": true,
+  "result": {
+    "result": "{\"active\":{\"background\":\"rgba(0, 0, 0, 0)\",\"clientHeight\":64,\"color\":\"rgb(0, 0, 0)\",\"describedby\":null,\"font\":\"13.3333px Arial\",\"fontSize\":\"13.3333px\",\"gap\":\"20px\",\"inert\":false,\"invalid\":null,\"label\":\"단어 복습, 매일, 수정\",\"lineHeight\":\"normal\",\"margin\":\"0px\",\"padding\":\"8px 4px\",\"rect\":{\"bottom\":245,\"height\":64,\"width\":350,\"x\":20,\"y\":181},\"scrollHeight\":64,\"scrollTop\":0,\"tag\":\"BUTTON\",\"text\":\"\\n단어 복습\\n매일\"},\"controls\":[],\"dialogs\":[],\"root\":{\"ariaHidden\":null,\"inert\":false},\"scrolls\":[],\"url\":\"http://localhost:8091/plan\",\"viewport\":{\"dpr\":1,\"height\":844,\"light\":true,\"width\":390}}",
+    "origin": "http://localhost:8091/plan"
+  },
+  "_meta": {
+    "runtimeId": "b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862"
+  }
+}

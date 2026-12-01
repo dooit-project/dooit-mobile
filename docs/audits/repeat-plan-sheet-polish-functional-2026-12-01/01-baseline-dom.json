@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "eval",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--expression",
+    "JSON.stringify({url:location.href,width:innerWidth,height:innerHeight,dpr:devicePixelRatio,light:matchMedia(\"(prefers-color-scheme: light)\").matches,fields:[...document.querySelectorAll(\"input,textarea\")].map(x=>({label:x.getAttribute(\"aria-label\"),value:x.value})),active:document.activeElement?.getAttribute(\"aria-label\")})",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"5713a369-b5e2-4ed7-b2cc-f925866d4c1d\",\n  \"ok\": true,\n  \"result\": {\n    \"result\": \"{\\\"url\\\":\\\"http://localhost:8091/plan\\\",\\\"width\\\":390,\\\"height\\\":844,\\\"dpr\\\":1,\\\"light\\\":true,\\\"fields\\\":[{\\\"label\\\":\\\"할 일\\\",\\\"value\\\":\\\"영단어 30개 외우기\\\"}],\\\"active\\\":\\\"반복할 일 추가\\\"}\",\n    \"origin\": \"http://localhost:8091/plan\"\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

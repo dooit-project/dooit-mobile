@@ -1,0 +1,166 @@
+{
+  "snapshot": "e5f95d4956c86b838e6dbecedebf14407743bbeded84d74275cd5a5f978a9fca",
+  "reserved_files": [
+    "dooit-mobile/src/features/goals/goal-plan-form.tsx",
+    "dooit-mobile/src/features/goals/goal-plan-list.tsx",
+    "dooit-mobile/src/features/goals/goal-plan-form-values.ts",
+    "dooit-mobile/src/components/ui/detail-sheet.tsx",
+    "dooit-mobile/src/features/tasks/task-form-property-row.tsx",
+    "dooit-mobile/src/components/ui/button.tsx",
+    "dooit-mobile/src/components/ui/app-text.tsx",
+    "dooit-mobile/src/components/ui/text-field.tsx",
+    "dooit-mobile/src/types/goal-plan.ts"
+  ],
+  "sources": [
+    {
+      "path": "dooit-mobile/src/components/ui/app-icon.tsx",
+      "sha256": "2f84829ad0ab1c0271a2f592cce80f84523b8efa9443f69f7426bedddc65000c",
+      "in_reserved_snapshot": false,
+      "changed_in_fix": false,
+      "actual_sha256": "2f84829ad0ab1c0271a2f592cce80f84523b8efa9443f69f7426bedddc65000c",
+      "match": true,
+      "reserved": false,
+      "final_sha256": "2f84829ad0ab1c0271a2f592cce80f84523b8efa9443f69f7426bedddc65000c"
+    },
+    {
+      "path": "dooit-mobile/src/components/ui/detail-sheet.tsx",
+      "sha256": "7c4f64cd640ea777b11d89b0d5ebc7409c08d17e44afd9cfc0ba00d1eea28494",
+      "in_reserved_snapshot": true,
+      "changed_in_fix": false,
+      "actual_sha256": "7c4f64cd640ea777b11d89b0d5ebc7409c08d17e44afd9cfc0ba00d1eea28494",
+      "match": true,
+      "reserved": true,
+      "final_sha256": "7c4f64cd640ea777b11d89b0d5ebc7409c08d17e44afd9cfc0ba00d1eea28494"
+    },
+    {
+      "path": "dooit-mobile/src/features/goals/goal-overview.tsx",
+      "sha256": "14a38ae824bc13cba0a8a0b3c7eab3cc0a6463c47efeeedd4d70741ab5e04de1",
+      "in_reserved_snapshot": false,
+      "changed_in_fix": false,
+      "actual_sha256": "14a38ae824bc13cba0a8a0b3c7eab3cc0a6463c47efeeedd4d70741ab5e04de1",
+      "match": true,
+      "reserved": false,
+      "final_sha256": "14a38ae824bc13cba0a8a0b3c7eab3cc0a6463c47efeeedd4d70741ab5e04de1"
+    },
+    {
+      "path": "dooit-mobile/src/features/goals/goal-plan-form.tsx",
+      "sha256": "8b98e561c7b3f45cfd7fa937120cbd805076145ea564f8d175b0ad047c409a31",
+      "in_reserved_snapshot": true,
+      "changed_in_fix": true,
+      "actual_sha256": "8b98e561c7b3f45cfd7fa937120cbd805076145ea564f8d175b0ad047c409a31",
+      "match": true,
+      "reserved": true,
+      "final_sha256": "8b98e561c7b3f45cfd7fa937120cbd805076145ea564f8d175b0ad047c409a31"
+    },
+    {
+      "path": "dooit-mobile/src/features/goals/goal-plan-list.tsx",
+      "sha256": "0db5919b028ec550aac7db9f319a8438275beabfbd0070f3be1b9c847a45e856",
+      "in_reserved_snapshot": true,
+      "changed_in_fix": false,
+      "actual_sha256": "0db5919b028ec550aac7db9f319a8438275beabfbd0070f3be1b9c847a45e856",
+      "match": true,
+      "reserved": true,
+      "final_sha256": "0db5919b028ec550aac7db9f319a8438275beabfbd0070f3be1b9c847a45e856"
+    },
+    {
+      "path": "dooit-mobile/src/features/tasks/task-form-property-row.tsx",
+      "sha256": "b8152d3a9dc9721294c9c9ee22285326ed864ab3c2f3c9c794ba225532837968",
+      "in_reserved_snapshot": true,
+      "changed_in_fix": false,
+      "actual_sha256": "b8152d3a9dc9721294c9c9ee22285326ed864ab3c2f3c9c794ba225532837968",
+      "match": true,
+      "reserved": true,
+      "final_sha256": "b8152d3a9dc9721294c9c9ee22285326ed864ab3c2f3c9c794ba225532837968"
+    }
+  ],
+  "input_records": {
+    "visual-stage-result.json": {
+      "sha256": "251e47c094d61ae1ae8fc9312fe1467075a89b1e6c086ae36a5d4b1fdf1d74ee",
+      "summary": {
+        "outcome": "changes_requested",
+        "self_test": "fail",
+        "snapshot": "f07c85748ba52d8ed0448b3e6083cf500e7ba48c920998074a55ef042e637766",
+        "acceptance": {
+          "P1": "pass",
+          "P2": "fail",
+          "P3": "pass",
+          "P4": "pass",
+          "P5": "pass"
+        }
+      }
+    },
+    "visual-report.md": {
+      "sha256": "bc0613fe194df0c552b3d402452c21168d091dc3ecc1a4ae0fd5e5d1ff85064b"
+    },
+    "frontend-fix-stage-result.json": {
+      "sha256": "c83fef41d37f94cc7b67272ea3d34073c0992269dfe9f431d4cde0b48254f1f7",
+      "summary": {
+        "outcome": "pass",
+        "self_test": "pass",
+        "snapshot": "e5f95d4956c86b838e6dbecedebf14407743bbeded84d74275cd5a5f978a9fca",
+        "acceptance": {
+          "P1": "pass",
+          "P2": "pass",
+          "P3": "pass",
+          "P4": "pass",
+          "P5": "pass"
+        }
+      }
+    },
+    "frontend-fix-completion.json": {
+      "sha256": "c4ad68683817b13461bea19a80c0b9b117ebd61a7f0f7189435f10d740d83509",
+      "summary": {
+        "stage_id": "340e4404328245f2b61118c34b571a6b",
+        "role": "visual_review",
+        "phase": "ready",
+        "attempt": 4,
+        "reviewed_snapshot": "e5f95d4956c86b838e6dbecedebf14407743bbeded84d74275cd5a5f978a9fca",
+        "acceptance": {
+          "P1": "Implement approved v3 light sheet hierarchy, selected-goal context, one action/defaults/optional extras,64px separately aligned property rows,48px left disclosure with external margin0,scoped70% normal height and48px bottom CTA; no new structure.",
+          "P2": "Reference and current actual light390x844 normal values match; all six visual dimensions explicitly assessed full/detail at actual/enlarged sizes; no geometry-only or generated-image pass; other viewport/long/short/dark limits distinguished.",
+          "P3": "Preserve nullable minimum/name/action and optional-field values; create/edit/save/settings/cancel/discard/error/stale/pending behavior and source contracts; no fabricated minimum or data loss.",
+          "P4": "Actual320/390/430 and short-height mock Web checks, empty/day/date errors visible and linked, text/row/group alignment and44px controls; shared Task/modal regressions if common changes; native/OSkeyboard/live excluded unless observed.",
+          "P5": "Required npm validate attempted, relevant tests/code/static checks pass; existing canonical screenshot expiry reported separately without date edits; existing docs/design drafts preserved; server/global/settings/commit/push/deploy untouched."
+        }
+      }
+    },
+    "visual-recheck-reservation.json": {
+      "sha256": "d710f020fafdf19f10292e7502d781a79da519566dd3c00fffa7e98ef557b2bd",
+      "summary": {
+        "stage_id": "340e4404328245f2b61118c34b571a6b",
+        "role": "visual_review",
+        "phase": "ready",
+        "attempt": 4,
+        "reviewed_snapshot": "e5f95d4956c86b838e6dbecedebf14407743bbeded84d74275cd5a5f978a9fca",
+        "acceptance": {
+          "P1": "Implement approved v3 light sheet hierarchy, selected-goal context, one action/defaults/optional extras,64px separately aligned property rows,48px left disclosure with external margin0,scoped70% normal height and48px bottom CTA; no new structure.",
+          "P2": "Reference and current actual light390x844 normal values match; all six visual dimensions explicitly assessed full/detail at actual/enlarged sizes; no geometry-only or generated-image pass; other viewport/long/short/dark limits distinguished.",
+          "P3": "Preserve nullable minimum/name/action and optional-field values; create/edit/save/settings/cancel/discard/error/stale/pending behavior and source contracts; no fabricated minimum or data loss.",
+          "P4": "Actual320/390/430 and short-height mock Web checks, empty/day/date errors visible and linked, text/row/group alignment and44px controls; shared Task/modal regressions if common changes; native/OSkeyboard/live excluded unless observed.",
+          "P5": "Required npm validate attempted, relevant tests/code/static checks pass; existing canonical screenshot expiry reported separately without date edits; existing docs/design drafts preserved; server/global/settings/commit/push/deploy untouched."
+        }
+      }
+    },
+    "entry-input.json": {
+      "sha256": "23999376f6ec2773457ab495c728d84c8358c5d67e9753cdd51993671ccc7bd3",
+      "summary": {
+        "acceptance": {
+          "P1": "Implement approved v3 light sheet hierarchy, selected-goal context, one action/defaults/optional extras,64px separately aligned property rows,48px left disclosure with external margin0,scoped70% normal height and48px bottom CTA; no new structure.",
+          "P2": "Reference and current actual light390x844 normal values match; all six visual dimensions explicitly assessed full/detail at actual/enlarged sizes; no geometry-only or generated-image pass; other viewport/long/short/dark limits distinguished.",
+          "P3": "Preserve nullable minimum/name/action and optional-field values; create/edit/save/settings/cancel/discard/error/stale/pending behavior and source contracts; no fabricated minimum or data loss.",
+          "P4": "Actual320/390/430 and short-height mock Web checks, empty/day/date errors visible and linked, text/row/group alignment and44px controls; shared Task/modal regressions if common changes; native/OSkeyboard/live excluded unless observed.",
+          "P5": "Required npm validate attempted, relevant tests/code/static checks pass; existing canonical screenshot expiry reported separately without date edits; existing docs/design drafts preserved; server/global/settings/commit/push/deploy untouched."
+        }
+      }
+    }
+  },
+  "full_source_diff_matches_submission": true,
+  "git_status": " M design-qa.md\n M src/components/ui/app-icon.tsx\n M src/components/ui/detail-sheet.tsx\n M src/features/goals/goal-overview.tsx\n M src/features/goals/goal-plan-form.tsx\n M src/features/goals/goal-plan-list.tsx\n M src/features/tasks/task-form-property-row.tsx\n?? docs/audits/repeat-plan-sheet-polish-2026-11-30/\n?? docs/audits/repeat-plan-sheet-polish-fix-2026-11-30/\n?? docs/audits/repeat-plan-sheet-polish-visual-2026-11-30/\n?? docs/audits/repeat-plan-sheet-polish-visual-recheck-2026-12-01/\n?? docs/design/repeat-plan-input-options-2026-11-21/spacing-refinement-2026-11-30/\n",
+  "only_fix_is_two_explicit_padding_properties": true,
+  "final_snapshot": "e5f95d4956c86b838e6dbecedebf14407743bbeded84d74275cd5a5f978a9fca",
+  "previous_visual_result_preserved": true,
+  "submitted_changed_file_inventory": {
+    "count": 42,
+    "mismatches": []
+  }
+}

@@ -1,0 +1,387 @@
+{
+  "url": "http://localhost:8091/plan",
+  "width": 390,
+  "height": 844,
+  "light": true,
+  "active": {
+    "tag": "BUTTON",
+    "label": "추가 설정 · 선택",
+    "text": "\n추가 설정 · 선택",
+    "value": "",
+    "rect": {
+      "x": 20,
+      "y": 385.765625,
+      "width": 350,
+      "height": 48,
+      "bottom": 433.765625
+    },
+    "invalid": null,
+    "describedby": null,
+    "expanded": null,
+    "selected": null
+  },
+  "rootInert": true,
+  "dialogs": [
+    {
+      "tag": "DIV",
+      "label": null,
+      "text": "반복할 일 수정\n토익 900점 받기\n\n할 일\n\n반복\n매일\n\n\n시작일\n오늘부터\n\n\n추가 설정 · 선택\n별도 계획 이름 · 120자 이내\n시작할 상황 · 선택\n최소 실천 · 선택\n평소 분량 · 선택\n평소 예상 시간(분) · 선택\n작은 버전의 분량 · 선택\n작은 버전의 예상 시간(분) · 선택\n다음에 시작할 행동 · 선택\n수정 적용일\n적용일 이후의 계획을 바꿔요. 지난 실천 기록은 그대로 남아요.\n잠시 멈추기\n계획 보관\n변경 저장",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "bottom": 844
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "DIV",
+      "label": "반복할 일 수정",
+      "text": "반복할 일 수정\n토익 900점 받기\n\n할 일\n\n반복\n매일\n\n\n시작일\n오늘부터\n\n\n추가 설정 · 선택\n별도 계획 이름 · 120자 이내\n시작할 상황 · 선택\n최소 실천 · 선택\n평소 분량 · 선택\n평소 예상 시간(분) · 선택\n작은 버전의 분량 · 선택\n작은 버전의 예상 시간(분) · 선택\n다음에 시작할 행동 · 선택\n수정 적용일\n적용일 이후의 계획을 바꿔요. 지난 실천 기록은 그대로 남아요.\n잠시 멈추기\n계획 보관\n변경 저장",
+      "rect": {
+        "x": 0,
+        "y": 33.765625,
+        "width": 390,
+        "height": 810.234375,
+        "bottom": 844
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    }
+  ],
+  "controls": [
+    {
+      "tag": "BUTTON",
+      "label": "닫기",
+      "text": "",
+      "value": "",
+      "rect": {
+        "x": 336,
+        "y": 48.765625,
+        "width": 44,
+        "height": 44,
+        "bottom": 92.765625
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "TEXTAREA",
+      "label": "할 일",
+      "text": "",
+      "value": "기능검증 12월1일 단어 30개",
+      "rect": {
+        "x": 20,
+        "y": 161.765625,
+        "width": 350,
+        "height": 72,
+        "bottom": 233.765625
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "BUTTON",
+      "label": "반복, 매일, 변경",
+      "text": "\n반복\n매일\n",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 257.765625,
+        "width": 350,
+        "height": 64,
+        "bottom": 321.765625
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "BUTTON",
+      "label": "시작일, 오늘부터, 변경",
+      "text": "\n시작일\n오늘부터\n",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 321.765625,
+        "width": 350,
+        "height": 64,
+        "bottom": 385.765625
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "BUTTON",
+      "label": "추가 설정 · 선택",
+      "text": "\n추가 설정 · 선택",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 385.765625,
+        "width": 350,
+        "height": 48,
+        "bottom": 433.765625
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "INPUT",
+      "label": "별도 계획 이름 · 120자 이내",
+      "text": "",
+      "value": "독립 검증 계획",
+      "rect": {
+        "x": 20,
+        "y": 473.765625,
+        "width": 350,
+        "height": 50,
+        "bottom": 523.765625
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "INPUT",
+      "label": "시작할 상황 · 선택",
+      "text": "",
+      "value": "아침 식사 후",
+      "rect": {
+        "x": 20,
+        "y": 563.765625,
+        "width": 350,
+        "height": 50,
+        "bottom": 613.765625
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "TEXTAREA",
+      "label": "최소 실천 · 선택",
+      "text": "",
+      "value": "단어 3개 읽기",
+      "rect": {
+        "x": 20,
+        "y": 653.765625,
+        "width": 350,
+        "height": 74,
+        "bottom": 727.765625
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "INPUT",
+      "label": "평소 분량 · 선택",
+      "text": "",
+      "value": "30개",
+      "rect": {
+        "x": 20,
+        "y": 767.765625,
+        "width": 350,
+        "height": 50,
+        "bottom": 817.765625
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "INPUT",
+      "label": "평소 예상 시간(분) · 선택",
+      "text": "",
+      "value": "25",
+      "rect": {
+        "x": 20,
+        "y": 857.765625,
+        "width": 350,
+        "height": 50,
+        "bottom": 907.765625
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "INPUT",
+      "label": "작은 버전의 분량 · 선택",
+      "text": "",
+      "value": "3개",
+      "rect": {
+        "x": 20,
+        "y": 947.765625,
+        "width": 350,
+        "height": 50,
+        "bottom": 997.765625
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "INPUT",
+      "label": "작은 버전의 예상 시간(분) · 선택",
+      "text": "",
+      "value": "2",
+      "rect": {
+        "x": 20,
+        "y": 1037.765625,
+        "width": 350,
+        "height": 50,
+        "bottom": 1087.765625
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "INPUT",
+      "label": "다음에 시작할 행동 · 선택",
+      "text": "",
+      "value": "어제 틀린 단어부터 펼치기",
+      "rect": {
+        "x": 20,
+        "y": 1127.765625,
+        "width": 350,
+        "height": 50,
+        "bottom": 1177.765625
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "INPUT",
+      "label": "수정 적용일",
+      "text": "",
+      "value": "2026-12-01",
+      "rect": {
+        "x": 20,
+        "y": 1217.765625,
+        "width": 350,
+        "height": 50,
+        "bottom": 1267.765625
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "BUTTON",
+      "label": "잠시 멈추기",
+      "text": "잠시 멈추기",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 1309.765625,
+        "width": 84.125,
+        "height": 44,
+        "bottom": 1353.765625
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "BUTTON",
+      "label": "계획 보관",
+      "text": "계획 보관",
+      "value": "",
+      "rect": {
+        "x": 112.125,
+        "y": 1309.765625,
+        "width": 72.015625,
+        "height": 44,
+        "bottom": 1353.765625
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "BUTTON",
+      "label": "변경 저장",
+      "text": "변경 저장",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 776,
+        "width": 350,
+        "height": 48,
+        "bottom": 824
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    }
+  ],
+  "scrolls": [
+    {
+      "rect": {
+        "x": 0,
+        "y": 109.765625,
+        "width": 390,
+        "height": 650.234375,
+        "bottom": 760
+      },
+      "top": 0,
+      "height": 1260,
+      "client": 650
+    },
+    {
+      "rect": {
+        "x": 20,
+        "y": 161.765625,
+        "width": 350,
+        "height": 72,
+        "bottom": 233.765625
+      },
+      "top": 0,
+      "height": 70,
+      "client": 70
+    },
+    {
+      "rect": {
+        "x": 20,
+        "y": 653.765625,
+        "width": 350,
+        "height": 74,
+        "bottom": 727.765625
+      },
+      "top": 0,
+      "height": 72,
+      "client": 72
+    }
+  ]
+}

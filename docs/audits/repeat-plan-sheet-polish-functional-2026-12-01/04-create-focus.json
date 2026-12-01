@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "eval",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--expression",
+    "JSON.stringify({active:document.activeElement?.getAttribute(\"aria-label\")||document.activeElement?.textContent,rootInert:document.getElementById(\"root\")?.inert,dialogs:document.querySelectorAll(\"[role=dialog]\").length})",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"f249e5d1-51d5-40e1-8446-8e7fce7f7af4\",\n  \"ok\": true,\n  \"result\": {\n    \"result\": \"{\\\"active\\\":\\\"반복 계획 추가\\\",\\\"rootInert\\\":false,\\\"dialogs\\\":0}\",\n    \"origin\": \"http://localhost:8091/plan\"\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

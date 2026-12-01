@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "mouse",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "down",
+    "--button",
+    "left",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"9840dc87-c8ea-4d43-b486-16f937619390\",\n  \"ok\": true,\n  \"result\": {\n    \"pressed\": true,\n    \"effects\": {\n      \"settled\": true,\n      \"page\": \"unchanged\"\n    }\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

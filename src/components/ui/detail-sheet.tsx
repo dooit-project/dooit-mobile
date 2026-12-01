@@ -18,6 +18,8 @@ import {
   StyleSheet,
   View,
   type ScrollViewProps,
+  type StyleProp,
+  type ViewStyle,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -61,6 +63,10 @@ export function DetailSheet({
   scrollRef,
   onScroll,
   fillContent = false,
+  collapsedHeight = '84%',
+  horizontalPadding,
+  contentContainerStyle,
+  footerStyle,
 }: {
   children: ReactNode;
   header: ReactNode;
@@ -75,10 +81,15 @@ export function DetailSheet({
   scrollRef?: Ref<ScrollView>;
   onScroll?: ScrollViewProps['onScroll'];
   fillContent?: boolean;
+  collapsedHeight?: `${number}%`;
+  horizontalPadding?: number;
+  contentContainerStyle?: StyleProp<ViewStyle>;
+  footerStyle?: StyleProp<ViewStyle>;
 }) {
   const theme = useAppTheme();
   const insets = useSafeAreaInsets();
   const { screenPadding } = useMobileLayout();
+  const padding = horizontalPadding ?? screenPadding;
   const dialogRef = useRef<ComponentRef<typeof View>>(null);
   const closeRef = useRef(onClose);
   const modalActiveRef = useRef(modalActive);
@@ -221,16 +232,16 @@ export function DetailSheet({
           {
             backgroundColor: theme.colors.surface,
             marginTop: Math.max(insets.top, spacing[2]),
-            height: expanded ? '96%' : '84%',
+            height: expanded ? '96%' : collapsedHeight,
           },
         ]}
       >
         <View accessible={false} {...dragResponder.panHandlers} style={styles.handleTarget}>
           <View style={[styles.handle, { backgroundColor: theme.colors.border }]} />
         </View>
-        <View style={{ paddingHorizontal: screenPadding }}>{header}</View>
+        <View style={{ paddingHorizontal: padding }}>{header}</View>
         {notice ? (
-          <View style={{ paddingHorizontal: screenPadding, paddingTop: spacing[2] }}>{notice}</View>
+          <View style={{ paddingHorizontal: padding, paddingTop: spacing[2] }}>{notice}</View>
         ) : null}
         <ScrollView
           ref={scrollRef}
@@ -240,25 +251,31 @@ export function DetailSheet({
           automaticallyAdjustKeyboardInsets
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode={Platform.OS === 'web' ? 'none' : 'on-drag'}
-          contentContainerStyle={{
-            flexGrow: fillContent ? 1 : undefined,
-            paddingHorizontal: screenPadding,
-            paddingTop: spacing[2],
-            paddingBottom: Math.max(insets.bottom, spacing[6]),
-          }}
+          contentContainerStyle={[
+            {
+              flexGrow: fillContent ? 1 : undefined,
+              paddingHorizontal: padding,
+              paddingTop: spacing[2],
+              paddingBottom: Math.max(insets.bottom, spacing[6]),
+            },
+            contentContainerStyle,
+          ]}
         >
           {children}
         </ScrollView>
         {footer ? (
           <View
-            style={{
-              paddingHorizontal: screenPadding,
-              paddingTop: spacing[3],
-              paddingBottom: Math.max(insets.bottom, spacing[4]),
-              borderTopWidth: 1,
-              borderTopColor: theme.colors.border,
-              flexShrink: 0,
-            }}
+            style={[
+              {
+                paddingHorizontal: padding,
+                paddingTop: spacing[3],
+                paddingBottom: Math.max(insets.bottom, spacing[4]),
+                borderTopWidth: 1,
+                borderTopColor: theme.colors.border,
+                flexShrink: 0,
+              },
+              footerStyle,
+            ]}
           >
             {footer}
           </View>

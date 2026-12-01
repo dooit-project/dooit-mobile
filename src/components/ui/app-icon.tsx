@@ -5,7 +5,7 @@ import { sizes } from '@/theme';
 import { uiAuditProps } from './ui-audit-props';
 
 export type AppIconName = ComponentProps<typeof Feather>['name'] | 'idea';
-type AppIconSize = 'navigation' | 'list' | 'action' | 'menu' | 'meta';
+type AppIconSize = 'navigation' | 'list' | 'action' | 'menu' | 'meta' | 'chevron';
 
 const iconSizes: Record<AppIconSize, number> = {
   navigation: sizes.navigationIcon,
@@ -13,6 +13,7 @@ const iconSizes: Record<AppIconSize, number> = {
   action: sizes.actionIcon,
   menu: sizes.menuItemIcon,
   meta: sizes.metaIcon,
+  chevron: 18,
 };
 
 /** Decorative glyphs; the owning button/tab supplies its accessible name and state. */
@@ -35,7 +36,9 @@ export function AppIcon({
   };
   // Menu glyphs share a square line box instead of the icon font's implicit leading.
   const menuStyle =
-    size === 'menu' ? { lineHeight: iconSizes.menu, includeFontPadding: false } : undefined;
+    size === 'menu' || size === 'chevron'
+      ? { lineHeight: 20, includeFontPadding: false }
+      : undefined;
 
   return name === 'idea' ? (
     <Ionicons

@@ -1,0 +1,51 @@
+{
+  "status": "pass",
+  "scope": "metadata_consistency_only",
+  "captures": [
+    {
+      "index": 0,
+      "status": "pass",
+      "code": "metadata_consistent"
+    },
+    {
+      "index": 1,
+      "status": "pass",
+      "code": "metadata_consistent"
+    },
+    {
+      "index": 2,
+      "status": "pass",
+      "code": "metadata_consistent"
+    },
+    {
+      "index": 3,
+      "status": "pass",
+      "code": "metadata_consistent"
+    },
+    {
+      "index": 4,
+      "status": "pass",
+      "code": "metadata_consistent"
+    },
+    {
+      "index": 5,
+      "status": "pass",
+      "code": "metadata_consistent"
+    },
+    {
+      "index": 6,
+      "status": "pass",
+      "code": "metadata_consistent"
+    },
+    {
+      "index": 7,
+      "status": "pass",
+      "code": "metadata_consistent"
+    },
+    {
+      "index": 8,
+      "status": "pass",
+      "code": "metadata_consistent"
+    }
+  ]
+}

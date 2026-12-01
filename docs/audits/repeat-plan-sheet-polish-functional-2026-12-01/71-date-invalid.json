@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "fill",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--element",
+    "@e96",
+    "--value",
+    "2026-02-30",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"e411764b-04a9-48c9-8cae-16565be0cbb9\",\n  \"ok\": true,\n  \"result\": {\n    \"filled\": \"@e96\",\n    \"effects\": {\n      \"settled\": true,\n      \"page\": {\n        \"lines\": [\n          \"      - button \\\"시작일, 2026-02-30, 변경\\\" [ref=e83]\",\n          \"        - generic\",\n          \"          - StaticText \\\"시작일\\\"\",\n          \"          - StaticText \\\"2026-02-30\\\"\",\n          \"      - generic\",\n          \"        - generic\",\n          \"          - StaticText \\\"시작일\\\"\",\n          \"          - textbox \\\"시작일\\\" [ref=e96]: 2026-02-30\",\n          \"            - StaticText \\\"2026-02-30\\\"\"\n        ],\n        \"removedLines\": 11,\n        \"full\": false,\n        \"truncated\": false\n      }\n    }\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

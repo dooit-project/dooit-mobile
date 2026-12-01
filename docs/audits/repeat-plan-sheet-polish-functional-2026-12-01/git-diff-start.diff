@@ -1,0 +1,858 @@
+diff --git a/design-qa.md b/design-qa.md
+index 997f00e..5c01294 100644
+--- a/design-qa.md
++++ b/design-qa.md
+@@ -1,4 +1,15 @@
+-# 최신 Design QA — 기존 구현 커밋 전 확인
++# 최신 Design QA — 작성 시트 보정 제안
++
++2026-11-30 · [규격 고정 시안과 자체 검토](./docs/design/repeat-plan-input-options-2026-11-21/spacing-refinement-2026-11-30/README.md)
++
++- 기존 변경은 모바일3f04a79/백엔드9e5f744로 커밋했다. 작성 시트의 속성 행·위계·여백을 별도 정적 HTML로 보정해390×844/행64/간격12/CTA48과70px 여유를 직접 확인했다.
++- ImageGen 결과의 비율/여백 오차는 보존해 기록했고 수치 검증으로 확대하지 않았다. 실제 앱에는 미적용이며 새 독립 디자이너/기능 검토를 실행한 것이 아니다.
++
++final result: 보정 시안 제시, 실제 앱 적용·검증 대기
++
++---
++
++# 이전 Design QA — 기존 구현 커밋 전 확인
+ 
+ 2026-11-30 · [검사 결과와 잔여 범위](./docs/qa/repeat-plan-checkpoint-2026-11-30.md)
+ 
+diff --git a/src/components/ui/app-icon.tsx b/src/components/ui/app-icon.tsx
+index 905f61d..900cd1c 100644
+--- a/src/components/ui/app-icon.tsx
++++ b/src/components/ui/app-icon.tsx
+@@ -5,7 +5,7 @@ import { sizes } from '@/theme';
+ import { uiAuditProps } from './ui-audit-props';
+ 
+ export type AppIconName = ComponentProps<typeof Feather>['name'] | 'idea';
+-type AppIconSize = 'navigation' | 'list' | 'action' | 'menu' | 'meta';
++type AppIconSize = 'navigation' | 'list' | 'action' | 'menu' | 'meta' | 'chevron';
+ 
+ const iconSizes: Record<AppIconSize, number> = {
+   navigation: sizes.navigationIcon,
+@@ -13,6 +13,7 @@ const iconSizes: Record<AppIconSize, number> = {
+   action: sizes.actionIcon,
+   menu: sizes.menuItemIcon,
+   meta: sizes.metaIcon,
++  chevron: 18,
+ };
+ 
+ /** Decorative glyphs; the owning button/tab supplies its accessible name and state. */
+@@ -35,7 +36,9 @@ export function AppIcon({
+   };
+   // Menu glyphs share a square line box instead of the icon font's implicit leading.
+   const menuStyle =
+-    size === 'menu' ? { lineHeight: iconSizes.menu, includeFontPadding: false } : undefined;
++    size === 'menu' || size === 'chevron'
++      ? { lineHeight: 20, includeFontPadding: false }
++      : undefined;
+ 
+   return name === 'idea' ? (
+     <Ionicons
+diff --git a/src/components/ui/detail-sheet.tsx b/src/components/ui/detail-sheet.tsx
+index 36e9189..37a4111 100644
+--- a/src/components/ui/detail-sheet.tsx
++++ b/src/components/ui/detail-sheet.tsx
+@@ -18,6 +18,8 @@ import {
+   StyleSheet,
+   View,
+   type ScrollViewProps,
++  type StyleProp,
++  type ViewStyle,
+ } from 'react-native';
+ import { useSafeAreaInsets } from 'react-native-safe-area-context';
+ 
+@@ -61,6 +63,10 @@ export function DetailSheet({
+   scrollRef,
+   onScroll,
+   fillContent = false,
++  collapsedHeight = '84%',
++  horizontalPadding,
++  contentContainerStyle,
++  footerStyle,
+ }: {
+   children: ReactNode;
+   header: ReactNode;
+@@ -75,10 +81,15 @@ export function DetailSheet({
+   scrollRef?: Ref<ScrollView>;
+   onScroll?: ScrollViewProps['onScroll'];
+   fillContent?: boolean;
++  collapsedHeight?: `${number}%`;
++  horizontalPadding?: number;
++  contentContainerStyle?: StyleProp<ViewStyle>;
++  footerStyle?: StyleProp<ViewStyle>;
+ }) {
+   const theme = useAppTheme();
+   const insets = useSafeAreaInsets();
+   const { screenPadding } = useMobileLayout();
++  const padding = horizontalPadding ?? screenPadding;
+   const dialogRef = useRef<ComponentRef<typeof View>>(null);
+   const closeRef = useRef(onClose);
+   const modalActiveRef = useRef(modalActive);
+@@ -221,16 +232,16 @@ export function DetailSheet({
+           {
+             backgroundColor: theme.colors.surface,
+             marginTop: Math.max(insets.top, spacing[2]),
+-            height: expanded ? '96%' : '84%',
++            height: expanded ? '96%' : collapsedHeight,
+           },
+         ]}
+       >
+         <View accessible={false} {...dragResponder.panHandlers} style={styles.handleTarget}>
+           <View style={[styles.handle, { backgroundColor: theme.colors.border }]} />
+         </View>
+-        <View style={{ paddingHorizontal: screenPadding }}>{header}</View>
++        <View style={{ paddingHorizontal: padding }}>{header}</View>
+         {notice ? (
+-          <View style={{ paddingHorizontal: screenPadding, paddingTop: spacing[2] }}>{notice}</View>
++          <View style={{ paddingHorizontal: padding, paddingTop: spacing[2] }}>{notice}</View>
+         ) : null}
+         <ScrollView
+           ref={scrollRef}
+@@ -240,25 +251,31 @@ export function DetailSheet({
+           automaticallyAdjustKeyboardInsets
+           keyboardShouldPersistTaps="handled"
+           keyboardDismissMode={Platform.OS === 'web' ? 'none' : 'on-drag'}
+-          contentContainerStyle={{
+-            flexGrow: fillContent ? 1 : undefined,
+-            paddingHorizontal: screenPadding,
+-            paddingTop: spacing[2],
+-            paddingBottom: Math.max(insets.bottom, spacing[6]),
+-          }}
++          contentContainerStyle={[
++            {
++              flexGrow: fillContent ? 1 : undefined,
++              paddingHorizontal: padding,
++              paddingTop: spacing[2],
++              paddingBottom: Math.max(insets.bottom, spacing[6]),
++            },
++            contentContainerStyle,
++          ]}
+         >
+           {children}
+         </ScrollView>
+         {footer ? (
+           <View
+-            style={{
+-              paddingHorizontal: screenPadding,
+-              paddingTop: spacing[3],
+-              paddingBottom: Math.max(insets.bottom, spacing[4]),
+-              borderTopWidth: 1,
+-              borderTopColor: theme.colors.border,
+-              flexShrink: 0,
+-            }}
++            style={[
++              {
++                paddingHorizontal: padding,
++                paddingTop: spacing[3],
++                paddingBottom: Math.max(insets.bottom, spacing[4]),
++                borderTopWidth: 1,
++                borderTopColor: theme.colors.border,
++                flexShrink: 0,
++              },
++              footerStyle,
++            ]}
+           >
+             {footer}
+           </View>
+diff --git a/src/features/goals/goal-overview.tsx b/src/features/goals/goal-overview.tsx
+index 281f674..b9474fe 100644
+--- a/src/features/goals/goal-overview.tsx
++++ b/src/features/goals/goal-overview.tsx
+@@ -675,6 +675,7 @@ function GoalWorkspace({ scope }: { scope: string }) {
+                   <GoalPlanList
+                     key={current.key}
+                     goal={current.value}
++                    goalColor={color(current)}
+                     disabled={Boolean(confirmation) || status.isPending || menu || all}
+                     onEditingChange={setPlansEditing}
+                   />
+diff --git a/src/features/goals/goal-plan-form.tsx b/src/features/goals/goal-plan-form.tsx
+index 5d4b8e0..21eaf10 100644
+--- a/src/features/goals/goal-plan-form.tsx
++++ b/src/features/goals/goal-plan-form.tsx
+@@ -1,5 +1,6 @@
+ import { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
+-import { Modal, Platform, StyleSheet, TextInput, View } from 'react-native';
++import { Keyboard, Modal, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
++import { useSafeAreaInsets } from 'react-native-safe-area-context';
+ 
+ import {
+   AppIcon,
+@@ -7,13 +8,16 @@ import {
+   Button,
+   ConfirmDialog,
+   DetailSheet,
++  IconButton,
+   InlineNotice,
+   TextField,
++  uiAuditProps,
+ } from '@/components/ui';
+ import { formatDdayTargetDateInput } from '@/features/dday/dday-validation';
+ import { getUserFacingApiErrorMessage } from '@/services/api';
+ import { useAppToday } from '@/services/time/use-app-today';
+-import { radii, spacing, useAppTheme } from '@/theme';
++import { palette, radii, spacing, useAppTheme, useMobileLayout } from '@/theme';
++import { TaskFormPropertyRow } from '@/features/tasks/task-form-property-row';
+ import type { GoalPlanResponse, GoalPlanStatus } from '@/types';
+ 
+ import {
+@@ -33,13 +37,35 @@ const PlanErrorContext = createContext<{
+ type Props = {
+   goalId: number;
+   goalTitle: string;
++  goalColor: string;
+   plan?: GoalPlanResponse;
+   onDone: () => void;
+   blocked?: boolean;
+ };
+-export function GoalPlanForm({ goalId, goalTitle, plan, onDone, blocked = false }: Props) {
++export function GoalPlanForm({
++  goalId,
++  goalTitle,
++  goalColor,
++  plan,
++  onDone,
++  blocked = false,
++}: Props) {
+   const daysErrorId = useId();
+   const theme = useAppTheme();
++  const insets = useSafeAreaInsets();
++  const secondary = theme.isDark ? theme.colors.textSecondary : palette.slate[500];
++  const { isShortViewport, isLargeFont } = useMobileLayout();
++  const [keyboardVisible, setKeyboardVisible] = useState(false);
++  const [disclosureFocused, setDisclosureFocused] = useState(false);
++  useEffect(() => {
++    if (Platform.OS === 'web') return;
++    const show = Keyboard.addListener('keyboardDidShow', () => setKeyboardVisible(true));
++    const hide = Keyboard.addListener('keyboardDidHide', () => setKeyboardVisible(false));
++    return () => {
++      show.remove();
++      hide.remove();
++    };
++  }, []);
+   const today = useAppToday();
+   const mutation = useChangeGoalPlan(goalId);
+   const [values, setValues] = useState(() => initialGoalPlanValues(today, plan));
+@@ -132,6 +158,19 @@ export function GoalPlanForm({ goalId, goalTitle, plan, onDone, blocked = false
+     <PlanErrorContext.Provider value={{ field: errorField, message: error }}>
+       <Modal transparent animationType="slide" onRequestClose={close}>
+         <DetailSheet
++          collapsedHeight="70%"
++          expanded={
++            advanced ||
++            setting !== null ||
++            keyboardVisible ||
++            isShortViewport ||
++            isLargeFont ||
++            Boolean(plan) ||
++            Boolean(confirmation)
++          }
++          horizontalPadding={spacing[5]}
++          contentContainerStyle={styles.sheetContent}
++          footerStyle={[styles.sheetFooter, { paddingBottom: Math.max(insets.bottom, spacing[5]) }]}
+           label={plan ? '반복할 일 수정' : '반복할 일 추가'}
+           onClose={close}
+           modalActive={discard}
+@@ -149,25 +188,42 @@ export function GoalPlanForm({ goalId, goalTitle, plan, onDone, blocked = false
+           }
+           footer={
+             !confirmation ? (
+-              <View style={styles.field}>
++              <View style={styles.footer}>
+                 {error && !errorField ? <InlineNotice tone="danger" message={error} /> : null}
+-                <Button loading={busy} disabled={blocked} onPress={() => void save()}>
++                <Button size="large" loading={busy} disabled={blocked} onPress={() => void save()}>
+                   {plan ? '변경 저장' : '추가하기'}
+                 </Button>
++                {!plan ? (
++                  <AppText variant="caption" align="center" style={{ color: secondary }}>
++                    반복과 시작일은 나중에도 바꿀 수 있어요.
++                  </AppText>
++                ) : null}
+               </View>
+             ) : undefined
+           }
+           header={
+             <View style={styles.header}>
+-              <View style={{ flex: 1 }}>
+-                <AppText variant="bodyLarge" weight="bold">
++              <View style={styles.heading}>
++                <AppText variant="title" weight="semibold" style={styles.title}>
+                   {plan ? '반복할 일 수정' : '반복할 일 추가'}
+                 </AppText>
+-                <AppText tone="secondary">{goalTitle}</AppText>
++                <View style={styles.context}>
++                  <View accessible={false} style={[styles.dot, { backgroundColor: goalColor }]} />
++                  <AppText variant="label" style={[styles.contextText, { color: secondary }]}>
++                    {goalTitle}
++                  </AppText>
++                </View>
+               </View>
+-              <Button variant="ghost" disabled={busy} accessibilityLabel="닫기" onPress={close}>
+-                ×
+-              </Button>
++              <IconButton
++                variant="plain"
++                focusAppearance="ring"
++                disabled={busy}
++                accessibilityLabel="닫기"
++                onPress={close}
++                style={styles.close}
++              >
++                <AppIcon name="x" size="list" color={theme.colors.textSecondary} />
++              </IconButton>
+             </View>
+           }
+         >
+@@ -178,174 +234,209 @@ export function GoalPlanForm({ goalId, goalTitle, plan, onDone, blocked = false
+                 message="목표나 계획이 변경되었어요. 입력한 내용은 남겨뒀어요. 취소 후 최신 목록에서 다시 열어 주세요."
+               />
+             ) : null}
+-            <PlanField
+-              fieldKey="standard"
+-              label="할 일"
+-              limit={500}
+-              options={{ placeholder: '예: 영단어 30개 외우기', multiline: true }}
+-              values={values}
+-              locked={locked}
+-              onChange={update}
+-              inputRef={(node) => {
+-                actionRef.current = node;
+-                fields.current.standard = node;
+-              }}
+-            />
+-            <Button
+-              variant="ghost"
+-              disabled={locked}
+-              contentAlignment="start"
+-              leading={<AppIcon name="repeat" size="list" color={theme.colors.textSecondary} />}
+-              style={{
+-                borderBottomWidth: 1,
+-                borderBottomColor: theme.colors.border,
+-                borderRadius: 0,
+-              }}
+-              ref={(node) => {
+-                fields.current.days = node as unknown as TextInput;
+-              }}
+-              aria-invalid={(errorField === 'days' && Boolean(error)) || undefined}
+-              aria-describedby={errorField === 'days' && error ? daysErrorId : undefined}
+-              onPress={() => openSetting('days')}
+-            >
+-              {`반복   ${
+-                values.days.length === 7
+-                  ? '매일'
+-                  : goalPlanDays
+-                      .filter((day) => values.days.includes(day.value))
+-                      .map((day) => day.label)
+-                      .join(' · ') || '요일 선택'
+-              }  ›`}
+-            </Button>
+-            {errorField === 'days' && error ? (
+-              <AppText nativeID={daysErrorId} accessibilityRole="alert" tone="danger">
+-                {error}
+-              </AppText>
+-            ) : null}
+-            {setting === 'days' ? (
+-              <>
+-                <View style={styles.field}>
+-                  <AppText variant="label" weight="semibold">
+-                    반복할 요일
++            <View style={styles.primaryFields}>
++              <PlanField
++                fieldKey="standard"
++                label="할 일"
++                limit={500}
++                options={{ placeholder: '예: 영단어 30개 외우기', multiline: true }}
++                values={values}
++                locked={locked}
++                onChange={update}
++                inputRef={(node) => {
++                  actionRef.current = node;
++                  fields.current.standard = node;
++                }}
++              />
++              <View>
++                <TaskFormPropertyRow
++                  appearance="sheet"
++                  icon="repeat"
++                  label="반복"
++                  value={
++                    values.days.length === 7
++                      ? '매일'
++                      : goalPlanDays
++                          .filter((day) => values.days.includes(day.value))
++                          .map((day) => day.label)
++                          .join(' · ') || '요일 선택'
++                  }
++                  disabled={locked}
++                  ref={(node) => {
++                    fields.current.days = node as unknown as TextInput;
++                  }}
++                  aria-invalid={(errorField === 'days' && Boolean(error)) || undefined}
++                  aria-describedby={errorField === 'days' && error ? daysErrorId : undefined}
++                  accessibilityState={{ expanded: setting === 'days' }}
++                  onPress={() => openSetting('days')}
++                />
++                {errorField === 'days' && error ? (
++                  <AppText nativeID={daysErrorId} accessibilityRole="alert" tone="danger">
++                    {error}
+                   </AppText>
+-                  <View style={styles.row}>
+-                    {goalPlanDays.map((day) => (
+-                      <Button
+-                        key={day.value}
+-                        size="compact"
+-                        style={{ width: '22%', minWidth: 44, minHeight: 44 }}
+-                        disabled={locked}
+-                        accessibilityLabel={`${day.label}요일`}
+-                        accessibilityState={{ selected: values.days.includes(day.value) }}
+-                        variant={values.days.includes(day.value) ? 'secondary' : 'ghost'}
+-                        onPress={() =>
+-                          setValues((old) => ({
+-                            ...old,
+-                            days: old.days.includes(day.value)
+-                              ? old.days.filter((value) => value !== day.value)
+-                              : [...old.days, day.value],
+-                          }))
+-                        }
+-                      >
+-                        {day.label}
+-                      </Button>
+-                    ))}
++                ) : null}
++                {setting === 'days' ? (
++                  <View style={styles.setting}>
++                    <View style={styles.field}>
++                      <AppText variant="label" weight="semibold">
++                        반복할 요일
++                      </AppText>
++                      <View style={styles.row}>
++                        {goalPlanDays.map((day) => (
++                          <Button
++                            key={day.value}
++                            size="compact"
++                            style={{ width: '22%', minWidth: 44, minHeight: 44 }}
++                            disabled={locked}
++                            accessibilityLabel={`${day.label}요일`}
++                            accessibilityState={{ selected: values.days.includes(day.value) }}
++                            variant={values.days.includes(day.value) ? 'secondary' : 'ghost'}
++                            onPress={() =>
++                              setValues((old) => ({
++                                ...old,
++                                days: old.days.includes(day.value)
++                                  ? old.days.filter((value) => value !== day.value)
++                                  : [...old.days, day.value],
++                              }))
++                            }
++                          >
++                            {day.label}
++                          </Button>
++                        ))}
++                      </View>
++                    </View>
++                    <Button
++                      variant="secondary"
++                      onPress={() => {
++                        setSetting(null);
++                        actionRef.current?.focus();
++                      }}
++                    >
++                      완료
++                    </Button>
++                    <Button
++                      variant="ghost"
++                      disabled={locked}
++                      onPress={() => {
++                        setValues((old) => ({
++                          ...old,
++                          ...(setting === 'days'
++                            ? { days: settingsOriginal.current.days }
++                            : { startDate: settingsOriginal.current.startDate }),
++                        }));
++                        setSetting(null);
++                        actionRef.current?.focus();
++                      }}
++                    >
++                      설정 변경 취소
++                    </Button>
+                   </View>
+-                </View>
+-                <Button
+-                  variant="secondary"
+-                  onPress={() => {
+-                    setSetting(null);
+-                    actionRef.current?.focus();
+-                  }}
+-                >
+-                  완료
+-                </Button>
+-                <Button
+-                  variant="ghost"
++                ) : null}
++                <TaskFormPropertyRow
++                  appearance="sheet"
++                  divided
++                  icon="calendar"
++                  label="시작일"
++                  value={values.startDate === today ? '오늘부터' : values.startDate}
+                   disabled={locked}
+-                  onPress={() => {
+-                    setValues((old) => ({
+-                      ...old,
+-                      ...(setting === 'days'
+-                        ? { days: settingsOriginal.current.days }
+-                        : { startDate: settingsOriginal.current.startDate }),
+-                    }));
+-                    setSetting(null);
+-                    actionRef.current?.focus();
++                  ref={(node) => {
++                    fields.current.startDate = node as unknown as TextInput;
+                   }}
+-                >
+-                  설정 변경 취소
+-                </Button>
+-              </>
+-            ) : null}
+-            <Button
+-              variant="ghost"
+-              disabled={locked}
+-              contentAlignment="start"
+-              leading={<AppIcon name="calendar" size="list" color={theme.colors.textSecondary} />}
+-              style={{
+-                borderBottomWidth: 1,
+-                borderBottomColor: theme.colors.border,
+-                borderRadius: 0,
+-              }}
+-              ref={(node) => {
+-                fields.current.startDate = node as unknown as TextInput;
+-              }}
+-              onPress={() => openSetting('startDate')}
+-            >
+-              {`시작일   ${values.startDate === today ? '오늘부터' : values.startDate}  ›`}
+-            </Button>
+-            {setting === 'startDate' ? (
+-              <>
+-                <PlanField
+-                  fieldKey={'startDate'}
+-                  inputRef={(node) => {
+-                    fields.current['startDate'] = node;
+-                  }}
+-                  label={'시작일'}
+-                  limit={10}
+-                  options={{ date: true }}
+-                  values={values}
+-                  locked={locked}
+-                  onChange={update}
++                  accessibilityState={{ expanded: setting === 'startDate' }}
++                  onPress={() => openSetting('startDate')}
+                 />
+-                <AppText variant="caption" tone="secondary">
+-                  반복 날짜 기준: {plan?.schedule.timeZone ?? 'Asia/Seoul'}
+-                </AppText>
+-                <Button
+-                  variant="secondary"
+-                  onPress={() => {
+-                    setSetting(null);
+-                    actionRef.current?.focus();
+-                  }}
+-                >
+-                  완료
+-                </Button>
+-                <Button
+-                  variant="ghost"
++                {setting === 'startDate' ? (
++                  <View style={styles.setting}>
++                    <PlanField
++                      fieldKey={'startDate'}
++                      inputRef={(node) => {
++                        fields.current['startDate'] = node;
++                      }}
++                      label={'시작일'}
++                      limit={10}
++                      options={{ date: true }}
++                      values={values}
++                      locked={locked}
++                      onChange={update}
++                    />
++                    <AppText variant="caption" tone="secondary">
++                      반복 날짜 기준: {plan?.schedule.timeZone ?? 'Asia/Seoul'}
++                    </AppText>
++                    <Button
++                      variant="secondary"
++                      onPress={() => {
++                        setSetting(null);
++                        actionRef.current?.focus();
++                      }}
++                    >
++                      완료
++                    </Button>
++                    <Button
++                      variant="ghost"
++                      disabled={locked}
++                      onPress={() => {
++                        setValues((old) => ({
++                          ...old,
++                          startDate: settingsOriginal.current.startDate,
++                        }));
++                        setSetting(null);
++                        actionRef.current?.focus();
++                      }}
++                    >
++                      설정 변경 취소
++                    </Button>
++                  </View>
++                ) : null}
++                <Pressable
++                  {...uiAuditProps({
++                    uiRow: 'plan-disclosure',
++                    uiAlign: 'text-block',
++                    uiTouch: '44',
++                  })}
++                  accessibilityRole="button"
++                  accessibilityLabel="추가 설정 · 선택"
+                   disabled={locked}
+-                  onPress={() => {
+-                    setValues((old) => ({
+-                      ...old,
+-                      startDate: settingsOriginal.current.startDate,
+-                    }));
+-                    setSetting(null);
+-                    actionRef.current?.focus();
++                  accessibilityState={{ expanded: advanced, disabled: locked }}
++                  onFocus={(event) => {
++                    const target = event.currentTarget as unknown as {
++                      matches?: (value: string) => boolean;
++                    };
++                    setDisclosureFocused(
++                      Platform.OS !== 'web' || Boolean(target.matches?.(':focus-visible')),
++                    );
+                   }}
++                  onBlur={() => setDisclosureFocused(false)}
++                  style={({ pressed }) => [
++                    styles.disclosure,
++                    {
++                      opacity: locked ? 0.5 : 1,
++                      backgroundColor: pressed ? theme.colors.surfaceMuted : 'transparent',
++                    },
++                    disclosureFocused && {
++                      outlineStyle: 'solid',
++                      outlineWidth: 2,
++                      outlineColor: theme.colors.primary,
++                    },
++                  ]}
++                  onPress={() => setAdvanced(!advanced)}
+                 >
+-                  설정 변경 취소
+-                </Button>
+-              </>
+-            ) : null}
+-            <Button
+-              variant="ghost"
+-              disabled={locked}
+-              accessibilityState={{ expanded: advanced }}
+-              onPress={() => setAdvanced(!advanced)}
+-            >
+-              추가 설정 · 선택 {advanced ? '접기' : '⌄'}
+-            </Button>
++                  <View style={styles.disclosureIcon}>
++                    <AppIcon
++                      name={advanced ? 'chevron-up' : 'chevron-down'}
++                      size="menu"
++                      color={secondary}
++                    />
++                  </View>
++                  <AppText
++                    {...uiAuditProps({ uiText: 'block' })}
++                    variant="label"
++                    style={{ color: secondary }}
++                  >
++                    추가 설정 · 선택
++                  </AppText>
++                </Pressable>
++              </View>
++            </View>
+             {advanced ? (
+               <>
+                 {plan || values.standard.trim().length > 120 ? (
+@@ -548,14 +639,28 @@ export function GoalPlanForm({ goalId, goalTitle, plan, onDone, blocked = false
+   );
+ }
+ const styles = StyleSheet.create({
+-  header: { flexDirection: 'row', alignItems: 'center', gap: spacing[2] },
++  header: { position: 'relative' },
++  heading: { minWidth: 0 },
++  title: { paddingRight: 44, letterSpacing: 0 },
++  close: { position: 'absolute', right: -10, top: -5 },
++  context: { flexDirection: 'row', alignItems: 'center', gap: spacing[2], marginTop: 6 },
++  contextText: { flex: 1, minWidth: 0 },
++  dot: { width: 10, height: 10, borderRadius: radii.full },
++  sheetContent: { paddingTop: spacing[6], paddingBottom: spacing[4] },
++  sheetFooter: { borderTopWidth: 0, paddingTop: spacing[4] },
++  footer: { gap: spacing[3] },
++  primaryFields: { gap: spacing[6] },
++  setting: { gap: spacing[3], paddingVertical: spacing[3] },
++  disclosure: { flexDirection: 'row', alignItems: 'center', gap: spacing[3], minHeight: 48 },
++  disclosureIcon: { width: 24, alignItems: 'center' },
+   form: { gap: spacing[3] },
+   field: { gap: spacing[2] },
+   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[2] },
+   input: {
+     minHeight: 48,
+     fontSize: 16,
+-    padding: spacing[3],
++    paddingVertical: spacing[3],
++    paddingHorizontal: spacing[3],
+     borderWidth: 1,
+     borderRadius: radii.md,
+   },
+@@ -608,10 +713,11 @@ function PlanField({
+         }
+         style={[
+           styles.input,
++          fieldKey === 'standard' && { height: 72, minHeight: 72, textAlignVertical: 'top' },
+           {
+             color: theme.colors.text,
+             backgroundColor: theme.colors.surfaceMuted,
+-            borderColor: message ? theme.colors.danger : theme.colors.border,
++            borderColor: message ? theme.colors.danger : theme.colors.borderStrong,
+           },
+         ]}
+       />
+diff --git a/src/features/goals/goal-plan-list.tsx b/src/features/goals/goal-plan-list.tsx
+index caa9564..97d27fe 100644
+--- a/src/features/goals/goal-plan-list.tsx
++++ b/src/features/goals/goal-plan-list.tsx
+@@ -20,10 +20,12 @@ import { useGoalPlans } from './use-goal-plans';
+ 
+ export function GoalPlanList({
+   goal,
++  goalColor,
+   disabled,
+   onEditingChange,
+ }: {
+   goal: GoalResponse;
++  goalColor: string;
+   disabled: boolean;
+   onEditingChange: (value: boolean) => void;
+ }) {
+@@ -52,6 +54,7 @@ export function GoalPlanList({
+           key={editing}
+           goalId={goal.id}
+           goalTitle={goal.title}
++          goalColor={goalColor}
+           plan={snapshot}
+           blocked={
+             unavailable ||
+diff --git a/src/features/tasks/task-form-property-row.tsx b/src/features/tasks/task-form-property-row.tsx
+index 46e4329..8d462b0 100644
+--- a/src/features/tasks/task-form-property-row.tsx
++++ b/src/features/tasks/task-form-property-row.tsx
+@@ -1,22 +1,49 @@
+ import { forwardRef, useState, type ComponentRef } from 'react';
+-import { Platform, Pressable, StyleSheet, View } from 'react-native';
++import { Platform, Pressable, StyleSheet, View, type PressableProps } from 'react-native';
+ 
+ import { AppIcon, AppText, ItemLeading, uiAuditProps, type AppIconName } from '@/components/ui';
+-import { spacing, useAppTheme } from '@/theme';
++import { palette, spacing, useAppTheme } from '@/theme';
+ 
+ export const TaskFormPropertyRow = forwardRef<
+   ComponentRef<typeof Pressable>,
+-  { icon: AppIconName; label: string; value: string; disabled?: boolean; onPress: () => void }
+->(function TaskFormPropertyRow({ icon, label, value, disabled, onPress }, ref) {
++  {
++    icon: AppIconName;
++    label: string;
++    value: string;
++    disabled?: boolean;
++    onPress: () => void;
++    appearance?: 'default' | 'sheet';
++    divided?: boolean;
++    'aria-invalid'?: boolean;
++    'aria-describedby'?: string;
++    accessibilityState?: PressableProps['accessibilityState'];
++  }
++>(function TaskFormPropertyRow(
++  {
++    icon,
++    label,
++    value,
++    disabled,
++    onPress,
++    appearance = 'default',
++    divided = false,
++    accessibilityState,
++    ...accessibilityProps
++  },
++  ref,
++) {
+   const theme = useAppTheme();
++  const sheet = appearance === 'sheet';
++  const secondary = sheet && !theme.isDark ? palette.slate[500] : theme.colors.textSecondary;
+   const [focused, setFocused] = useState(false);
+   return (
+     <Pressable
++      {...accessibilityProps}
+       ref={ref}
+       {...uiAuditProps({ uiRow: 'task-form-property', uiAlign: 'text-block', uiTouch: '44' })}
+       accessibilityRole="button"
+       accessibilityLabel={`${label}, ${value}, 변경`}
+-      accessibilityState={{ disabled }}
++      accessibilityState={{ ...accessibilityState, disabled }}
+       disabled={disabled}
+       onPress={onPress}
+       onFocus={(event) => {
+@@ -26,6 +53,8 @@ export const TaskFormPropertyRow = forwardRef<
+       onBlur={() => setFocused(false)}
+       style={({ pressed }) => [
+         styles.row,
++        sheet && styles.sheetRow,
++        divided && { borderTopWidth: 1, borderTopColor: theme.colors.border },
+         {
+           backgroundColor: pressed ? theme.colors.surfaceMuted : 'transparent',
+           opacity: disabled ? 0.5 : 1,
+@@ -34,17 +63,27 @@ export const TaskFormPropertyRow = forwardRef<
+       ]}
+     >
+       <ItemLeading>
+-        <AppIcon name={icon} size="menu" color={theme.colors.textSecondary} />
++        <AppIcon name={icon} size={sheet ? 'list' : 'menu'} color={secondary} />
+       </ItemLeading>
+       <View {...uiAuditProps({ uiText: 'block' })} style={styles.copy}>
+-        <AppText variant="body" weight="semibold">
++        <AppText
++          variant="body"
++          weight={sheet ? 'medium' : 'semibold'}
++          style={sheet && styles.label}
++        >
+           {label}
+         </AppText>
+-        <AppText tone="secondary" variant="label" style={styles.value}>
++        <AppText tone="secondary" variant="label" style={[styles.value, { color: secondary }]}>
+           {value}
+         </AppText>
+       </View>
+-      <AppIcon name="chevron-right" size="menu" color={theme.colors.textSecondary} />
++      {sheet ? (
++        <View {...uiAuditProps({ uiIcon: 'slot' })} style={styles.chevron}>
++          <AppIcon name="chevron-right" size="chevron" color={secondary} />
++        </View>
++      ) : (
++        <AppIcon name="chevron-right" size="menu" color={secondary} />
++      )}
+     </Pressable>
+   );
+ });
+@@ -57,6 +96,9 @@ const styles = StyleSheet.create({
+     minHeight: 56,
+     paddingVertical: spacing[3],
+   },
++  sheetRow: { minHeight: 64 },
++  chevron: { width: 16, alignItems: 'center' },
++  label: { flexShrink: 1 },
+   copy: {
+     flex: 1,
+     minWidth: 0,

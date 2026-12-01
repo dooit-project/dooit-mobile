@@ -1,0 +1,87 @@
+{
+  "direct_checks": [
+    {
+      "name": "snapshot and six submitted source hashes including app-icon and goal-overview",
+      "status": "pass",
+      "evidence": "snapshot-final-verification.json"
+    },
+    {
+      "name": "collect-ui-layout + check:ui-layout",
+      "status": "pass",
+      "counts": {
+        "normal-390": [3, 6],
+        "normal-320": [3, 6],
+        "normal-430": [3, 6],
+        "long-320": [3, 6],
+        "short-scrolled": [3, 6],
+        "task-form": [3, 13],
+        "task-detail": [4, 7]
+      },
+      "scope": "Geometry only; clipped content checked separately by real scroll and screenshots"
+    },
+    {
+      "name": "official screenshot receipt/native/image hash checker",
+      "status": "pass",
+      "captures": 19,
+      "scope": "metadata_consistency_only",
+      "evidence": "/Users/hyunseung/Library/Application Support/orca/chat-scratch/ec0c6f12f2305f2365e533c3c00661d6/dooit-sheet-polish-20261130-workflow/visual-capture-check.json"
+    },
+    {
+      "name": "strict result schema contexts + official inspection refs + manifest equality",
+      "status": "pass"
+    },
+    {
+      "name": "new MD/JSON prettier write",
+      "status": "pass",
+      "formatted_files": 116,
+      "evidence": "format-run.log"
+    },
+    {
+      "name": "node scripts/check-doc-links.js",
+      "status": "pass",
+      "stdout": "All local document/source markdown links exist."
+    },
+    {
+      "name": "git diff --check",
+      "status": "pass",
+      "stdout": ""
+    }
+  ],
+  "reused_checks": [
+    {
+      "name": "frontend npm validate",
+      "status": "fail",
+      "detail": "Existing canonical screenshot40 days old vs30-day limit; no date edits"
+    },
+    {
+      "name": "frontend Jest",
+      "status": "pass",
+      "detail": "131 suites /714 tests;1 existing integration skipped"
+    },
+    {
+      "name": "frontend relevant Jest after safe-area change",
+      "status": "pass",
+      "detail": "3 suites /39 tests"
+    },
+    {
+      "name": "frontend typecheck/lint/format/docs-link/release-static",
+      "status": "pass"
+    }
+  ],
+  "visual_verdict": "changes_requested",
+  "required_finding": "P2 V1 normal field vertical padding8 vs reference12",
+  "unverified": [
+    "native iOS/Android",
+    "OS keyboard",
+    "device safe area",
+    "font-scale1.5",
+    "live API stale/pending/double-submit timing"
+  ],
+  "server_handoff": {
+    "url": "http://localhost:8091/plan",
+    "pid": 63817,
+    "terminated": false,
+    "owner": "coordinator"
+  },
+  "product_sources_modified_by_reviewer": false
+}

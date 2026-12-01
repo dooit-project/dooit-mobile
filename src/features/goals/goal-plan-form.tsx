@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
-import { Modal, Platform, StyleSheet, TextInput, View } from 'react-native';
+import { Keyboard, Modal, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   AppIcon,
@@ -7,13 +8,16 @@ import {
   Button,
   ConfirmDialog,
   DetailSheet,
+  IconButton,
   InlineNotice,
   TextField,
+  uiAuditProps,
 } from '@/components/ui';
 import { formatDdayTargetDateInput } from '@/features/dday/dday-validation';
 import { getUserFacingApiErrorMessage } from '@/services/api';
 import { useAppToday } from '@/services/time/use-app-today';
-import { radii, spacing, useAppTheme } from '@/theme';
+import { palette, radii, spacing, useAppTheme, useMobileLayout } from '@/theme';
+import { TaskFormPropertyRow } from '@/features/tasks/task-form-property-row';
 import type { GoalPlanResponse, GoalPlanStatus } from '@/types';
 
 import {
@@ -33,13 +37,35 @@ const PlanErrorContext = createContext<{
 type Props = {
   goalId: number;
   goalTitle: string;
+  goalColor: string;
   plan?: GoalPlanResponse;
   onDone: () => void;
   blocked?: boolean;
 };
-export function GoalPlanForm({ goalId, goalTitle, plan, onDone, blocked = false }: Props) {
+export function GoalPlanForm({
+  goalId,
+  goalTitle,
+  goalColor,
+  plan,
+  onDone,
+  blocked = false,
+}: Props) {
   const daysErrorId = useId();
   const theme = useAppTheme();
+  const insets = useSafeAreaInsets();
+  const secondary = theme.isDark ? theme.colors.textSecondary : palette.slate[500];
+  const { isShortViewport, isLargeFont } = useMobileLayout();
+  const [keyboardVisible, setKeyboardVisible] = useState(false);
+  const [disclosureFocused, setDisclosureFocused] = useState(false);
+  useEffect(() => {
+    if (Platform.OS === 'web') return;
+    const show = Keyboard.addListener('keyboardDidShow', () => setKeyboardVisible(true));
+    const hide = Keyboard.addListener('keyboardDidHide', () => setKeyboardVisible(false));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
   const today = useAppToday();
   const mutation = useChangeGoalPlan(goalId);
   const [values, setValues] = useState(() => initialGoalPlanValues(today, plan));
@@ -132,6 +158,19 @@ export function GoalPlanForm({ goalId, goalTitle, plan, onDone, blocked = false 
     <PlanErrorContext.Provider value={{ field: errorField, message: error }}>
       <Modal transparent animationType="slide" onRequestClose={close}>
         <DetailSheet
+          collapsedHeight="70%"
+          expanded={
+            advanced ||
+            setting !== null ||
+            keyboardVisible ||
+            isShortViewport ||
+            isLargeFont ||
+            Boolean(plan) ||
+            Boolean(confirmation)
+          }
+          horizontalPadding={spacing[5]}
+          contentContainerStyle={styles.sheetContent}
+          footerStyle={[styles.sheetFooter, { paddingBottom: Math.max(insets.bottom, spacing[5]) }]}
           label={plan ? '반복할 일 수정' : '반복할 일 추가'}
           onClose={close}
           modalActive={discard}
@@ -149,25 +188,42 @@ export function GoalPlanForm({ goalId, goalTitle, plan, onDone, blocked = false 
           }
           footer={
             !confirmation ? (
-              <View style={styles.field}>
+              <View style={styles.footer}>
                 {error && !errorField ? <InlineNotice tone="danger" message={error} /> : null}
-                <Button loading={busy} disabled={blocked} onPress={() => void save()}>
+                <Button size="large" loading={busy} disabled={blocked} onPress={() => void save()}>
                   {plan ? '변경 저장' : '추가하기'}
                 </Button>
+                {!plan ? (
+                  <AppText variant="caption" align="center" style={{ color: secondary }}>
+                    반복과 시작일은 나중에도 바꿀 수 있어요.
+                  </AppText>
+                ) : null}
               </View>
             ) : undefined
           }
           header={
             <View style={styles.header}>
-              <View style={{ flex: 1 }}>
-                <AppText variant="bodyLarge" weight="bold">
+              <View style={styles.heading}>
+                <AppText variant="title" weight="semibold" style={styles.title}>
                   {plan ? '반복할 일 수정' : '반복할 일 추가'}
                 </AppText>
-                <AppText tone="secondary">{goalTitle}</AppText>
+                <View style={styles.context}>
+                  <View accessible={false} style={[styles.dot, { backgroundColor: goalColor }]} />
+                  <AppText variant="label" style={[styles.contextText, { color: secondary }]}>
+                    {goalTitle}
+                  </AppText>
+                </View>
               </View>
-              <Button variant="ghost" disabled={busy} accessibilityLabel="닫기" onPress={close}>
-                ×
-              </Button>
+              <IconButton
+                variant="plain"
+                focusAppearance="ring"
+                disabled={busy}
+                accessibilityLabel="닫기"
+                onPress={close}
+                style={styles.close}
+              >
+                <AppIcon name="x" size="list" color={theme.colors.textSecondary} />
+              </IconButton>
             </View>
           }
         >
@@ -178,174 +234,209 @@ export function GoalPlanForm({ goalId, goalTitle, plan, onDone, blocked = false 
                 message="목표나 계획이 변경되었어요. 입력한 내용은 남겨뒀어요. 취소 후 최신 목록에서 다시 열어 주세요."
               />
             ) : null}
-            <PlanField
-              fieldKey="standard"
-              label="할 일"
-              limit={500}
-              options={{ placeholder: '예: 영단어 30개 외우기', multiline: true }}
-              values={values}
-              locked={locked}
-              onChange={update}
-              inputRef={(node) => {
-                actionRef.current = node;
-                fields.current.standard = node;
-              }}
-            />
-            <Button
-              variant="ghost"
-              disabled={locked}
-              contentAlignment="start"
-              leading={<AppIcon name="repeat" size="list" color={theme.colors.textSecondary} />}
-              style={{
-                borderBottomWidth: 1,
-                borderBottomColor: theme.colors.border,
-                borderRadius: 0,
-              }}
-              ref={(node) => {
-                fields.current.days = node as unknown as TextInput;
-              }}
-              aria-invalid={(errorField === 'days' && Boolean(error)) || undefined}
-              aria-describedby={errorField === 'days' && error ? daysErrorId : undefined}
-              onPress={() => openSetting('days')}
-            >
-              {`반복   ${
-                values.days.length === 7
-                  ? '매일'
-                  : goalPlanDays
-                      .filter((day) => values.days.includes(day.value))
-                      .map((day) => day.label)
-                      .join(' · ') || '요일 선택'
-              }  ›`}
-            </Button>
-            {errorField === 'days' && error ? (
-              <AppText nativeID={daysErrorId} accessibilityRole="alert" tone="danger">
-                {error}
-              </AppText>
-            ) : null}
-            {setting === 'days' ? (
-              <>
-                <View style={styles.field}>
-                  <AppText variant="label" weight="semibold">
-                    반복할 요일
-                  </AppText>
-                  <View style={styles.row}>
-                    {goalPlanDays.map((day) => (
-                      <Button
-                        key={day.value}
-                        size="compact"
-                        style={{ width: '22%', minWidth: 44, minHeight: 44 }}
-                        disabled={locked}
-                        accessibilityLabel={`${day.label}요일`}
-                        accessibilityState={{ selected: values.days.includes(day.value) }}
-                        variant={values.days.includes(day.value) ? 'secondary' : 'ghost'}
-                        onPress={() =>
-                          setValues((old) => ({
-                            ...old,
-                            days: old.days.includes(day.value)
-                              ? old.days.filter((value) => value !== day.value)
-                              : [...old.days, day.value],
-                          }))
-                        }
-                      >
-                        {day.label}
-                      </Button>
-                    ))}
-                  </View>
-                </View>
-                <Button
-                  variant="secondary"
-                  onPress={() => {
-                    setSetting(null);
-                    actionRef.current?.focus();
-                  }}
-                >
-                  완료
-                </Button>
-                <Button
-                  variant="ghost"
+            <View style={styles.primaryFields}>
+              <PlanField
+                fieldKey="standard"
+                label="할 일"
+                limit={500}
+                options={{ placeholder: '예: 영단어 30개 외우기', multiline: true }}
+                values={values}
+                locked={locked}
+                onChange={update}
+                inputRef={(node) => {
+                  actionRef.current = node;
+                  fields.current.standard = node;
+                }}
+              />
+              <View>
+                <TaskFormPropertyRow
+                  appearance="sheet"
+                  icon="repeat"
+                  label="반복"
+                  value={
+                    values.days.length === 7
+                      ? '매일'
+                      : goalPlanDays
+                          .filter((day) => values.days.includes(day.value))
+                          .map((day) => day.label)
+                          .join(' · ') || '요일 선택'
+                  }
                   disabled={locked}
-                  onPress={() => {
-                    setValues((old) => ({
-                      ...old,
-                      ...(setting === 'days'
-                        ? { days: settingsOriginal.current.days }
-                        : { startDate: settingsOriginal.current.startDate }),
-                    }));
-                    setSetting(null);
-                    actionRef.current?.focus();
+                  ref={(node) => {
+                    fields.current.days = node as unknown as TextInput;
                   }}
-                >
-                  설정 변경 취소
-                </Button>
-              </>
-            ) : null}
-            <Button
-              variant="ghost"
-              disabled={locked}
-              contentAlignment="start"
-              leading={<AppIcon name="calendar" size="list" color={theme.colors.textSecondary} />}
-              style={{
-                borderBottomWidth: 1,
-                borderBottomColor: theme.colors.border,
-                borderRadius: 0,
-              }}
-              ref={(node) => {
-                fields.current.startDate = node as unknown as TextInput;
-              }}
-              onPress={() => openSetting('startDate')}
-            >
-              {`시작일   ${values.startDate === today ? '오늘부터' : values.startDate}  ›`}
-            </Button>
-            {setting === 'startDate' ? (
-              <>
-                <PlanField
-                  fieldKey={'startDate'}
-                  inputRef={(node) => {
-                    fields.current['startDate'] = node;
-                  }}
-                  label={'시작일'}
-                  limit={10}
-                  options={{ date: true }}
-                  values={values}
-                  locked={locked}
-                  onChange={update}
+                  aria-invalid={(errorField === 'days' && Boolean(error)) || undefined}
+                  aria-describedby={errorField === 'days' && error ? daysErrorId : undefined}
+                  accessibilityState={{ expanded: setting === 'days' }}
+                  onPress={() => openSetting('days')}
                 />
-                <AppText variant="caption" tone="secondary">
-                  반복 날짜 기준: {plan?.schedule.timeZone ?? 'Asia/Seoul'}
-                </AppText>
-                <Button
-                  variant="secondary"
-                  onPress={() => {
-                    setSetting(null);
-                    actionRef.current?.focus();
-                  }}
-                >
-                  완료
-                </Button>
-                <Button
-                  variant="ghost"
+                {errorField === 'days' && error ? (
+                  <AppText nativeID={daysErrorId} accessibilityRole="alert" tone="danger">
+                    {error}
+                  </AppText>
+                ) : null}
+                {setting === 'days' ? (
+                  <View style={styles.setting}>
+                    <View style={styles.field}>
+                      <AppText variant="label" weight="semibold">
+                        반복할 요일
+                      </AppText>
+                      <View style={styles.row}>
+                        {goalPlanDays.map((day) => (
+                          <Button
+                            key={day.value}
+                            size="compact"
+                            style={{ width: '22%', minWidth: 44, minHeight: 44 }}
+                            disabled={locked}
+                            accessibilityLabel={`${day.label}요일`}
+                            accessibilityState={{ selected: values.days.includes(day.value) }}
+                            variant={values.days.includes(day.value) ? 'secondary' : 'ghost'}
+                            onPress={() =>
+                              setValues((old) => ({
+                                ...old,
+                                days: old.days.includes(day.value)
+                                  ? old.days.filter((value) => value !== day.value)
+                                  : [...old.days, day.value],
+                              }))
+                            }
+                          >
+                            {day.label}
+                          </Button>
+                        ))}
+                      </View>
+                    </View>
+                    <Button
+                      variant="secondary"
+                      onPress={() => {
+                        setSetting(null);
+                        actionRef.current?.focus();
+                      }}
+                    >
+                      완료
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      disabled={locked}
+                      onPress={() => {
+                        setValues((old) => ({
+                          ...old,
+                          ...(setting === 'days'
+                            ? { days: settingsOriginal.current.days }
+                            : { startDate: settingsOriginal.current.startDate }),
+                        }));
+                        setSetting(null);
+                        actionRef.current?.focus();
+                      }}
+                    >
+                      설정 변경 취소
+                    </Button>
+                  </View>
+                ) : null}
+                <TaskFormPropertyRow
+                  appearance="sheet"
+                  divided
+                  icon="calendar"
+                  label="시작일"
+                  value={values.startDate === today ? '오늘부터' : values.startDate}
                   disabled={locked}
-                  onPress={() => {
-                    setValues((old) => ({
-                      ...old,
-                      startDate: settingsOriginal.current.startDate,
-                    }));
-                    setSetting(null);
-                    actionRef.current?.focus();
+                  ref={(node) => {
+                    fields.current.startDate = node as unknown as TextInput;
                   }}
+                  accessibilityState={{ expanded: setting === 'startDate' }}
+                  onPress={() => openSetting('startDate')}
+                />
+                {setting === 'startDate' ? (
+                  <View style={styles.setting}>
+                    <PlanField
+                      fieldKey={'startDate'}
+                      inputRef={(node) => {
+                        fields.current['startDate'] = node;
+                      }}
+                      label={'시작일'}
+                      limit={10}
+                      options={{ date: true }}
+                      values={values}
+                      locked={locked}
+                      onChange={update}
+                    />
+                    <AppText variant="caption" tone="secondary">
+                      반복 날짜 기준: {plan?.schedule.timeZone ?? 'Asia/Seoul'}
+                    </AppText>
+                    <Button
+                      variant="secondary"
+                      onPress={() => {
+                        setSetting(null);
+                        actionRef.current?.focus();
+                      }}
+                    >
+                      완료
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      disabled={locked}
+                      onPress={() => {
+                        setValues((old) => ({
+                          ...old,
+                          startDate: settingsOriginal.current.startDate,
+                        }));
+                        setSetting(null);
+                        actionRef.current?.focus();
+                      }}
+                    >
+                      설정 변경 취소
+                    </Button>
+                  </View>
+                ) : null}
+                <Pressable
+                  {...uiAuditProps({
+                    uiRow: 'plan-disclosure',
+                    uiAlign: 'text-block',
+                    uiTouch: '44',
+                  })}
+                  accessibilityRole="button"
+                  accessibilityLabel="추가 설정 · 선택"
+                  disabled={locked}
+                  accessibilityState={{ expanded: advanced, disabled: locked }}
+                  onFocus={(event) => {
+                    const target = event.currentTarget as unknown as {
+                      matches?: (value: string) => boolean;
+                    };
+                    setDisclosureFocused(
+                      Platform.OS !== 'web' || Boolean(target.matches?.(':focus-visible')),
+                    );
+                  }}
+                  onBlur={() => setDisclosureFocused(false)}
+                  style={({ pressed }) => [
+                    styles.disclosure,
+                    {
+                      opacity: locked ? 0.5 : 1,
+                      backgroundColor: pressed ? theme.colors.surfaceMuted : 'transparent',
+                    },
+                    disclosureFocused && {
+                      outlineStyle: 'solid',
+                      outlineWidth: 2,
+                      outlineColor: theme.colors.primary,
+                    },
+                  ]}
+                  onPress={() => setAdvanced(!advanced)}
                 >
-                  설정 변경 취소
-                </Button>
-              </>
-            ) : null}
-            <Button
-              variant="ghost"
-              disabled={locked}
-              accessibilityState={{ expanded: advanced }}
-              onPress={() => setAdvanced(!advanced)}
-            >
-              추가 설정 · 선택 {advanced ? '접기' : '⌄'}
-            </Button>
+                  <View style={styles.disclosureIcon}>
+                    <AppIcon
+                      name={advanced ? 'chevron-up' : 'chevron-down'}
+                      size="menu"
+                      color={secondary}
+                    />
+                  </View>
+                  <AppText
+                    {...uiAuditProps({ uiText: 'block' })}
+                    variant="label"
+                    style={{ color: secondary }}
+                  >
+                    추가 설정 · 선택
+                  </AppText>
+                </Pressable>
+              </View>
+            </View>
             {advanced ? (
               <>
                 {plan || values.standard.trim().length > 120 ? (
@@ -548,14 +639,28 @@ export function GoalPlanForm({ goalId, goalTitle, plan, onDone, blocked = false 
   );
 }
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', gap: spacing[2] },
+  header: { position: 'relative' },
+  heading: { minWidth: 0 },
+  title: { paddingRight: 44, letterSpacing: 0 },
+  close: { position: 'absolute', right: -10, top: -5 },
+  context: { flexDirection: 'row', alignItems: 'center', gap: spacing[2], marginTop: 6 },
+  contextText: { flex: 1, minWidth: 0 },
+  dot: { width: 10, height: 10, borderRadius: radii.full },
+  sheetContent: { paddingTop: spacing[6], paddingBottom: spacing[4] },
+  sheetFooter: { borderTopWidth: 0, paddingTop: spacing[4] },
+  footer: { gap: spacing[3] },
+  primaryFields: { gap: spacing[6] },
+  setting: { gap: spacing[3], paddingVertical: spacing[3] },
+  disclosure: { flexDirection: 'row', alignItems: 'center', gap: spacing[3], minHeight: 48 },
+  disclosureIcon: { width: 24, alignItems: 'center' },
   form: { gap: spacing[3] },
   field: { gap: spacing[2] },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[2] },
   input: {
     minHeight: 48,
     fontSize: 16,
-    padding: spacing[3],
+    paddingVertical: spacing[3],
+    paddingHorizontal: spacing[3],
     borderWidth: 1,
     borderRadius: radii.md,
   },
@@ -608,10 +713,11 @@ function PlanField({
         }
         style={[
           styles.input,
+          fieldKey === 'standard' && { height: 72, minHeight: 72, textAlignVertical: 'top' },
           {
             color: theme.colors.text,
             backgroundColor: theme.colors.surfaceMuted,
-            borderColor: message ? theme.colors.danger : theme.colors.border,
+            borderColor: message ? theme.colors.danger : theme.colors.borderStrong,
           },
         ]}
       />

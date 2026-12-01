@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "keypress",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--key",
+    "Enter",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"5c9bcc5d-6fc0-4f8b-b984-185fd2571c0f\",\n  \"ok\": true,\n  \"result\": {\n    \"pressed\": \"Enter\",\n    \"effects\": {\n      \"settled\": true,\n      \"page\": {\n        \"lines\": [\n          \"      - generic\",\n          \"        - generic\",\n          \"          - StaticText \\\"시작일\\\"\",\n          \"          - textbox \\\"시작일\\\" [ref=e96]: 2026-12-01\",\n          \"            - StaticText \\\"2026-12-01\\\"\",\n          \"        - generic\",\n          \"          - StaticText \\\"반복 날짜 기준: Asia/Seoul\\\"\",\n          \"        - button \\\"완료\\\" [ref=e94]\",\n          \"          - StaticText \\\"완료\\\"\",\n          \"        - button \\\"설정 변경 취소\\\" [ref=e95]\",\n          \"          - StaticText \\\"설정 변경 취소\\\"\"\n        ],\n        \"removedLines\": 0,\n        \"full\": false,\n        \"truncated\": false\n      }\n    }\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

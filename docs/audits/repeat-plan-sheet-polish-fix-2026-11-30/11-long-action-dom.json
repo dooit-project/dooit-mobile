@@ -1,0 +1,480 @@
+{
+  "alerts": [],
+  "cta": {
+    "background": "rgb(23, 105, 224)",
+    "box": {
+      "bottom": 824,
+      "height": 48,
+      "left": 20,
+      "right": 300,
+      "top": 776,
+      "width": 280,
+      "x": 20,
+      "y": 776
+    },
+    "clientHeight": 44,
+    "color": "rgb(0, 0, 0)",
+    "describedby": null,
+    "focused": false,
+    "font": "13.3333px",
+    "gap": "normal",
+    "invalid": null,
+    "label": "변경 저장",
+    "lineHeight": "normal",
+    "padding": {
+      "bottom": "8px",
+      "left": "16px",
+      "right": "16px",
+      "top": "8px"
+    },
+    "scrollHeight": 44,
+    "scrollTop": 0,
+    "text": ""
+  },
+  "disclosure": {
+    "background": "rgba(0, 0, 0, 0)",
+    "box": {
+      "bottom": 433.765625,
+      "height": 48,
+      "left": 20,
+      "right": 300,
+      "top": 385.765625,
+      "width": 280,
+      "x": 20,
+      "y": 385.765625
+    },
+    "clientHeight": 48,
+    "color": "rgb(0, 0, 0)",
+    "describedby": null,
+    "focused": false,
+    "font": "13.3333px",
+    "gap": "12px",
+    "invalid": null,
+    "label": "추가 설정 · 선택",
+    "lineHeight": "normal",
+    "padding": {
+      "bottom": "0px",
+      "left": "0px",
+      "right": "0px",
+      "top": "0px"
+    },
+    "scrollHeight": 48,
+    "scrollTop": 0,
+    "text": ""
+  },
+  "documentWidth": 320,
+  "externalGap": 0,
+  "fields": [
+    {
+      "background": "rgb(248, 250, 252)",
+      "box": {
+        "bottom": 233.765625,
+        "height": 72,
+        "left": 20,
+        "right": 300,
+        "top": 161.765625,
+        "width": 280,
+        "x": 20,
+        "y": 161.765625
+      },
+      "clientHeight": 70,
+      "color": "rgb(15, 23, 42)",
+      "describedby": null,
+      "focused": true,
+      "font": "16px",
+      "gap": "normal",
+      "invalid": null,
+      "label": "할 일",
+      "lineHeight": "24px",
+      "padding": {
+        "bottom": "12px",
+        "left": "12px",
+        "right": "12px",
+        "top": "12px"
+      },
+      "scrollHeight": 120,
+      "scrollTop": 0,
+      "text": "아침 식사를 마친 뒤 단어장을 펼쳐 오늘 학습할 영단어 30개를 소리 내어 읽고 예문을 작성한 다음 어제 틀렸던 단어까지 다시 복습하기"
+    },
+    {
+      "background": "rgb(248, 250, 252)",
+      "box": {
+        "bottom": 523.765625,
+        "height": 50,
+        "left": 20,
+        "right": 300,
+        "top": 473.765625,
+        "width": 280,
+        "x": 20,
+        "y": 473.765625
+      },
+      "clientHeight": 48,
+      "color": "rgb(15, 23, 42)",
+      "describedby": null,
+      "focused": false,
+      "font": "16px",
+      "gap": "normal",
+      "invalid": null,
+      "label": "별도 계획 이름 · 120자 이내",
+      "lineHeight": "24px",
+      "padding": {
+        "bottom": "12px",
+        "left": "12px",
+        "right": "12px",
+        "top": "12px"
+      },
+      "scrollHeight": 48,
+      "scrollTop": 0,
+      "text": "영단어 30개 외우기"
+    },
+    {
+      "background": "rgb(248, 250, 252)",
+      "box": {
+        "bottom": 613.765625,
+        "height": 50,
+        "left": 20,
+        "right": 300,
+        "top": 563.765625,
+        "width": 280,
+        "x": 20,
+        "y": 563.765625
+      },
+      "clientHeight": 48,
+      "color": "rgb(15, 23, 42)",
+      "describedby": null,
+      "focused": false,
+      "font": "16px",
+      "gap": "normal",
+      "invalid": null,
+      "label": "시작할 상황 · 선택",
+      "lineHeight": "24px",
+      "padding": {
+        "bottom": "12px",
+        "left": "12px",
+        "right": "12px",
+        "top": "12px"
+      },
+      "scrollHeight": 48,
+      "scrollTop": 0,
+      "text": "아침 식사를 마친 뒤"
+    },
+    {
+      "background": "rgb(248, 250, 252)",
+      "box": {
+        "bottom": 727.765625,
+        "height": 74,
+        "left": 20,
+        "right": 300,
+        "top": 653.765625,
+        "width": 280,
+        "x": 20,
+        "y": 653.765625
+      },
+      "clientHeight": 72,
+      "color": "rgb(15, 23, 42)",
+      "describedby": null,
+      "focused": false,
+      "font": "16px",
+      "gap": "normal",
+      "invalid": null,
+      "label": "최소 실천 · 선택",
+      "lineHeight": "24px",
+      "padding": {
+        "bottom": "12px",
+        "left": "12px",
+        "right": "12px",
+        "top": "12px"
+      },
+      "scrollHeight": 72,
+      "scrollTop": 0,
+      "text": ""
+    },
+    {
+      "background": "rgb(248, 250, 252)",
+      "box": {
+        "bottom": 817.765625,
+        "height": 50,
+        "left": 20,
+        "right": 300,
+        "top": 767.765625,
+        "width": 280,
+        "x": 20,
+        "y": 767.765625
+      },
+      "clientHeight": 48,
+      "color": "rgb(15, 23, 42)",
+      "describedby": null,
+      "focused": false,
+      "font": "16px",
+      "gap": "normal",
+      "invalid": null,
+      "label": "평소 분량 · 선택",
+      "lineHeight": "24px",
+      "padding": {
+        "bottom": "12px",
+        "left": "12px",
+        "right": "12px",
+        "top": "12px"
+      },
+      "scrollHeight": 48,
+      "scrollTop": 0,
+      "text": ""
+    },
+    {
+      "background": "rgb(248, 250, 252)",
+      "box": {
+        "bottom": 907.765625,
+        "height": 50,
+        "left": 20,
+        "right": 300,
+        "top": 857.765625,
+        "width": 280,
+        "x": 20,
+        "y": 857.765625
+      },
+      "clientHeight": 48,
+      "color": "rgb(15, 23, 42)",
+      "describedby": null,
+      "focused": false,
+      "font": "16px",
+      "gap": "normal",
+      "invalid": null,
+      "label": "평소 예상 시간(분) · 선택",
+      "lineHeight": "24px",
+      "padding": {
+        "bottom": "12px",
+        "left": "12px",
+        "right": "12px",
+        "top": "12px"
+      },
+      "scrollHeight": 48,
+      "scrollTop": 0,
+      "text": ""
+    },
+    {
+      "background": "rgb(248, 250, 252)",
+      "box": {
+        "bottom": 997.765625,
+        "height": 50,
+        "left": 20,
+        "right": 300,
+        "top": 947.765625,
+        "width": 280,
+        "x": 20,
+        "y": 947.765625
+      },
+      "clientHeight": 48,
+      "color": "rgb(15, 23, 42)",
+      "describedby": null,
+      "focused": false,
+      "font": "16px",
+      "gap": "normal",
+      "invalid": null,
+      "label": "작은 버전의 분량 · 선택",
+      "lineHeight": "24px",
+      "padding": {
+        "bottom": "12px",
+        "left": "12px",
+        "right": "12px",
+        "top": "12px"
+      },
+      "scrollHeight": 48,
+      "scrollTop": 0,
+      "text": ""
+    },
+    {
+      "background": "rgb(248, 250, 252)",
+      "box": {
+        "bottom": 1087.765625,
+        "height": 50,
+        "left": 20,
+        "right": 300,
+        "top": 1037.765625,
+        "width": 280,
+        "x": 20,
+        "y": 1037.765625
+      },
+      "clientHeight": 48,
+      "color": "rgb(15, 23, 42)",
+      "describedby": null,
+      "focused": false,
+      "font": "16px",
+      "gap": "normal",
+      "invalid": null,
+      "label": "작은 버전의 예상 시간(분) · 선택",
+      "lineHeight": "24px",
+      "padding": {
+        "bottom": "12px",
+        "left": "12px",
+        "right": "12px",
+        "top": "12px"
+      },
+      "scrollHeight": 48,
+      "scrollTop": 0,
+      "text": ""
+    },
+    {
+      "background": "rgb(248, 250, 252)",
+      "box": {
+        "bottom": 1177.765625,
+        "height": 50,
+        "left": 20,
+        "right": 300,
+        "top": 1127.765625,
+        "width": 280,
+        "x": 20,
+        "y": 1127.765625
+      },
+      "clientHeight": 48,
+      "color": "rgb(15, 23, 42)",
+      "describedby": null,
+      "focused": false,
+      "font": "16px",
+      "gap": "normal",
+      "invalid": null,
+      "label": "다음에 시작할 행동 · 선택",
+      "lineHeight": "24px",
+      "padding": {
+        "bottom": "12px",
+        "left": "12px",
+        "right": "12px",
+        "top": "12px"
+      },
+      "scrollHeight": 48,
+      "scrollTop": 0,
+      "text": "단어장을 펼쳐 첫 단어를 읽기"
+    },
+    {
+      "background": "rgb(248, 250, 252)",
+      "box": {
+        "bottom": 1267.765625,
+        "height": 50,
+        "left": 20,
+        "right": 300,
+        "top": 1217.765625,
+        "width": 280,
+        "x": 20,
+        "y": 1217.765625
+      },
+      "clientHeight": 48,
+      "color": "rgb(15, 23, 42)",
+      "describedby": null,
+      "focused": false,
+      "font": "16px",
+      "gap": "normal",
+      "invalid": null,
+      "label": "수정 적용일",
+      "lineHeight": "24px",
+      "padding": {
+        "bottom": "12px",
+        "left": "12px",
+        "right": "12px",
+        "top": "12px"
+      },
+      "scrollHeight": 48,
+      "scrollTop": 0,
+      "text": "2026-11-30"
+    }
+  ],
+  "light": true,
+  "rows": [
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "box": {
+        "bottom": 321.765625,
+        "height": 64,
+        "left": 20,
+        "right": 300,
+        "top": 257.765625,
+        "width": 280,
+        "x": 20,
+        "y": 257.765625
+      },
+      "clientHeight": 64,
+      "color": "rgb(0, 0, 0)",
+      "describedby": null,
+      "focused": false,
+      "font": "13.3333px",
+      "gap": "12px",
+      "invalid": null,
+      "label": "반복, 매일, 변경",
+      "lineHeight": "normal",
+      "padding": {
+        "bottom": "12px",
+        "left": "0px",
+        "right": "0px",
+        "top": "12px"
+      },
+      "scrollHeight": 64,
+      "scrollTop": 0,
+      "text": ""
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "box": {
+        "bottom": 385.765625,
+        "height": 64,
+        "left": 20,
+        "right": 300,
+        "top": 321.765625,
+        "width": 280,
+        "x": 20,
+        "y": 321.765625
+      },
+      "clientHeight": 63,
+      "color": "rgb(0, 0, 0)",
+      "describedby": null,
+      "focused": false,
+      "font": "13.3333px",
+      "gap": "12px",
+      "invalid": null,
+      "label": "시작일, 2026-11-30, 변경",
+      "lineHeight": "normal",
+      "padding": {
+        "bottom": "12px",
+        "left": "0px",
+        "right": "0px",
+        "top": "12px"
+      },
+      "scrollHeight": 63,
+      "scrollTop": 0,
+      "text": ""
+    }
+  ],
+  "sheet": {
+    "background": "rgb(255, 255, 255)",
+    "box": {
+      "bottom": 844,
+      "height": 810.234375,
+      "left": 0,
+      "right": 320,
+      "top": 33.765625,
+      "width": 320,
+      "x": 0,
+      "y": 33.765625
+    },
+    "clientHeight": 810,
+    "color": "rgb(0, 0, 0)",
+    "describedby": null,
+    "focused": false,
+    "font": "16px",
+    "gap": "normal",
+    "invalid": null,
+    "label": "반복할 일 수정",
+    "lineHeight": "normal",
+    "padding": {
+      "bottom": "0px",
+      "left": "0px",
+      "right": "0px",
+      "top": "0px"
+    },
+    "scrollHeight": 810,
+    "scrollTop": 0,
+    "text": "반복할 일 수정토익 900점 받기할 일아침 식사를 마친 뒤 단어장을 펼쳐 오늘 학습할 영단어 30개를 소리 내어 읽고 예문을 작성한 다음 어제 틀렸던 단어까지 다시 복습하기반복매일시작일2026-11-30추가 설정 · 선택별도 계획 이름 · 120자 이내시작할 상황 · 선택최소 실천 · 선택평소 분량 · 선택평소 예상 시간(분) · 선택작은 버전의 분량 · 선택작은 버전의 예상 시간(분) · 선택다음에 시작할 행동 · 선택수정 적용일적용일 이후의 계획을 바꿔요. 지난 실천 기록은 그대로 남아요.잠시 멈추기계획 보관변경 저장"
+  },
+  "viewport": {
+    "dpr": 1,
+    "height": 844,
+    "width": 320
+  }
+}

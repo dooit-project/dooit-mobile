@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "screenshot",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--json"
+  ],
+  "exit": 0,
+  "stdout": "{\n  \"id\": \"d6cae799-f807-4316-946e-86863b0bd8e4\",\n  \"ok\": true,\n  \"result\": {\n    \"format\": \"png\",\n    \"path\": \"/var/folders/xv/44tbr7wd7bxgbqfv_8nkj30c0000gn/T/orca-browser-screenshots/d6cae799-f807-4316-946e-86863b0bd8e4-screenshot.png\",\n    \"expiresAt\": \"2026-12-01T15:45:50.583Z\"\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

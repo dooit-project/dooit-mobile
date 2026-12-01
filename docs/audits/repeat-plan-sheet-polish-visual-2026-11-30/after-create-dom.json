@@ -1,0 +1,11 @@
+{
+  "id": "ac598bbe-afbc-4c4b-9e72-e68ec426ddea",
+  "ok": true,
+  "result": {
+    "result": "{\"active\":{\"background\":\"rgba(0, 0, 0, 0)\",\"clientHeight\":54,\"color\":\"rgb(0, 0, 0)\",\"describedby\":null,\"font\":\"13.3333px Arial\",\"fontSize\":\"13.3333px\",\"gap\":\"20px\",\"inert\":false,\"invalid\":null,\"label\":\"반복 계획 추가\",\"lineHeight\":\"normal\",\"margin\":\"0px\",\"padding\":\"12px 4px\",\"rect\":{\"bottom\":301,\"height\":56,\"width\":350,\"x\":20,\"y\":245},\"scrollHeight\":54,\"scrollTop\":0,\"tag\":\"BUTTON\",\"text\":\"\\n반복 계획 추가\"},\"controls\":[],\"dialogs\":[],\"root\":{\"ariaHidden\":null,\"inert\":false},\"scrolls\":[],\"url\":\"http://localhost:8091/plan\",\"viewport\":{\"dpr\":1,\"height\":844,\"light\":true,\"width\":390}}",
+    "origin": "http://localhost:8091/plan"
+  },
+  "_meta": {
+    "runtimeId": "b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862"
+  }
+}

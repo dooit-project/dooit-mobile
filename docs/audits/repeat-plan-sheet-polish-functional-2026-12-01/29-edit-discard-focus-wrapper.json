@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "eval",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--expression",
+    "JSON.stringify((()=>{const box=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom}};const info=e=>({tag:e.tagName,label:e.getAttribute('aria-label'),text:e.innerText,value:e.value,rect:box(e),invalid:e.getAttribute('aria-invalid'),describedby:e.getAttribute('aria-describedby'),expanded:e.getAttribute('aria-expanded'),selected:e.getAttribute('aria-selected')});return {url:location.href,width:innerWidth,height:innerHeight,light:matchMedia('(prefers-color-scheme: light)').matches,active:info(document.activeElement),rootInert:document.getElementById('root')?.inert,dialogs:[...document.querySelectorAll('[role=dialog]')].map(info),controls:[...document.querySelectorAll('[role=dialog] button,[role=dialog] [role=button],input,textarea,[role=alert]')].map(info),scrolls:[...document.querySelectorAll('[role=dialog] *')].filter(e=>['auto','scroll'].includes(getComputedStyle(e).overflowY)).map(e=>({rect:box(e),top:e.scrollTop,height:e.scrollHeight,client:e.clientHeight}))}})())",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"0a949f7b-cdcc-4f36-a9bd-9554b6c8c514\",\n  \"ok\": true,\n  \"result\": {\n    \"result\": \"{\\\"url\\\":\\\"http://localhost:8091/plan\\\",\\\"width\\\":390,\\\"height\\\":844,\\\"light\\\":true,\\\"active\\\":{\\\"tag\\\":\\\"BODY\\\",\\\"label\\\":null,\\\"text\\\":\\\"\\\\ndooit\\\\nA little is a beginning.\\\\n\\\\n오늘 할 일을 가볍게 남겨보세요\\\\n목표를 향한 작은 일도, 오늘만 필요한 일도 함께 둘 수 있어요.\\\\n\\\\n할 일 추가\\\\n토익 900점 받기\\\\n\\\\n전체 목표\\\\n토익 900점 받기\\\\n\\\\n\\\\n독립 검증 계획\\\\n매일\\\\n\\\\n패딩 재검토\\\\n매일\\\\n\\\\n영단어 30개 외우기\\\\n매일\\\\n\\\\n단어 복습\\\\n매일\\\\n\\\\n반복 계획 추가\\\\n\\\\n\\\\n오늘\\\\n\\\\n\\\\n달력\\\\n\\\\n\\\\n계획\\\\n\\\\n\\\\n돌아보기\\\",\\\"rect\\\":{\\\"x\\\":0,\\\"y\\\":0,\\\"width\\\":390,\\\"height\\\":844,\\\"bottom\\\":844},\\\"invalid\\\":null,\\\"describedby\\\":null,\\\"expanded\\\":null,\\\"selected\\\":null},\\\"rootInert\\\":false,\\\"dialogs\\\":[],\\\"controls\\\":[],\\\"scrolls\\\":[]}\",\n    \"origin\": \"http://localhost:8091/plan\"\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

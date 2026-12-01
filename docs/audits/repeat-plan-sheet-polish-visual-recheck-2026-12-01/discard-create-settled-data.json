@@ -1,0 +1,227 @@
+{
+  "url": "http://localhost:8091/plan",
+  "viewport": {
+    "width": 320,
+    "height": 844,
+    "dpr": 1,
+    "light": true
+  },
+  "active": {
+    "tag": "BUTTON",
+    "label": "반복 계획 추가",
+    "value": "",
+    "rect": {
+      "x": 16,
+      "y": 381,
+      "width": 288,
+      "height": 56,
+      "bottom": 437
+    },
+    "padding": ["12px", "4px", "12px", "4px"],
+    "fontSize": "13.3333px",
+    "lineHeight": "normal",
+    "invalid": null,
+    "describedby": null,
+    "description": null,
+    "scrollTop": 0,
+    "scrollHeight": 54,
+    "clientHeight": 54
+  },
+  "root": {
+    "inert": false
+  },
+  "dialog": null,
+  "fields": [],
+  "controls": [
+    {
+      "tag": "BUTTON",
+      "label": "나의 플래너 메뉴 열기",
+      "value": "",
+      "rect": {
+        "x": 6,
+        "y": 0,
+        "width": 44,
+        "height": 44,
+        "bottom": 44
+      },
+      "padding": ["0px", "0px", "0px", "0px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 44,
+      "clientHeight": 44
+    },
+    {
+      "tag": "BUTTON",
+      "label": "A little is a beginning.",
+      "value": "",
+      "rect": {
+        "x": 134.296875,
+        "y": 0,
+        "width": 169.703125,
+        "height": 44,
+        "bottom": 44
+      },
+      "padding": ["0px", "0px", "0px", "0px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 44,
+      "clientHeight": 44
+    },
+    {
+      "tag": "BUTTON",
+      "label": "할 일 추가",
+      "value": "",
+      "rect": {
+        "x": 16,
+        "y": 694,
+        "width": 288,
+        "height": 50,
+        "bottom": 744
+      },
+      "padding": ["0px", "20px", "0px", "20px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 50,
+      "clientHeight": 50
+    },
+    {
+      "tag": "BUTTON",
+      "label": "전체 목표",
+      "value": "",
+      "rect": {
+        "x": 194.6953125,
+        "y": 45.75,
+        "width": 109.3046875,
+        "height": 44.5,
+        "bottom": 90.25
+      },
+      "padding": ["8px", "8px", "8px", "8px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 41,
+      "clientHeight": 41
+    },
+    {
+      "tag": "BUTTON",
+      "label": "토익 900점 받고 영어로 긴 글을 자신 있게 읽기 관리 메뉴",
+      "value": "",
+      "rect": {
+        "x": 260,
+        "y": 121,
+        "width": 44,
+        "height": 44,
+        "bottom": 165
+      },
+      "padding": ["0px", "0px", "0px", "0px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 42,
+      "clientHeight": 42
+    },
+    {
+      "tag": "BUTTON",
+      "label": "패딩 재검토, 매일, 수정",
+      "value": "",
+      "rect": {
+        "x": 16,
+        "y": 189,
+        "width": 288,
+        "height": 64,
+        "bottom": 253
+      },
+      "padding": ["8px", "4px", "8px", "4px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 64,
+      "clientHeight": 64
+    },
+    {
+      "tag": "BUTTON",
+      "label": "영단어 30개 외우기, 매일, 수정",
+      "value": "",
+      "rect": {
+        "x": 16,
+        "y": 253,
+        "width": 288,
+        "height": 64,
+        "bottom": 317
+      },
+      "padding": ["8px", "4px", "8px", "4px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 64,
+      "clientHeight": 64
+    },
+    {
+      "tag": "BUTTON",
+      "label": "단어 복습, 매일, 수정",
+      "value": "",
+      "rect": {
+        "x": 16,
+        "y": 317,
+        "width": 288,
+        "height": 64,
+        "bottom": 381
+      },
+      "padding": ["8px", "4px", "8px", "4px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 64,
+      "clientHeight": 64
+    },
+    {
+      "tag": "BUTTON",
+      "label": "반복 계획 추가",
+      "value": "",
+      "rect": {
+        "x": 16,
+        "y": 381,
+        "width": 288,
+        "height": 56,
+        "bottom": 437
+      },
+      "padding": ["12px", "4px", "12px", "4px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 54,
+      "clientHeight": 54
+    }
+  ],
+  "scrolls": []
+}

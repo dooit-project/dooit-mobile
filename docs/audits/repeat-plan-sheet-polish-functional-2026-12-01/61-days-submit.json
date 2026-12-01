@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "keypress",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--key",
+    "Enter",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"3515cc00-db0c-4a93-b5bd-626188745441\",\n  \"ok\": true,\n  \"result\": {\n    \"pressed\": \"Enter\",\n    \"effects\": {\n      \"settled\": true,\n      \"page\": {\n        \"lines\": [\n          \"      - alert\",\n          \"        - StaticText \\\"반복할 요일을 하나 이상 선택해 주세요.\\\"\"\n        ],\n        \"removedLines\": 0,\n        \"full\": false,\n        \"truncated\": false\n      }\n    }\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

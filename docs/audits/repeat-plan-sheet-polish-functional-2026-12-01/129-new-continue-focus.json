@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "eval",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--expression",
+    "JSON.stringify({active:document.activeElement.getAttribute(\"aria-label\"),value:document.activeElement.value,fields:[...document.querySelectorAll(\"input,textarea\")].map(e=>({label:e.getAttribute(\"aria-label\"),value:e.value}))})",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"8e74dbf3-d8b1-40f4-875d-96909f1d4e50\",\n  \"ok\": true,\n  \"result\": {\n    \"result\": \"{\\\"active\\\":\\\"다음에 시작할 행동 · 선택\\\",\\\"value\\\":\\\"임시 다음 행동\\\",\\\"fields\\\":[{\\\"label\\\":\\\"할 일\\\",\\\"value\\\":\\\"신규 버리기 검증\\\"},{\\\"label\\\":\\\"시작할 상황 · 선택\\\",\\\"value\\\":\\\"\\\"},{\\\"label\\\":\\\"최소 실천 · 선택\\\",\\\"value\\\":\\\"\\\"},{\\\"label\\\":\\\"평소 분량 · 선택\\\",\\\"value\\\":\\\"\\\"},{\\\"label\\\":\\\"평소 예상 시간(분) · 선택\\\",\\\"value\\\":\\\"\\\"},{\\\"label\\\":\\\"작은 버전의 분량 · 선택\\\",\\\"value\\\":\\\"\\\"},{\\\"label\\\":\\\"작은 버전의 예상 시간(분) · 선택\\\",\\\"value\\\":\\\"\\\"},{\\\"label\\\":\\\"다음에 시작할 행동 · 선택\\\",\\\"value\\\":\\\"임시 다음 행동\\\"}]}\",\n    \"origin\": \"http://localhost:8091/plan\"\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

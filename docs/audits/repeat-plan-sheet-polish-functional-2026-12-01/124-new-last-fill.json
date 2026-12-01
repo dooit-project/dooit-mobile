@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "fill",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--element",
+    "@e154",
+    "--value",
+    "임시 다음 행동",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"81217b85-0345-4809-a1d6-a86f24a9fa36\",\n  \"ok\": true,\n  \"result\": {\n    \"filled\": \"@e154\",\n    \"effects\": {\n      \"settled\": true,\n      \"page\": {\n        \"lines\": [\n          \"      - textbox \\\"다음에 시작할 행동 · 선택\\\" [ref=e154]: 임시 다음 행동\",\n          \"        - StaticText \\\"임시 다음 행동\\\"\"\n        ],\n        \"removedLines\": 1,\n        \"full\": false,\n        \"truncated\": false\n      }\n    }\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

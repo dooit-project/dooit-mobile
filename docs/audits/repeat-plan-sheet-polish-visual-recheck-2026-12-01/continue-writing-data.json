@@ -1,0 +1,459 @@
+{
+  "url": "http://localhost:8091/plan",
+  "viewport": {
+    "width": 390,
+    "height": 480,
+    "dpr": 1,
+    "light": true
+  },
+  "active": {
+    "tag": "TEXTAREA",
+    "label": "할 일",
+    "value": "영단어 30개를 외우고 예문을 소리 내어 읽은 뒤 헷갈렸던 뜻과 발음을 공책에 적으며 어제 틀린 문제를 다시 확인하고 아침 식사 후 책상에서 복습하기",
+    "rect": {
+      "x": 20,
+      "y": 124.203125,
+      "width": 350,
+      "height": 72,
+      "bottom": 196.203125
+    },
+    "padding": ["12px", "12px", "12px", "12px"],
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "invalid": null,
+    "describedby": null,
+    "description": null,
+    "scrollTop": 12,
+    "scrollHeight": 96,
+    "clientHeight": 70
+  },
+  "root": {
+    "inert": true
+  },
+  "dialog": {
+    "tag": "DIV",
+    "label": "반복할 일 수정",
+    "value": null,
+    "rect": {
+      "x": 0,
+      "y": 19.203125,
+      "width": 390,
+      "height": 460.796875,
+      "bottom": 480
+    },
+    "padding": ["0px", "0px", "0px", "0px"],
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "invalid": null,
+    "describedby": null,
+    "description": null,
+    "scrollTop": 0,
+    "scrollHeight": 461,
+    "clientHeight": 461
+  },
+  "fields": [
+    {
+      "tag": "TEXTAREA",
+      "label": "할 일",
+      "value": "영단어 30개를 외우고 예문을 소리 내어 읽은 뒤 헷갈렸던 뜻과 발음을 공책에 적으며 어제 틀린 문제를 다시 확인하고 아침 식사 후 책상에서 복습하기",
+      "rect": {
+        "x": 20,
+        "y": 124.203125,
+        "width": 350,
+        "height": 72,
+        "bottom": 196.203125
+      },
+      "padding": ["12px", "12px", "12px", "12px"],
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 12,
+      "scrollHeight": 96,
+      "clientHeight": 70
+    },
+    {
+      "tag": "INPUT",
+      "label": "별도 계획 이름 · 120자 이내",
+      "value": "패딩 재검토",
+      "rect": {
+        "x": 20,
+        "y": 436.203125,
+        "width": 350,
+        "height": 50,
+        "bottom": 486.203125
+      },
+      "padding": ["12px", "12px", "12px", "12px"],
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 48,
+      "clientHeight": 48
+    },
+    {
+      "tag": "INPUT",
+      "label": "시작할 상황 · 선택",
+      "value": "아침 식사 뒤",
+      "rect": {
+        "x": 20,
+        "y": 526.203125,
+        "width": 350,
+        "height": 50,
+        "bottom": 576.203125
+      },
+      "padding": ["12px", "12px", "12px", "12px"],
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 48,
+      "clientHeight": 48
+    },
+    {
+      "tag": "TEXTAREA",
+      "label": "최소 실천 · 선택",
+      "value": "영단어 3개 읽기",
+      "rect": {
+        "x": 20,
+        "y": 616.203125,
+        "width": 350,
+        "height": 74,
+        "bottom": 690.203125
+      },
+      "padding": ["12px", "12px", "12px", "12px"],
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 72,
+      "clientHeight": 72
+    },
+    {
+      "tag": "INPUT",
+      "label": "평소 분량 · 선택",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 730.203125,
+        "width": 350,
+        "height": 50,
+        "bottom": 780.203125
+      },
+      "padding": ["12px", "12px", "12px", "12px"],
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 48,
+      "clientHeight": 48
+    },
+    {
+      "tag": "INPUT",
+      "label": "평소 예상 시간(분) · 선택",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 820.203125,
+        "width": 350,
+        "height": 50,
+        "bottom": 870.203125
+      },
+      "padding": ["12px", "12px", "12px", "12px"],
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 48,
+      "clientHeight": 48
+    },
+    {
+      "tag": "INPUT",
+      "label": "작은 버전의 분량 · 선택",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 910.203125,
+        "width": 350,
+        "height": 50,
+        "bottom": 960.203125
+      },
+      "padding": ["12px", "12px", "12px", "12px"],
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 48,
+      "clientHeight": 48
+    },
+    {
+      "tag": "INPUT",
+      "label": "작은 버전의 예상 시간(분) · 선택",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 1000.203125,
+        "width": 350,
+        "height": 50,
+        "bottom": 1050.203125
+      },
+      "padding": ["12px", "12px", "12px", "12px"],
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 48,
+      "clientHeight": 48
+    },
+    {
+      "tag": "INPUT",
+      "label": "다음에 시작할 행동 · 선택",
+      "value": "어제 틀린 단어부터 펼치기",
+      "rect": {
+        "x": 20,
+        "y": 1090.203125,
+        "width": 350,
+        "height": 50,
+        "bottom": 1140.203125
+      },
+      "padding": ["12px", "12px", "12px", "12px"],
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 48,
+      "clientHeight": 48
+    },
+    {
+      "tag": "INPUT",
+      "label": "수정 적용일",
+      "value": "2026-12-01",
+      "rect": {
+        "x": 20,
+        "y": 1180.203125,
+        "width": 350,
+        "height": 50,
+        "bottom": 1230.203125
+      },
+      "padding": ["12px", "12px", "12px", "12px"],
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 48,
+      "clientHeight": 48
+    }
+  ],
+  "controls": [
+    {
+      "tag": "BUTTON",
+      "label": "닫기",
+      "value": "",
+      "rect": {
+        "x": 336,
+        "y": 34.203125,
+        "width": 44,
+        "height": 44,
+        "bottom": 78.203125
+      },
+      "padding": ["0px", "0px", "0px", "0px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 40,
+      "clientHeight": 40
+    },
+    {
+      "tag": "BUTTON",
+      "label": "반복, 매일, 변경",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 220.203125,
+        "width": 350,
+        "height": 64,
+        "bottom": 284.203125
+      },
+      "padding": ["12px", "0px", "12px", "0px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 64,
+      "clientHeight": 64
+    },
+    {
+      "tag": "BUTTON",
+      "label": "시작일, 오늘부터, 변경",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 284.203125,
+        "width": 350,
+        "height": 64,
+        "bottom": 348.203125
+      },
+      "padding": ["12px", "0px", "12px", "0px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 63,
+      "clientHeight": 63
+    },
+    {
+      "tag": "BUTTON",
+      "label": "추가 설정 · 선택",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 348.203125,
+        "width": 350,
+        "height": 48,
+        "bottom": 396.203125
+      },
+      "padding": ["0px", "0px", "0px", "0px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 48,
+      "clientHeight": 48
+    },
+    {
+      "tag": "BUTTON",
+      "label": "잠시 멈추기",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 1272.203125,
+        "width": 84.125,
+        "height": 44,
+        "bottom": 1316.203125
+      },
+      "padding": ["8px", "8px", "8px", "8px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 40,
+      "clientHeight": 40
+    },
+    {
+      "tag": "BUTTON",
+      "label": "계획 보관",
+      "value": "",
+      "rect": {
+        "x": 112.125,
+        "y": 1272.203125,
+        "width": 72.015625,
+        "height": 44,
+        "bottom": 1316.203125
+      },
+      "padding": ["8px", "8px", "8px", "8px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 40,
+      "clientHeight": 40
+    },
+    {
+      "tag": "BUTTON",
+      "label": "변경 저장",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 412,
+        "width": 350,
+        "height": 48,
+        "bottom": 460
+      },
+      "padding": ["8px", "16px", "8px", "16px"],
+      "fontSize": "13.3333px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 0,
+      "scrollHeight": 44,
+      "clientHeight": 44
+    }
+  ],
+  "scrolls": [
+    {
+      "tag": "DIV",
+      "label": null,
+      "value": null,
+      "rect": {
+        "x": 0,
+        "y": 95.203125,
+        "width": 390,
+        "height": 300.796875,
+        "bottom": 396
+      },
+      "padding": ["0px", "0px", "0px", "0px"],
+      "fontSize": "16px",
+      "lineHeight": "normal",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 23,
+      "scrollHeight": 1260,
+      "clientHeight": 301
+    },
+    {
+      "tag": "TEXTAREA",
+      "label": "할 일",
+      "value": "영단어 30개를 외우고 예문을 소리 내어 읽은 뒤 헷갈렸던 뜻과 발음을 공책에 적으며 어제 틀린 문제를 다시 확인하고 아침 식사 후 책상에서 복습하기",
+      "rect": {
+        "x": 20,
+        "y": 124.203125,
+        "width": 350,
+        "height": 72,
+        "bottom": 196.203125
+      },
+      "padding": ["12px", "12px", "12px", "12px"],
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "invalid": null,
+      "describedby": null,
+      "description": null,
+      "scrollTop": 12,
+      "scrollHeight": 96,
+      "clientHeight": 70
+    }
+  ]
+}

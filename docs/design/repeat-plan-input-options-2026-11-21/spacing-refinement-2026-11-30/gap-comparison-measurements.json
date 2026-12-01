@@ -1,0 +1,35 @@
+[
+  {
+    "gap": 8,
+    "measurement": {
+      "width": 390,
+      "margin": "8px",
+      "rowHeights": [64, 64],
+      "disclosureHeight": 48,
+      "centers": [156, 220, 284],
+      "overflow": false
+    }
+  },
+  {
+    "gap": 4,
+    "measurement": {
+      "width": 390,
+      "margin": "4px",
+      "rowHeights": [64, 64],
+      "disclosureHeight": 48,
+      "centers": [156, 220, 280],
+      "overflow": false
+    }
+  },
+  {
+    "gap": 0,
+    "measurement": {
+      "width": 390,
+      "margin": "0px",
+      "rowHeights": [64, 64],
+      "disclosureHeight": 48,
+      "centers": [156, 220, 276],
+      "overflow": false
+    }
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "current_pngs": [
+    "/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/02-days-error.png",
+    "/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/04-days-cancel.png",
+    "/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/05-empty-error-stable.png",
+    "/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/08-date-error.png",
+    "/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/10-existing-last-option.png",
+    "/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/12-new-last-option.png",
+    "/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/14-normal-320.png",
+    "/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/15-normal-430.png",
+    "/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/16-final-normal.png"
+  ],
+  "excluded_intermediate_pngs": [
+    "/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/01-empty-error.png",
+    "/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/03-days-scroll-recovery.png",
+    "/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/06-days-error-repeat.png",
+    "/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/07-days-scroll-stable.png",
+    "/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/09-days-visible-recovery.png",
+    "/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/11-existing-bottom.png",
+    "/Users/hyunseung/IdeaProjects/dooit/dooit-mobile/docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/13-normal-390.png"
+  ],
+  "manifest": "/Users/hyunseung/Library/Application Support/orca/chat-scratch/ec0c6f12f2305f2365e533c3c00661d6/dooit-sheet-polish-20261130-workflow/functional-capture-manifest.json"
+}

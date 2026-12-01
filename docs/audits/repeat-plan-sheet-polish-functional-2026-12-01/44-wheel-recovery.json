@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "mouse",
+    "wheel",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--dy",
+    "-90",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"64d3ffce-c139-459e-9142-835ddbc2b766\",\n  \"ok\": true,\n  \"result\": {\n    \"scrolled\": true,\n    \"deltaX\": 0,\n    \"deltaY\": -90,\n    \"effects\": {\n      \"settled\": true,\n      \"page\": \"unchanged\"\n    }\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

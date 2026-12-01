@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "fill",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--element",
+    "@e35",
+    "--value",
+    "30개",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"04d7214c-939d-4d6a-a552-84f4956b6976\",\n  \"ok\": true,\n  \"result\": {\n    \"filled\": \"@e35\",\n    \"effects\": {\n      \"settled\": true,\n      \"page\": {\n        \"lines\": [\n          \"      - textbox \\\"평소 분량 · 선택\\\" [ref=e35]: 30개\",\n          \"        - StaticText \\\"30개\\\"\"\n        ],\n        \"removedLines\": 1,\n        \"full\": false,\n        \"truncated\": false\n      }\n    }\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

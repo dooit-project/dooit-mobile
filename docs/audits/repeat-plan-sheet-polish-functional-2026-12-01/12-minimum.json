@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "fill",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--element",
+    "@e34",
+    "--value",
+    "단어 3개 읽기",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"1e5ccee1-fc57-499c-8886-e45cde62192a\",\n  \"ok\": true,\n  \"result\": {\n    \"filled\": \"@e34\",\n    \"effects\": {\n      \"settled\": true,\n      \"page\": {\n        \"lines\": [\n          \"      - textbox \\\"최소 실천 · 선택\\\" [ref=e34]: 단어 3개 읽기\",\n          \"        - StaticText \\\"단어 3개 읽기\\\"\"\n        ],\n        \"removedLines\": 1,\n        \"full\": false,\n        \"truncated\": false\n      }\n    }\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

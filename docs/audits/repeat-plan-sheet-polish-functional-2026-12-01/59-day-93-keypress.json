@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "keypress",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--key",
+    "Enter",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"f9b9b459-cb9a-4c35-bff1-faace46cdbbb\",\n  \"ok\": true,\n  \"result\": {\n    \"pressed\": \"Enter\",\n    \"effects\": {\n      \"settled\": true,\n      \"page\": {\n        \"lines\": [\n          \"      - button \\\"반복, 요일 선택, 변경\\\" [ref=e82]\",\n          \"        - generic\",\n          \"          - StaticText \\\"반복\\\"\",\n          \"          - StaticText \\\"요일 선택\\\"\"\n        ],\n        \"removedLines\": 4,\n        \"full\": false,\n        \"truncated\": false\n      }\n    }\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

@@ -1,0 +1,232 @@
+{
+  "alerts": [],
+  "cta": {
+    "background": "rgb(23, 105, 224)",
+    "box": {
+      "bottom": 940,
+      "height": 48,
+      "left": 20,
+      "right": 370,
+      "top": 892,
+      "width": 350,
+      "x": 20,
+      "y": 892
+    },
+    "clientHeight": 44,
+    "color": "rgb(0, 0, 0)",
+    "describedby": null,
+    "focused": false,
+    "font": "13.3333px",
+    "gap": "normal",
+    "invalid": null,
+    "label": "변경 저장",
+    "lineHeight": "normal",
+    "padding": {
+      "bottom": "8px",
+      "left": "16px",
+      "right": "16px",
+      "top": "8px"
+    },
+    "scrollHeight": 44,
+    "scrollTop": 0,
+    "text": ""
+  },
+  "disclosure": {
+    "background": "rgba(0, 0, 0, 0)",
+    "box": {
+      "bottom": 899.203125,
+      "height": 48,
+      "left": 20,
+      "right": 370,
+      "top": 851.203125,
+      "width": 350,
+      "x": 20,
+      "y": 851.203125
+    },
+    "clientHeight": 48,
+    "color": "rgb(0, 0, 0)",
+    "describedby": null,
+    "focused": false,
+    "font": "13.3333px",
+    "gap": "12px",
+    "invalid": null,
+    "label": "추가 설정 · 선택",
+    "lineHeight": "normal",
+    "padding": {
+      "bottom": "0px",
+      "left": "0px",
+      "right": "0px",
+      "top": "0px"
+    },
+    "scrollHeight": 48,
+    "scrollTop": 0,
+    "text": ""
+  },
+  "documentWidth": 390,
+  "externalGap": 0,
+  "fields": [
+    {
+      "background": "rgb(248, 250, 252)",
+      "box": {
+        "bottom": 699.203125,
+        "height": 72,
+        "left": 20,
+        "right": 370,
+        "top": 627.203125,
+        "width": 350,
+        "x": 20,
+        "y": 627.203125
+      },
+      "clientHeight": 70,
+      "color": "rgb(15, 23, 42)",
+      "describedby": null,
+      "focused": false,
+      "font": "16px",
+      "gap": "normal",
+      "invalid": null,
+      "label": "할 일",
+      "lineHeight": "24px",
+      "padding": {
+        "bottom": "12px",
+        "left": "12px",
+        "right": "12px",
+        "top": "12px"
+      },
+      "scrollHeight": 70,
+      "scrollTop": 0,
+      "text": "영단어 30개 외우기"
+    },
+    {
+      "background": "rgb(248, 250, 252)",
+      "box": {
+        "bottom": 989.203125,
+        "height": 50,
+        "left": 20,
+        "right": 370,
+        "top": 939.203125,
+        "width": 350,
+        "x": 20,
+        "y": 939.203125
+      },
+      "clientHeight": 48,
+      "color": "rgb(15, 23, 42)",
+      "describedby": null,
+      "focused": false,
+      "font": "16px",
+      "gap": "normal",
+      "invalid": null,
+      "label": "수정 적용일",
+      "lineHeight": "24px",
+      "padding": {
+        "bottom": "12px",
+        "left": "12px",
+        "right": "12px",
+        "top": "12px"
+      },
+      "scrollHeight": 48,
+      "scrollTop": 0,
+      "text": "2026-11-30"
+    }
+  ],
+  "light": true,
+  "rows": [
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "box": {
+        "bottom": 787.203125,
+        "height": 64,
+        "left": 20,
+        "right": 370,
+        "top": 723.203125,
+        "width": 350,
+        "x": 20,
+        "y": 723.203125
+      },
+      "clientHeight": 64,
+      "color": "rgb(0, 0, 0)",
+      "describedby": null,
+      "focused": false,
+      "font": "13.3333px",
+      "gap": "12px",
+      "invalid": null,
+      "label": "반복, 매일, 변경",
+      "lineHeight": "normal",
+      "padding": {
+        "bottom": "12px",
+        "left": "0px",
+        "right": "0px",
+        "top": "12px"
+      },
+      "scrollHeight": 64,
+      "scrollTop": 0,
+      "text": ""
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "box": {
+        "bottom": 851.203125,
+        "height": 64,
+        "left": 20,
+        "right": 370,
+        "top": 787.203125,
+        "width": 350,
+        "x": 20,
+        "y": 787.203125
+      },
+      "clientHeight": 63,
+      "color": "rgb(0, 0, 0)",
+      "describedby": null,
+      "focused": false,
+      "font": "13.3333px",
+      "gap": "12px",
+      "invalid": null,
+      "label": "시작일, 오늘부터, 변경",
+      "lineHeight": "normal",
+      "padding": {
+        "bottom": "12px",
+        "left": "0px",
+        "right": "0px",
+        "top": "12px"
+      },
+      "scrollHeight": 63,
+      "scrollTop": 0,
+      "text": ""
+    }
+  ],
+  "sheet": {
+    "background": "rgb(255, 255, 255)",
+    "box": {
+      "bottom": 960,
+      "height": 460.796875,
+      "left": 0,
+      "right": 390,
+      "top": 499.203125,
+      "width": 390,
+      "x": 0,
+      "y": 499.203125
+    },
+    "clientHeight": 461,
+    "color": "rgb(0, 0, 0)",
+    "describedby": null,
+    "focused": false,
+    "font": "16px",
+    "gap": "normal",
+    "invalid": null,
+    "label": "반복할 일 수정",
+    "lineHeight": "normal",
+    "padding": {
+      "bottom": "0px",
+      "left": "0px",
+      "right": "0px",
+      "top": "0px"
+    },
+    "scrollHeight": 461,
+    "scrollTop": 0,
+    "text": "반복할 일 수정토익 900점 받기할 일영단어 30개 외우기반복매일시작일오늘부터추가 설정 · 선택수정 적용일적용일 이후의 계획을 바꿔요. 지난 실천 기록은 그대로 남아요.잠시 멈추기계획 보관변경 저장"
+  },
+  "viewport": {
+    "dpr": 1,
+    "height": 480,
+    "width": 390
+  }
+}

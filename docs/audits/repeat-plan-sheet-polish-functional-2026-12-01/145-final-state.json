@@ -1,0 +1,187 @@
+{
+  "url": "http://localhost:8091/plan",
+  "width": 390,
+  "height": 844,
+  "light": true,
+  "active": {
+    "tag": "DIV",
+    "label": "반복할 일 추가",
+    "text": "반복할 일 추가\n토익 900점 받기\n\n할 일\n\n반복\n매일\n\n\n시작일\n오늘부터\n\n\n추가 설정 · 선택\n추가하기\n반복과 시작일은 나중에도 바꿀 수 있어요.",
+    "rect": {
+      "x": 0,
+      "y": 253.203125,
+      "width": 390,
+      "height": 590.796875,
+      "bottom": 844
+    },
+    "invalid": null,
+    "describedby": null,
+    "expanded": null,
+    "selected": null
+  },
+  "rootInert": true,
+  "dialogs": [
+    {
+      "tag": "DIV",
+      "label": null,
+      "text": "반복할 일 추가\n토익 900점 받기\n\n할 일\n\n반복\n매일\n\n\n시작일\n오늘부터\n\n\n추가 설정 · 선택\n추가하기\n반복과 시작일은 나중에도 바꿀 수 있어요.",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "bottom": 844
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "DIV",
+      "label": "반복할 일 추가",
+      "text": "반복할 일 추가\n토익 900점 받기\n\n할 일\n\n반복\n매일\n\n\n시작일\n오늘부터\n\n\n추가 설정 · 선택\n추가하기\n반복과 시작일은 나중에도 바꿀 수 있어요.",
+      "rect": {
+        "x": 0,
+        "y": 253.203125,
+        "width": 390,
+        "height": 590.796875,
+        "bottom": 844
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    }
+  ],
+  "controls": [
+    {
+      "tag": "BUTTON",
+      "label": "닫기",
+      "text": "",
+      "value": "",
+      "rect": {
+        "x": 336,
+        "y": 268.203125,
+        "width": 44,
+        "height": 44,
+        "bottom": 312.203125
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "TEXTAREA",
+      "label": "할 일",
+      "text": "",
+      "value": "영단어 30개 외우기",
+      "rect": {
+        "x": 20,
+        "y": 381.203125,
+        "width": 350,
+        "height": 72,
+        "bottom": 453.203125
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "BUTTON",
+      "label": "반복, 매일, 변경",
+      "text": "\n반복\n매일\n",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 477.203125,
+        "width": 350,
+        "height": 64,
+        "bottom": 541.203125
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "BUTTON",
+      "label": "시작일, 오늘부터, 변경",
+      "text": "\n시작일\n오늘부터\n",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 541.203125,
+        "width": 350,
+        "height": 64,
+        "bottom": 605.203125
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "BUTTON",
+      "label": "추가 설정 · 선택",
+      "text": "\n추가 설정 · 선택",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 605.203125,
+        "width": 350,
+        "height": 48,
+        "bottom": 653.203125
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    },
+    {
+      "tag": "BUTTON",
+      "label": "추가하기",
+      "text": "추가하기",
+      "value": "",
+      "rect": {
+        "x": 20,
+        "y": 746,
+        "width": 350,
+        "height": 48,
+        "bottom": 794
+      },
+      "invalid": null,
+      "describedby": null,
+      "expanded": null,
+      "selected": null
+    }
+  ],
+  "scrolls": [
+    {
+      "rect": {
+        "x": 0,
+        "y": 329.203125,
+        "width": 390,
+        "height": 400.796875,
+        "bottom": 730
+      },
+      "top": 0,
+      "height": 401,
+      "client": 401
+    },
+    {
+      "rect": {
+        "x": 20,
+        "y": 381.203125,
+        "width": 350,
+        "height": 72,
+        "bottom": 453.203125
+      },
+      "top": 0,
+      "height": 70,
+      "client": 70
+    }
+  ]
+}

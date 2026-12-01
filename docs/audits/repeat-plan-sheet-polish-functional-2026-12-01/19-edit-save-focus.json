@@ -1,0 +1,27 @@
+{
+  "url": "http://localhost:8091/plan",
+  "width": 390,
+  "height": 844,
+  "light": true,
+  "active": {
+    "tag": "BUTTON",
+    "label": "독립 검증 계획, 매일, 수정",
+    "text": "\n독립 검증 계획\n매일",
+    "value": "",
+    "rect": {
+      "x": 20,
+      "y": 181,
+      "width": 350,
+      "height": 64,
+      "bottom": 245
+    },
+    "invalid": null,
+    "describedby": null,
+    "expanded": null,
+    "selected": null
+  },
+  "rootInert": false,
+  "dialogs": [],
+  "controls": [],
+  "scrolls": []
+}

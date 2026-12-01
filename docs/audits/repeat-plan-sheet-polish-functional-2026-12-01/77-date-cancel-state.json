@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "eval",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--expression",
+    "JSON.stringify({active:document.activeElement.getAttribute(\"aria-label\"),buttons:[...document.querySelectorAll(\"button\")].map(e=>e.getAttribute(\"aria-label\")).filter(x=>x&&x.startsWith(\"시작일\")),alerts:[...document.querySelectorAll(\"[role=alert]\")].map(e=>e.innerText)})",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"c5772a02-d78a-4fa9-9a4f-fec7966661e9\",\n  \"ok\": true,\n  \"result\": {\n    \"result\": \"{\\\"active\\\":\\\"할 일\\\",\\\"buttons\\\":[\\\"시작일, 오늘부터, 변경\\\"],\\\"alerts\\\":[]}\",\n    \"origin\": \"http://localhost:8091/plan\"\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

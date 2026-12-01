@@ -20,10 +20,12 @@ import { useGoalPlans } from './use-goal-plans';
 
 export function GoalPlanList({
   goal,
+  goalColor,
   disabled,
   onEditingChange,
 }: {
   goal: GoalResponse;
+  goalColor: string;
   disabled: boolean;
   onEditingChange: (value: boolean) => void;
 }) {
@@ -52,6 +54,7 @@ export function GoalPlanList({
           key={editing}
           goalId={goal.id}
           goalTitle={goal.title}
+          goalColor={goalColor}
           plan={snapshot}
           blocked={
             unavailable ||

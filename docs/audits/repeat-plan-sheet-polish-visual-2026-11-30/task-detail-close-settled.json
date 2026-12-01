@@ -1,0 +1,11 @@
+{
+  "id": "680d585d-a781-4a5a-9472-2e8caea5ac5d",
+  "ok": true,
+  "result": {
+    "result": "{\"active\":{\"background\":\"rgba(0, 0, 0, 0)\",\"clientHeight\":64,\"color\":\"rgb(0, 0, 0)\",\"describedby\":null,\"font\":\"13.3333px Arial\",\"fontSize\":\"13.3333px\",\"gap\":\"normal\",\"inert\":false,\"invalid\":null,\"label\":\"공유 시트 확인, 오전 9:00 상세 보기\",\"lineHeight\":\"normal\",\"margin\":\"0px\",\"padding\":\"10px 4px 8px 12px\",\"rect\":{\"bottom\":168,\"height\":64,\"width\":298,\"x\":72,\"y\":104},\"scrollHeight\":64,\"scrollTop\":0,\"tag\":\"BUTTON\",\"text\":\"공유 시트 확인\\n\\n오전 9:00\"},\"controls\":[],\"dialogs\":[],\"root\":{\"ariaHidden\":null,\"inert\":false},\"scrolls\":[],\"url\":\"http://localhost:8091/\",\"viewport\":{\"dpr\":1,\"height\":844,\"light\":true,\"width\":390}}",
+    "origin": "http://localhost:8091/"
+  },
+  "_meta": {
+    "runtimeId": "b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862"
+  }
+}

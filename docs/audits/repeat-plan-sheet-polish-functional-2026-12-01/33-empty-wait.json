@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "wait",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--text",
+    "할 일을 입력해 주세요.",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"a25086ba-9428-4c38-a6eb-f1b79823a392\",\n  \"ok\": true,\n  \"result\": {\n    \"text\": \"할 일을 입력해 주세요.\",\n    \"waited\": \"text\"\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "focus",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--element",
+    "@e16",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"20a71eda-c28e-4fbd-9078-07eee9c3ab70\",\n  \"ok\": true,\n  \"result\": {\n    \"focused\": \"@e16\",\n    \"effects\": {\n      \"settled\": true,\n      \"page\": {\n        \"lines\": [],\n        \"removedLines\": 1,\n        \"full\": false,\n        \"truncated\": false\n      }\n    }\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

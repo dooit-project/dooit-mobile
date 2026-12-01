@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "fill",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--element",
+    "@e33",
+    "--value",
+    "아침 식사 후",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"dd1e3fec-f141-46a2-b455-79f93cc5485f\",\n  \"ok\": true,\n  \"result\": {\n    \"filled\": \"@e33\",\n    \"effects\": {\n      \"settled\": true,\n      \"page\": {\n        \"lines\": [\n          \"      - textbox \\\"시작할 상황 · 선택\\\" [ref=e33]: 아침 식사 후\",\n          \"        - StaticText \\\"아침 식사 후\\\"\"\n        ],\n        \"removedLines\": 1,\n        \"full\": false,\n        \"truncated\": false\n      }\n    }\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

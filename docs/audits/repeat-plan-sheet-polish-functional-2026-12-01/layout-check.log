@@ -1,0 +1,7 @@
+
+> dooit-mobile@1.0.0 check:ui-layout
+> node scripts/check-ui-layout.js docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/layout-390.json docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/layout-320.json docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/layout-430.json
+
+docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/layout-390.json: 3행 / 6조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/layout-320.json: 3행 / 6조작 영역 기하 검사 통과
+docs/audits/repeat-plan-sheet-polish-functional-2026-12-01/layout-430.json: 3행 / 6조작 영역 기하 검사 통과

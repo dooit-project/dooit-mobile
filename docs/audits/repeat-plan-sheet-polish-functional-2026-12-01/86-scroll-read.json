@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/Applications/Orca.app/Contents/Resources/bin/orca",
+    "eval",
+    "--page",
+    "8392f001-046a-4ed0-b8d9-524663f3775a",
+    "--expression",
+    "JSON.stringify({active:document.activeElement.getAttribute(\"aria-label\"),rect:document.activeElement.getBoundingClientRect().toJSON(),scrolls:[...document.querySelectorAll(\"[role=dialog] *\")].filter(e=>getComputedStyle(e).overflowY===\"auto\").map(e=>e.scrollTop)})",
+    "--json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"id\": \"f7e67f67-ac9e-4e43-a221-d81f1a747ad7\",\n  \"ok\": true,\n  \"result\": {\n    \"result\": \"{\\\"active\\\":\\\"반복, 요일 선택, 변경\\\",\\\"rect\\\":{\\\"x\\\":20,\\\"y\\\":95.203125,\\\"width\\\":350,\\\"height\\\":64,\\\"top\\\":95.203125,\\\"right\\\":370,\\\"bottom\\\":159.203125,\\\"left\\\":20},\\\"scrolls\\\":[148,0]}\",\n    \"origin\": \"http://localhost:8091/plan\"\n  },\n  \"_meta\": {\n    \"runtimeId\": \"b280b6d5-0fa9-4ea6-a4e0-2b7944ceb862\"\n  }\n}\n",
+  "stderr": ""
+}

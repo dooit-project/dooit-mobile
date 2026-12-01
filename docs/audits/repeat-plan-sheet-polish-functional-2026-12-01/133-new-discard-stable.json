@@ -1,0 +1,27 @@
+{
+  "url": "http://localhost:8091/plan",
+  "width": 390,
+  "height": 480,
+  "light": true,
+  "active": {
+    "tag": "BUTTON",
+    "label": "반복 계획 추가",
+    "text": "\n반복 계획 추가",
+    "value": "",
+    "rect": {
+      "x": 20,
+      "y": 344,
+      "width": 350,
+      "height": 56,
+      "bottom": 400
+    },
+    "invalid": null,
+    "describedby": null,
+    "expanded": null,
+    "selected": null
+  },
+  "rootInert": false,
+  "dialogs": [],
+  "controls": [],
+  "scrolls": []
+}
