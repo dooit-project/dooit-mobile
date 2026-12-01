@@ -17,6 +17,7 @@ import {
   ScrollView,
   StyleSheet,
   View,
+  type DimensionValue,
   type ScrollViewProps,
   type StyleProp,
   type ViewStyle,
@@ -67,6 +68,7 @@ export function DetailSheet({
   horizontalPadding,
   contentContainerStyle,
   footerStyle,
+  height,
 }: {
   children: ReactNode;
   header: ReactNode;
@@ -85,6 +87,7 @@ export function DetailSheet({
   horizontalPadding?: number;
   contentContainerStyle?: StyleProp<ViewStyle>;
   footerStyle?: StyleProp<ViewStyle>;
+  height?: DimensionValue;
 }) {
   const theme = useAppTheme();
   const insets = useSafeAreaInsets();
@@ -232,7 +235,7 @@ export function DetailSheet({
           {
             backgroundColor: theme.colors.surface,
             marginTop: Math.max(insets.top, spacing[2]),
-            height: expanded ? '96%' : collapsedHeight,
+            height: height ?? (expanded ? '96%' : collapsedHeight),
           },
         ]}
       >
