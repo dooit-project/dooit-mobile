@@ -1,0 +1,364 @@
+{
+  "capturedAt": "2026-12-26T16:25:51.442Z",
+  "documentWidth": 390,
+  "route": "/",
+  "rows": [
+    {
+      "alignment": "text-block",
+      "bounds": {
+        "height": 44,
+        "width": 390,
+        "x": 0,
+        "y": 0
+      },
+      "icons": [
+        {
+          "height": 26.5,
+          "width": 24,
+          "x": 20,
+          "y": 8.75
+        }
+      ],
+      "name": "planner-header:0",
+      "text": {
+        "height": 18,
+        "width": 231.703125,
+        "x": 138.296875,
+        "y": 13
+      },
+      "titleLine": null
+    },
+    {
+      "alignment": "title-line",
+      "bounds": {
+        "height": 70,
+        "width": 318,
+        "x": 40,
+        "y": -64
+      },
+      "icons": [
+        {
+          "height": 44,
+          "width": 44,
+          "x": 40,
+          "y": -64
+        }
+      ],
+      "name": "today-item:1",
+      "text": {
+        "height": 24,
+        "width": 258,
+        "x": 96,
+        "y": -54
+      },
+      "titleLine": {
+        "height": 24,
+        "width": 258,
+        "x": 96,
+        "y": -54
+      }
+    },
+    {
+      "alignment": "title-line",
+      "bounds": {
+        "height": 70,
+        "width": 318,
+        "x": 40,
+        "y": 82
+      },
+      "icons": [
+        {
+          "height": 44,
+          "width": 44,
+          "x": 40,
+          "y": 82
+        }
+      ],
+      "name": "today-item:2",
+      "text": {
+        "height": 24,
+        "width": 258,
+        "x": 96,
+        "y": 92
+      },
+      "titleLine": {
+        "height": 24,
+        "width": 258,
+        "x": 96,
+        "y": 92
+      }
+    },
+    {
+      "alignment": "title-line",
+      "bounds": {
+        "height": 70,
+        "width": 318,
+        "x": 40,
+        "y": 228
+      },
+      "icons": [
+        {
+          "height": 44,
+          "width": 44,
+          "x": 40,
+          "y": 228
+        }
+      ],
+      "name": "today-item:3",
+      "text": {
+        "height": 24,
+        "width": 258,
+        "x": 96,
+        "y": 238
+      },
+      "titleLine": {
+        "height": 24,
+        "width": 258,
+        "x": 96,
+        "y": 238
+      }
+    },
+    {
+      "alignment": "title-line",
+      "bounds": {
+        "height": 70,
+        "width": 318,
+        "x": 40,
+        "y": 298
+      },
+      "icons": [
+        {
+          "height": 44,
+          "width": 44,
+          "x": 40,
+          "y": 298
+        }
+      ],
+      "name": "today-item:4",
+      "text": {
+        "height": 24,
+        "width": 258,
+        "x": 96,
+        "y": 308
+      },
+      "titleLine": {
+        "height": 24,
+        "width": 258,
+        "x": 96,
+        "y": 308
+      }
+    },
+    {
+      "alignment": "title-line",
+      "bounds": {
+        "height": 70,
+        "width": 318,
+        "x": 40,
+        "y": 444
+      },
+      "icons": [
+        {
+          "height": 44,
+          "width": 44,
+          "x": 40,
+          "y": 444
+        }
+      ],
+      "name": "today-item:5",
+      "text": {
+        "height": 24,
+        "width": 258,
+        "x": 96,
+        "y": 454
+      },
+      "titleLine": {
+        "height": 24,
+        "width": 258,
+        "x": 96,
+        "y": 454
+      }
+    },
+    {
+      "alignment": "title-line",
+      "bounds": {
+        "height": 70,
+        "width": 318,
+        "x": 40,
+        "y": 514
+      },
+      "icons": [
+        {
+          "height": 44,
+          "width": 44,
+          "x": 40,
+          "y": 514
+        }
+      ],
+      "name": "today-item:6",
+      "text": {
+        "height": 24,
+        "width": 258,
+        "x": 96,
+        "y": 524
+      },
+      "titleLine": {
+        "height": 24,
+        "width": 258,
+        "x": 96,
+        "y": 524
+      }
+    },
+    {
+      "alignment": "title-line",
+      "bounds": {
+        "height": 70,
+        "width": 318,
+        "x": 40,
+        "y": 584
+      },
+      "icons": [
+        {
+          "height": 44,
+          "width": 44,
+          "x": 40,
+          "y": 584
+        }
+      ],
+      "name": "today-item:7",
+      "text": {
+        "height": 24,
+        "width": 258,
+        "x": 96,
+        "y": 594
+      },
+      "titleLine": {
+        "height": 24,
+        "width": 258,
+        "x": 96,
+        "y": 594
+      }
+    },
+    {
+      "alignment": "text-block",
+      "bounds": {
+        "height": 26.5,
+        "width": 95.2421875,
+        "x": 256.7578125,
+        "y": 705.75
+      },
+      "icons": [
+        {
+          "height": 26.5,
+          "width": 24,
+          "x": 256.7578125,
+          "y": 705.75
+        }
+      ],
+      "name": "button:8",
+      "text": {
+        "height": 24,
+        "width": 63.2421875,
+        "x": 288.7578125,
+        "y": 707
+      },
+      "titleLine": null
+    }
+  ],
+  "schemaVersion": 1,
+  "targets": [
+    {
+      "bounds": {
+        "height": 44,
+        "width": 44,
+        "x": 10,
+        "y": 0
+      },
+      "minimum": 44,
+      "name": "control:0"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 44,
+        "x": 310,
+        "y": 38
+      },
+      "minimum": 44,
+      "name": "control:1"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 44,
+        "x": 40,
+        "y": 82
+      },
+      "minimum": 44,
+      "name": "control:2"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 44,
+        "x": 40,
+        "y": 228
+      },
+      "minimum": 44,
+      "name": "control:3"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 44,
+        "x": 40,
+        "y": 298
+      },
+      "minimum": 44,
+      "name": "control:4"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 44,
+        "x": 40,
+        "y": 444
+      },
+      "minimum": 44,
+      "name": "control:5"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 44,
+        "x": 40,
+        "y": 514
+      },
+      "minimum": 44,
+      "name": "control:6"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 44,
+        "x": 40,
+        "y": 584
+      },
+      "minimum": 44,
+      "name": "control:7"
+    },
+    {
+      "bounds": {
+        "height": 50,
+        "width": 139.2421875,
+        "x": 234.7578125,
+        "y": 694
+      },
+      "minimum": 44,
+      "name": "control:8"
+    }
+  ],
+  "viewport": {
+    "height": 844,
+    "width": 390
+  }
+}

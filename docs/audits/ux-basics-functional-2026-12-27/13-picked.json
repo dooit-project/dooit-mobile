@@ -1,0 +1,204 @@
+{
+  "capturedAt": "2026-12-26T16:39:12.033Z",
+  "documentWidth": 390,
+  "route": "/plan",
+  "rows": [
+    {
+      "alignment": "text-block",
+      "bounds": {
+        "height": 44,
+        "width": 390,
+        "x": 0,
+        "y": 0
+      },
+      "icons": [
+        {
+          "height": 26.5,
+          "width": 24,
+          "x": 20,
+          "y": 8.75
+        }
+      ],
+      "name": "planner-header:0",
+      "text": {
+        "height": 18,
+        "width": 231.703125,
+        "x": 138.296875,
+        "y": 13
+      },
+      "titleLine": null
+    },
+    {
+      "alignment": "text-block",
+      "bounds": {
+        "height": 24.5,
+        "width": 89.3046875,
+        "x": 270.6953125,
+        "y": 55.75
+      },
+      "icons": [
+        {
+          "height": 24.5,
+          "width": 22,
+          "x": 270.6953125,
+          "y": 55.75
+        }
+      ],
+      "name": "button:1",
+      "text": {
+        "height": 24,
+        "width": 59.3046875,
+        "x": 300.6953125,
+        "y": 56
+      },
+      "titleLine": null
+    }
+  ],
+  "schemaVersion": 1,
+  "targets": [
+    {
+      "bounds": {
+        "height": 44,
+        "width": 44,
+        "x": 10,
+        "y": 0
+      },
+      "minimum": 44,
+      "name": "control:0"
+    },
+    {
+      "bounds": {
+        "height": 44.5,
+        "width": 109.3046875,
+        "x": 260.6953125,
+        "y": 45.75
+      },
+      "minimum": 44,
+      "name": "control:1"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 66.6875,
+        "x": 37,
+        "y": 320
+      },
+      "minimum": 44,
+      "name": "control:2"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 68.921875,
+        "x": 111.6875,
+        "y": 320
+      },
+      "minimum": 44,
+      "name": "control:3"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 69.1015625,
+        "x": 188.609375,
+        "y": 320
+      },
+      "minimum": 44,
+      "name": "control:4"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 44,
+        "x": 37,
+        "y": 468
+      },
+      "minimum": 44,
+      "name": "control:5"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 44,
+        "x": 89,
+        "y": 468
+      },
+      "minimum": 44,
+      "name": "control:6"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 44,
+        "x": 141,
+        "y": 468
+      },
+      "minimum": 44,
+      "name": "control:7"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 44,
+        "x": 193,
+        "y": 468
+      },
+      "minimum": 44,
+      "name": "control:8"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 44,
+        "x": 245,
+        "y": 468
+      },
+      "minimum": 44,
+      "name": "control:9"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 44,
+        "x": 297,
+        "y": 468
+      },
+      "minimum": 44,
+      "name": "control:10"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 316,
+        "x": 37,
+        "y": 524
+      },
+      "minimum": 44,
+      "name": "control:11"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 316,
+        "x": 37,
+        "y": 580
+      },
+      "minimum": 44,
+      "name": "control:12"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 316,
+        "x": 37,
+        "y": 636
+      },
+      "minimum": 44,
+      "name": "control:13"
+    }
+  ],
+  "viewport": {
+    "height": 844,
+    "width": 390
+  }
+}

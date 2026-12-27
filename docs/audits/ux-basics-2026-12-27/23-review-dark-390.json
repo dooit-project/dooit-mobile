@@ -1,0 +1,215 @@
+{
+  "capturedAt": "2026-12-26T16:09:03.397Z",
+  "documentWidth": 390,
+  "route": "/review",
+  "rows": [
+    {
+      "alignment": "text-block",
+      "bounds": {
+        "height": 44,
+        "width": 390,
+        "x": 0,
+        "y": 0
+      },
+      "icons": [
+        {
+          "height": 26.5,
+          "width": 24,
+          "x": 20,
+          "y": 8.75
+        }
+      ],
+      "name": "planner-header:0",
+      "text": {
+        "height": 18,
+        "width": 231.703125,
+        "x": 138.296875,
+        "y": 13
+      },
+      "titleLine": null
+    },
+    {
+      "alignment": "text-block",
+      "bounds": {
+        "height": 44,
+        "width": 242,
+        "x": 74,
+        "y": 44
+      },
+      "icons": [
+        {
+          "height": 24.5,
+          "width": 22,
+          "x": 103.1328125,
+          "y": 53.75
+        },
+        {
+          "height": 24.5,
+          "width": 22,
+          "x": 264.8671875,
+          "y": 53.75
+        }
+      ],
+      "name": "review-week-navigation:1",
+      "text": {
+        "height": 24,
+        "width": 113.734375,
+        "x": 138.1328125,
+        "y": 54
+      },
+      "titleLine": null
+    },
+    {
+      "alignment": "text-block",
+      "bounds": {
+        "height": 66,
+        "width": 334,
+        "x": 36,
+        "y": 208
+      },
+      "icons": [
+        {
+          "height": 16,
+          "width": 14,
+          "x": 347,
+          "y": 233
+        }
+      ],
+      "name": "review-record:2",
+      "text": {
+        "height": 48,
+        "width": 290,
+        "x": 45,
+        "y": 217
+      },
+      "titleLine": null
+    },
+    {
+      "alignment": "text-block",
+      "bounds": {
+        "height": 90,
+        "width": 334,
+        "x": 36,
+        "y": 348
+      },
+      "icons": [
+        {
+          "height": 16,
+          "width": 14,
+          "x": 347,
+          "y": 385
+        }
+      ],
+      "name": "review-record:3",
+      "text": {
+        "height": 72,
+        "width": 290,
+        "x": 45,
+        "y": 357
+      },
+      "titleLine": null
+    },
+    {
+      "alignment": "text-block",
+      "bounds": {
+        "height": 66,
+        "width": 334,
+        "x": 36,
+        "y": 512
+      },
+      "icons": [
+        {
+          "height": 16,
+          "width": 14,
+          "x": 347,
+          "y": 537
+        }
+      ],
+      "name": "review-record:4",
+      "text": {
+        "height": 48,
+        "width": 290,
+        "x": 45,
+        "y": 521
+      },
+      "titleLine": null
+    }
+  ],
+  "schemaVersion": 1,
+  "targets": [
+    {
+      "bounds": {
+        "height": 44,
+        "width": 44,
+        "x": 10,
+        "y": 0
+      },
+      "minimum": 44,
+      "name": "control:0"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 44,
+        "x": 92.1328125,
+        "y": 44
+      },
+      "minimum": 44,
+      "name": "control:1"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 44,
+        "x": 253.8671875,
+        "y": 44
+      },
+      "minimum": 44,
+      "name": "control:2"
+    },
+    {
+      "bounds": {
+        "height": 44,
+        "width": 54,
+        "x": 316,
+        "y": 44
+      },
+      "minimum": 44,
+      "name": "control:3"
+    },
+    {
+      "bounds": {
+        "height": 66,
+        "width": 334,
+        "x": 36,
+        "y": 208
+      },
+      "minimum": 44,
+      "name": "control:4"
+    },
+    {
+      "bounds": {
+        "height": 90,
+        "width": 334,
+        "x": 36,
+        "y": 348
+      },
+      "minimum": 44,
+      "name": "control:5"
+    },
+    {
+      "bounds": {
+        "height": 66,
+        "width": 334,
+        "x": 36,
+        "y": 512
+      },
+      "minimum": 44,
+      "name": "control:6"
+    }
+  ],
+  "viewport": {
+    "height": 844,
+    "width": 390
+  }
+}
