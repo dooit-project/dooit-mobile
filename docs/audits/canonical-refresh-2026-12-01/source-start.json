@@ -1,0 +1,16 @@
+{
+  "src/features/goals/goal-plan-form.tsx": "2663b43c6b32450f704abf438abadfb78a349b0911ada0c6f6b9bd45852ceb82",
+  "src/features/goals/goal-plan-list.tsx": "0dc5b4ce5294a3667bc6fd30d0e75fd7d3182def26aa84746a9cf4a9d4e283a8",
+  "src/features/goals/goal-plan-form-values.ts": "fcf708d9cfac188dbb9542732ecebc55ab0f85f9e347e13dc658575d92c5b001",
+  "src/components/ui/detail-sheet.tsx": "0a70ab9282a3eb4be96b5fc99a3fa599356d10efb345a577f796adf2e10bbee9",
+  "src/features/tasks/task-form-property-row.tsx": "b8152d3a9dc9721294c9c9ee22285326ed864ab3c2f3c9c794ba225532837968",
+  "src/components/ui/button.tsx": "4520461fdb2b43fcde3893386b2a0339b368857217a40b3086833cd2aaa09267",
+  "src/components/ui/app-text.tsx": "a0e13a53c4bbb9cf14b99c1e3feea2de0ddf35c0f292fd2c780c00bd7bed466c",
+  "src/components/ui/text-field.tsx": "f99b2c89435d55775e517de1ab73f48687c0569fd5cc8d246f5a6cffff489a1a",
+  "src/types/goal-plan.ts": "93dde49fa15a8c82464b8bbdfabe576206e6838991d2eedf2bb0ceaefd0cdc0a",
+  "src/components/ui/app-icon.tsx": "2f84829ad0ab1c0271a2f592cce80f84523b8efa9443f69f7426bedddc65000c",
+  "src/features/goals/goal-overview.tsx": "ad2ac57f126eea191a879d1fc588e47c74d036e1ba4d139db24382e6b4431683",
+  "src/components/ui/modal-isolation.ts": "dd28bbc8db2bad80a8ed1eac9a6da00632aee7cab822f9d826dac4ecfa0be1cb",
+  "src/components/ui/confirm-dialog.tsx": "5eb7bebaab9340a8a8e6905313eae833842569d814d5c3ed30b6d9a1e1c94799",
+  "src/features/goals/__tests__/goal-plan-form-recovery.test.tsx": "0aea0fc85c2663c5cedc9d1cc3590173e8091d14ebff8ed268b1931ee12990e4"
+}

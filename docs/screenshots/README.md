@@ -4,18 +4,15 @@
 
 ## 최신 캡처
 
-- 촬영일: **2026-10-21**
-- 기준 커밋: `e805059` + 공통 UI 보정 작업 트리
-- 환경: Expo Web · mock API · Chrome · 390×844 · light theme
-- 시간대: `Asia/Seoul`
-- 캡처 도구: Chrome 확장. 내장 브라우저가 inventory에 없고 직접 연결도 unavailable이어서 전환
-- 상세 상태: [`manifest.json`](./manifest.json)
+- 촬영일: **2026-12-01**
+- 기준: `e42ba5d` + 미커밋 오류 복구 작업 트리. 코드 시작/종료 SHA256은 [새 감사](../audits/canonical-refresh-2026-12-01/README.md)에 기록했다.
+- 환경: Expo Web · mock API · Orca embedded browser · 390×844 CSS px · DPR 1 · light · `Asia/Seoul`
+- 기본 IAB 확인 결과: browser inventory가 비어 있고 `The browser access host is unavailable`. 연결 복구 수단이 노출되지 않아 허용된 Orca fallback의 기존 actual 앱 탭을 재사용했다.
+- 상세 경로·상태: [`manifest.json`](./manifest.json), [촬영 상태와 원본 영수증](../audits/canonical-refresh-2026-12-01/README.md)
 
 ## 갱신 규칙
 
-2026-10-21 공통 글자·색·헤더·하단 탭 변경 후 14개 대표 화면을 다시 촬영하고 저장 이미지를 직접 확인했다. [시안 보정 감사](../audits/plan-visual-alignment-2026-10-20/README.md)의 계획 화면·너비 비교와 구분한다. 대표 화면은 모두 390×844 mock Web이며 인증 화면은 입력 전, 상세는 빠른 작성으로 만든 기록함 항목이다. 관찰한 Chrome console error는 없었다. native·인증 제출·마켓 편집본은 검증/갱신하지 않았다.
-
-2026-10-20에 14개 화면을 실제 mock Web에서 재촬영하고 저장한 이미지를 직접 확인했다. 오늘은 빈 상태, 빠른 작성은 입력 중, 상세는 새로 만든 기록함 할 일이다. 존재하지 않는 Task 상세 오류 캡처는 실제 생성 항목으로 대체했다. 긴 화면은 첫 viewport만 확인했다. 관찰한 Chrome console error는 없었다. 인증 제출·native 동작·마켓 편집본 갱신은 수행하지 않았다.
+14개를 모두 실제 재촬영하고 `view_image`로 직접 연 뒤 PNG·manifest 날짜를 함께 갱신했다. 오늘은 빈 상태, 빠른 기록은 합성 문구 입력 중이다. 상세는 UI 생성 결과 `/tasks/100`의 실제 패널이며 입력 끝의 ‘일’이 일요일로 해석되어 제목 ‘대표 화면 확인용 할’, 실행일 12월 6일로 저장되었다. `/dday`는 현재 목표 빈 화면이다. 인증 세 화면은 입력·제출 전이다. 달력·설정 등은 첫 viewport만 확인했다. native·로그인 성공·실 API·마켓 편집본·모든 사용자 흐름 검증과 새 디자인 품질 인증은 이번 범위 밖이다. console은 새 감사의 실제 조회 범위만 참조한다.
 
 - 대표 캡처는 촬영일로부터 **30일째가 되기 전에** 갱신한다. 촬영 후 30일 이상 지나면 UI 변경이 없어도 다시 확인하고 촬영일을 갱신한다.
 - 화면 구조, 하단 탭, 문구, 아이콘, 여백 또는 주요 데이터 상태가 바뀌면 30일을 기다리지 않고 즉시 다시 촬영한다.
