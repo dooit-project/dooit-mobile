@@ -16,6 +16,8 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppIcon, AppText, BrandWordmark, type AppIconName } from '@/components/ui';
+import { acquireInertElements } from '@/components/ui/modal-isolation';
+import { uiAuditProps } from '@/components/ui/ui-audit-props';
 import { useTaskCategories } from '@/features/tasks';
 import { useMotivationalLine } from '@/features/motivation/use-motivational-line';
 import { radii, sizes, spacing, typography, useAppTheme, useMobileLayout } from '@/theme';
@@ -87,8 +89,12 @@ export const PlannerHeader = forwardRef<ComponentRef<typeof Pressable>, PlannerH
           },
         ]}
       >
-        <View style={[styles.headerContent, { paddingHorizontal: screenPadding }]}>
+        <View
+          {...(line ? uiAuditProps({ uiRow: 'planner-header', uiAlign: 'text-block' }) : {})}
+          style={[styles.headerContent, { paddingHorizontal: screenPadding }]}
+        >
           <Pressable
+            {...uiAuditProps({ uiTouch: '44' })}
             ref={ref}
             accessibilityHint="기록 정리와 도구, 계정 메뉴를 엽니다."
             accessibilityLabel="나의 플래너 메뉴 열기"
@@ -112,6 +118,7 @@ export const PlannerHeader = forwardRef<ComponentRef<typeof Pressable>, PlannerH
               accessibilityHint="다른 문장을 보려면 누르세요."
             >
               <AppText
+                {...uiAuditProps({ uiText: 'block' })}
                 numberOfLines={fontScale > 1 ? undefined : 2}
                 tone="muted"
                 variant="caption"
@@ -153,16 +160,29 @@ export function PlannerDrawer({ onClose, visible }: PlannerDrawerProps) {
   useEffect(() => {
     if (!visible) return;
 
-    requestAnimationFrame(() => {
+    let release: (() => void) | undefined;
+    const frame = requestAnimationFrame(() => {
       const target = closeButtonRef.current;
       if (Platform.OS === 'web') {
-        (target as unknown as { focus?: () => void })?.focus?.();
+        if (!(target instanceof HTMLElement)) return;
+        target.focus();
+        // Keep RN Web's focus brackets inside the active portal. Only the
+        // background should disappear from the browser accessibility tree.
+        release = acquireInertElements(
+          Array.from(document.body.children).filter(
+            (node): node is HTMLElement => node instanceof HTMLElement && !node.contains(target),
+          ),
+        );
         return;
       }
 
       const reactTag = target ? findNodeHandle(target) : null;
       if (reactTag) AccessibilityInfo.setAccessibilityFocus(reactTag);
     });
+    return () => {
+      cancelAnimationFrame(frame);
+      release?.();
+    };
   }, [visible]);
 
   useEffect(() => {
@@ -207,6 +227,7 @@ export function PlannerDrawer({ onClose, visible }: PlannerDrawerProps) {
 
     return (
       <Pressable
+        {...uiAuditProps({ uiRow: 'drawer-item', uiAlign: 'text-block', uiTouch: '44' })}
         key={`${groupIndex}-${item.label}`}
         accessibilityHint={`${item.label} 화면으로 이동합니다.`}
         accessibilityLabel={item.label}
@@ -229,7 +250,12 @@ export function PlannerDrawer({ onClose, visible }: PlannerDrawerProps) {
             size="menu"
           />
         </View>
-        <AppText style={styles.menuLabel} variant="bodyLarge" weight={active ? 'bold' : 'medium'}>
+        <AppText
+          {...uiAuditProps({ uiText: 'block' })}
+          style={styles.menuLabel}
+          variant="bodyLarge"
+          weight={active ? 'bold' : 'medium'}
+        >
           {item.label}
         </AppText>
       </Pressable>
@@ -265,6 +291,7 @@ export function PlannerDrawer({ onClose, visible }: PlannerDrawerProps) {
           <View style={styles.brandRow}>
             <BrandWordmark style={styles.brandCopy} />
             <Pressable
+              {...uiAuditProps({ uiTouch: '44' })}
               ref={closeButtonRef}
               accessibilityLabel="나의 플래너 메뉴 닫기"
               accessibilityRole="button"

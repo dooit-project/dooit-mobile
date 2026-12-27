@@ -1,7 +1,15 @@
-import { useRef, useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { type KeyboardEvent, useRef, useState } from 'react';
+import {
+  Platform,
+  Pressable,
+  type PressableProps,
+  StyleSheet,
+  TextInput,
+  View,
+} from 'react-native';
 
 import { AppText, Button, Card, InlineNotice } from '@/components/ui';
+import { uiAuditProps } from '@/components/ui/ui-audit-props';
 import { ddayGoalColors, type DdayGoalColor } from '@/features/dday/dday-goal-colors';
 import { formatDdayTargetDateInput } from '@/features/dday/dday-validation';
 import { shiftMonth } from '@/features/calendar/calendar-date';
@@ -21,6 +29,28 @@ type Props = {
   onSaved: (goal: GoalResponse, color: DdayGoalColor) => Promise<void>;
 };
 
+// Keep the keyboard ring inside the form without scrolling the page or the fixed tabs.
+const revealFocusedColor: PressableProps['onFocus'] = ({ currentTarget }) => {
+  const target = currentTarget as unknown as HTMLElement;
+  const { defaultView, scrollingElement } = target.ownerDocument;
+  if (!defaultView || !target.matches(':focus-visible')) return;
+
+  let form = target.parentElement;
+  while (form && form !== scrollingElement) {
+    const { overflowY } = defaultView.getComputedStyle(form);
+    if (overflowY === 'auto' || overflowY === 'scroll') {
+      const bounds = form.getBoundingClientRect();
+      const color = target.getBoundingClientRect();
+      const ring = 2;
+      if (color.bottom + ring > bounds.bottom)
+        form.scrollTop += color.bottom + ring - bounds.bottom;
+      else if (color.top - ring < bounds.top) form.scrollTop += color.top - ring - bounds.top;
+      return;
+    }
+    form = form.parentElement;
+  }
+};
+
 export function GoalForm({ goal, color, onCancel, onSaved }: Props) {
   const theme = useAppTheme();
   const today = useAppToday();
@@ -35,6 +65,30 @@ export function GoalForm({ goal, color, onCancel, onSaved }: Props) {
   const [busy, setBusy] = useState(false);
   const [focused, setFocused] = useState<string | null>(null);
   const submitting = useRef(false);
+  const colorButtons = useRef<({ focus(options?: FocusOptions): void } | null)[]>([]);
+
+  function handleColorKey(event: KeyboardEvent, index: number) {
+    if (busy || event.altKey || event.ctrlKey || event.metaKey) return;
+    const { key } = event;
+    // Pressable already handles Enter. Tab leaves this single-stop group.
+    if (key === ' ' || key === 'Spacebar') {
+      event.preventDefault();
+      setColor(ddayGoalColors[index].value);
+      return;
+    }
+    const delta =
+      key === 'ArrowRight' || key === 'ArrowDown'
+        ? 1
+        : key === 'ArrowLeft' || key === 'ArrowUp'
+          ? -1
+          : 0;
+    if (!delta) return;
+    event.preventDefault();
+    const count = ddayGoalColors.length;
+    const next = (index + delta + count) % count;
+    setColor(ddayGoalColors[next].value);
+    colorButtons.current[next]?.focus({ preventScroll: true });
+  }
   const inputStyle = (field: string) => [
     styles.input,
     {
@@ -145,21 +199,33 @@ export function GoalForm({ goal, color, onCancel, onSaved }: Props) {
       <AppText weight="semibold" variant="label">
         목표 색상
       </AppText>
-      <View accessibilityRole="radiogroup" style={styles.row}>
-        {ddayGoalColors.map((option) => (
+      <View accessibilityRole="radiogroup" accessibilityLabel="목표 색상" style={styles.row}>
+        {ddayGoalColors.map(({ id, value, label }, index) => (
           <Pressable
-            key={option.id}
+            {...uiAuditProps({ uiTouch: '44' })}
+            {...(Platform.OS === 'web'
+              ? {
+                  ref: (node: View | null) => {
+                    colorButtons.current[index] = node;
+                  },
+                  tabIndex: !busy && selectedColor === value ? 0 : -1,
+                  onFocus: revealFocusedColor,
+                  onKeyDown: (event: KeyboardEvent) => handleColorKey(event, index),
+                }
+              : {})}
+            key={id}
             accessibilityRole="radio"
-            accessibilityLabel={`${option.label} 색상`}
-            accessibilityState={{ checked: selectedColor === option.value, disabled: busy }}
+            accessibilityLabel={`${label} 색상`}
+            accessibilityState={{ checked: selectedColor === value, disabled: busy }}
+            aria-checked={selectedColor === value}
             disabled={busy}
-            onPress={() => setColor(option.value)}
+            onPress={() => setColor(value)}
             style={[
               styles.color,
-              { borderColor: selectedColor === option.value ? theme.colors.text : 'transparent' },
+              { borderColor: selectedColor === value ? theme.colors.text : 'transparent' },
             ]}
           >
-            <View style={[styles.swatch, { backgroundColor: option.value }]} />
+            <View style={[styles.swatch, { backgroundColor: value }]} />
           </Pressable>
         ))}
       </View>
