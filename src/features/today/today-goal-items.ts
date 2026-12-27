@@ -7,6 +7,42 @@ import type {
 
 import { goalPlanDays } from '@/features/goals/goal-plan-form-values';
 
+/** Only versions of the same stored occurrence can be ordered. Missing/error is not null. */
+export function reconcileTodayGoalOccurrence(
+  date: LocalDateString,
+  taskId: number,
+  dated: GoalPlanOccurrenceResponse[],
+  lookup: GoalPlanOccurrenceResponse | null | undefined,
+) {
+  const rows = dated.filter((row) => row.linkedTaskId === taskId && row.serviceDate === date);
+  if (lookup && (lookup.linkedTaskId !== taskId || lookup.serviceDate !== date))
+    return { occurrence: undefined, conflict: true };
+  if (lookup === null && rows.length > 0) return { occurrence: undefined, conflict: true };
+  if (lookup) rows.push(lookup);
+  let occurrence: GoalPlanOccurrenceResponse | undefined;
+  const versions = new Map<number, GoalPlanOccurrenceResponse>();
+  for (const row of rows) {
+    if (occurrence && occurrence.id !== row.id) return { occurrence: undefined, conflict: true };
+    const sameVersion = versions.get(row.occurrenceVersion);
+    if (sameVersion) {
+      // The API object and its flat result may arrive with different property ordering.
+      const keys = [
+        ...new Set([
+          ...Object.keys(row),
+          ...Object.keys(row.result ?? {}),
+          ...Object.keys(sameVersion),
+          ...Object.keys(sameVersion.result ?? {}),
+        ]),
+      ].sort();
+      if (JSON.stringify(sameVersion, keys) !== JSON.stringify(row, keys))
+        return { occurrence: undefined, conflict: true };
+    }
+    versions.set(row.occurrenceVersion, row);
+    if (!occurrence || row.occurrenceVersion > occurrence.occurrenceVersion) occurrence = row;
+  }
+  return { occurrence, conflict: false };
+}
+
 /** Current plan schedules are safe to show only when they match the occurrence snapshot. */
 export function todayGoalMetadata(
   task: TaskResponse,
@@ -25,15 +61,7 @@ export function todayGoalMetadata(
           .filter((day) => days?.includes(day.value))
           .map((day) => day.label)
           .join(' · ');
-  const isMinimum =
-    !occurrence.snapshotNextAction &&
-    occurrence.snapshotMinimumActionText !== occurrence.snapshotStandardActionText &&
-    task.title === occurrence.snapshotMinimumActionText;
-  return (
-    [isMinimum ? '작은 행동' : null, recurrence, occurrence.snapshotTriggerText]
-      .filter(Boolean)
-      .join(' · ') || undefined
-  );
+  return [recurrence, occurrence.snapshotTriggerText].filter(Boolean).join(' · ') || undefined;
 }
 
 /** Undefined is an unavailable occurrence query, never proof that no plans are due. */
@@ -80,6 +108,12 @@ export function annotateTodayGoalTasks(
     if (!occurrence) return task;
     return {
       ...task,
+      status:
+        occurrence.status === 'PENDING'
+          ? ('TODAY' as const)
+          : occurrence.status === 'PRACTICED' || occurrence.status === 'RESTED'
+            ? ('DONE' as const)
+            : task.status,
       linkedGoalId: occurrence.goalId,
       description: occurrence.snapshotTriggerText,
     };

@@ -10,6 +10,8 @@ import { getOccurrenceLabel, getRecurrenceLabel } from './recurrence-presentatio
 
 type TaskCardProps = {
   task: TaskResponse;
+  displayTitle?: string;
+  practiceLabel?: string;
   compact?: boolean;
   onOpen?: () => void;
   onComplete?: () => void;
@@ -24,6 +26,8 @@ type TaskCardProps = {
 export function TaskCard({
   task,
   compact = false,
+  displayTitle,
+  practiceLabel,
   onOpen,
   onComplete,
   onReopen,
@@ -36,13 +40,14 @@ export function TaskCard({
   const theme = useAppTheme();
   const [focusedControl, setFocusedControl] = useState<'checkbox' | 'content' | null>(null);
   const isDone = task.status === 'DONE';
+  const title = displayTitle ?? task.title;
   const onToggle = isDone ? onReopen : onComplete;
   const toggleDisabled = completionDisabled || !onToggle;
   const toggleLabel = onToggle
     ? isDone
-      ? `${task.title}, 다시 열기`
-      : `${task.title} 완료하기`
-    : `${task.title}, ${isDone ? '완료됨' : '미완료'}`;
+      ? `${title}, 다시 열기`
+      : `${title} 완료하기`
+    : `${title}, ${isDone ? '완료됨' : '미완료'}`;
   const timeLabel = isDone
     ? task.completedAt
       ? `완료 ${formatTimeLabel(task.completedAt)}`
@@ -57,8 +62,10 @@ export function TaskCard({
       ? [timeLabel, recurrenceLabel, occurrenceLabel, task.category]
       : [timeLabel, task.allDay ? '종일' : null, recurrenceLabel, occurrenceLabel, task.category]
   ).filter((value): value is string => Boolean(value));
-  const metadataLabel = [...metadata, task.ddayGoalTitle].filter(Boolean).join(' · ');
-  const detailAccessibilityLabel = `${task.title}${metadataLabel ? `, ${metadataLabel}` : ''} 상세 보기`;
+  const metadataLabel = [...metadata, task.ddayGoalTitle, practiceLabel]
+    .filter(Boolean)
+    .join(' · ');
+  const detailAccessibilityLabel = `${title}${metadataLabel ? `, ${metadataLabel}` : ''} 상세 보기`;
 
   return (
     <View
@@ -82,6 +89,7 @@ export function TaskCard({
             accessibilityLabel={toggleLabel}
             accessibilityRole="checkbox"
             accessibilityState={{ checked: isDone, busy: isCompleting, disabled: toggleDisabled }}
+            aria-checked={isDone}
             disabled={toggleDisabled}
             hitSlop={4}
             onBlur={() => setFocusedControl(null)}
@@ -142,7 +150,7 @@ export function TaskCard({
               weight="medium"
               style={isDone ? styles.doneTitle : undefined}
             >
-              {task.title}
+              {title}
             </AppText>
 
             {!isDone && task.description ? (

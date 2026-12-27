@@ -9,6 +9,8 @@ export function createTodayGoalPracticeChange(
   variant: 'STANDARD' | 'MINIMUM',
   practicedAt: Date,
 ): GoalOccurrenceChange {
+  if (variant === 'MINIMUM' && !occurrence.snapshotMinimumActionText)
+    throw new Error('작은 행동이 없는 계획이에요.');
   if (occurrence.status !== 'PENDING') {
     throw new Error('이미 기록된 행동은 먼저 기록을 취소해 주세요.');
   }

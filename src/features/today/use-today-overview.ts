@@ -56,7 +56,7 @@ export function useTodayOverview(date: LocalDateString) {
     error: coreQueries.find((query) => query.error)?.error ?? null,
     supplementalError: supplementalQueries.find((query) => query.error)?.error ?? null,
     refetch: async () => {
-      await Promise.all(queries.map((query) => query.refetch()));
+      return Promise.all(queries.map((query) => query.refetch()));
     },
   };
 }

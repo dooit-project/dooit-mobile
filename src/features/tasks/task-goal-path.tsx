@@ -10,6 +10,7 @@ import {
   useDdayGoalColors,
   type DdayGoalColor,
 } from '@/features/dday/dday-goal-colors';
+import { useTaskGoalOccurrences } from '@/features/goals/use-task-goal-occurrence';
 import { getTaskPlanGoalKey } from '@/features/goals/plan-goal-navigation';
 import { readPlanGoalPreferences } from '@/features/goals/plan-goal-preferences';
 import { useGoalDetail } from '@/features/goals/use-goals';
@@ -20,7 +21,9 @@ export function TaskGoalPath({ task, disabled }: { task?: TaskResponse; disabled
   const router = useRouter();
   const theme = useAppTheme();
   const auth = useAuthState();
-  const key = getTaskPlanGoalKey(task);
+  const [occurrenceQuery] = useTaskGoalOccurrences(task ? [task.id] : []);
+  const occurrence = occurrenceQuery?.data;
+  const key = getTaskPlanGoalKey(occurrence ? { ...task!, linkedGoalId: occurrence.goalId } : task);
   const goalId = key?.startsWith('goal:') ? Number(key.slice(5)) : null;
   const goal = useGoalDetail(goalId);
   const legacyColors = useDdayGoalColors(key?.startsWith('dday:') ? [Number(key.slice(5))] : []);
@@ -61,7 +64,11 @@ export function TaskGoalPath({ task, disabled }: { task?: TaskResponse; disabled
     return (
       <View style={styles.path}>
         <AppText variant="label" tone="secondary">
-          {task ? '연결된 목표 없음' : '목표를 불러오는 중'}
+          {!task || occurrenceQuery?.isPending
+            ? '목표를 불러오는 중'
+            : occurrenceQuery?.isError
+              ? '연결된 목표를 확인하지 못했어요'
+              : '연결된 목표 없음'}
         </AppText>
       </View>
     );

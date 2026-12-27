@@ -12,12 +12,12 @@ export type CompletedDay = {
   error: Error | null;
 };
 
-export function useCompletedWeek(selectedDate: LocalDateString) {
+export function useCompletedWeek(selectedDate: LocalDateString, scope?: string) {
   const canFetch = Platform.OS !== 'web' || typeof window !== 'undefined';
   const dates = getWeekDates(selectedDate);
   const queries = useQueries({
     queries: dates.map((date) => ({
-      queryKey: taskQueryKeys.done(date),
+      queryKey: scope ? [...taskQueryKeys.done(date), scope] : taskQueryKeys.done(date),
       queryFn: ({ signal }: { signal: AbortSignal }) => taskApi.getDone(date, signal),
       enabled: canFetch,
     })),

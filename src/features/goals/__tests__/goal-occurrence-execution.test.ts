@@ -178,7 +178,7 @@ describe('Occurrence actions', () => {
 });
 
 describe('Occurrence and Task duplicate removal', () => {
-  it('shows schedule only for the matching plan version and labels the actual minimum action', () => {
+  it('shows matching schedule without inferring amount from Task title', () => {
     const row = occurrence({ snapshotTriggerText: '식사 후' });
     const task = {
       title: row.snapshotMinimumActionText,
@@ -189,10 +189,8 @@ describe('Occurrence and Task duplicate removal', () => {
       currentVersion: 1,
       schedule: { days: ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'] },
     } as import('@/types').GoalPlanResponse;
-    expect(todayGoalMetadata(task, row, [plan])).toBe('작은 행동 · 매일 · 식사 후');
-    expect(todayGoalMetadata(task, row, [{ ...plan, currentVersion: 2 }])).toBe(
-      '작은 행동 · 식사 후',
-    );
+    expect(todayGoalMetadata(task, row, [plan])).toBe('매일 · 식사 후');
+    expect(todayGoalMetadata(task, row, [{ ...plan, currentVersion: 2 }])).toBe('식사 후');
     expect(todayGoalMetadata(task, { ...row, snapshotNextAction: task.title }, [plan])).toBe(
       '매일 · 식사 후',
     );

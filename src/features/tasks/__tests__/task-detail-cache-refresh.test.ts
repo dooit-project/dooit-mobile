@@ -16,10 +16,18 @@ jest.mock('@tanstack/react-query', () => ({
   useQueryClient: () => mockClient,
   useMutation: (options: unknown) => options,
 }));
+jest.mock('@/services/api', () => ({
+  ...jest.requireActual('@/services/api'),
+  getAccessToken: () => 'test-token',
+}));
 jest.mock('@/features/notifications', () => ({ requestTaskNotificationSync: jest.fn() }));
 
 type MutationOptions = {
-  onSuccess: (task: TaskResponse | undefined, variables?: { taskId: number }) => void;
+  onSuccess: (
+    task: TaskResponse | undefined,
+    variables?: { taskId: number },
+    context?: { ownerId: number },
+  ) => void;
 };
 const date = '2026-10-24';
 const task = {
@@ -31,6 +39,7 @@ const task = {
 
 beforeEach(() => {
   mockClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  mockClient.setQueryData(['auth', 'me'], { id: 1 });
   mockClient.setQueryData(ddayQueryKeys.tasks(1), [{ ...task, status: 'TODAY' }]);
   mockClient.setQueryData(taskQueryKeys.list({ type: 'DAY', date }), [
     { ...task, status: 'TODAY' },
@@ -55,10 +64,21 @@ test.each([
   '%s 후 닫아도 계획과 달력에 이전 항목이 남지 않게 조회를 갱신한다',
   (_name, mutation) => {
     const options = mutation() as unknown as MutationOptions;
-    options.onSuccess(task, { taskId: task.id });
+    options.onSuccess(task, { taskId: task.id }, { ownerId: 1 });
     expect(mockClient.getQueryState(ddayQueryKeys.tasks(1))?.isInvalidated).toBe(true);
     expect(mockClient.getQueryState(taskQueryKeys.list({ type: 'DAY', date }))?.isInvalidated).toBe(
       true,
     );
+  },
+);
+
+test.each([() => useCompleteTask(date), () => useReopenTask(date)])(
+  'late generic response never writes new owner cache',
+  (mutation) => {
+    const options = mutation() as unknown as MutationOptions;
+    mockClient.setQueryData(['auth', 'me'], { id: 2 });
+    options.onSuccess(task, { taskId: task.id }, { ownerId: 1 });
+    expect(mockClient.getQueryData(taskQueryKeys.detail(task.id))).toBeUndefined();
+    expect(mockClient.getQueryState(ddayQueryKeys.tasks(1))?.isInvalidated).toBe(false);
   },
 );

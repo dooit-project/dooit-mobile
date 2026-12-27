@@ -16,6 +16,9 @@ import { radii, spacing, useAppTheme } from '@/theme';
 import type { LocalDateString, TaskResponse } from '@/types';
 import { formatDateLabel } from '@/utils';
 
+import { useTaskGoalOccurrences } from '@/features/goals/use-task-goal-occurrence';
+import { projectGoalPractice } from '@/features/goals/goal-practice-projection';
+
 import { useCalendarDayTasks } from './use-calendar-day-tasks';
 
 type CalendarDayTasksProps = {
@@ -155,7 +158,7 @@ function TaskSection({
               onOpen={() => onOpen(task.id)}
             />
           ) : (
-            <TaskCard
+            <CalendarPracticeTask
               completionDisabled={completingTaskId !== undefined}
               isCompleting={completingTaskId === task.id}
               key={task.id}
@@ -166,6 +169,31 @@ function TaskSection({
           ),
         )}
       </View>
+    </View>
+  );
+}
+
+function CalendarPracticeTask(props: React.ComponentProps<typeof TaskCard>) {
+  const [query] = useTaskGoalOccurrences([props.task.id]);
+  const projection = query.data ? projectGoalPractice(props.task, query.data) : null;
+  return (
+    <View>
+      <TaskCard
+        {...props}
+        displayTitle={projection?.title}
+        practiceLabel={projection?.label ?? undefined}
+      />
+      {query.isError ? (
+        <InlineNotice
+          title="실천 기록을 확인하지 못했어요"
+          message="기존 항목은 그대로 유지했어요."
+          action={
+            <Button size="compact" variant="ghost" onPress={() => void query.refetch()}>
+              다시 확인
+            </Button>
+          }
+        />
+      ) : null}
     </View>
   );
 }

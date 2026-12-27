@@ -1,5 +1,6 @@
-import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import {
@@ -13,19 +14,41 @@ import {
   Screen,
 } from '@/components/ui';
 import { uiAuditProps } from '@/components/ui/ui-audit-props';
+import { env } from '@/config/env';
+import { useAuthState } from '@/features/auth';
 import { getWeekDates } from '@/features/calendar/calendar-date';
 import { getDdayGoalFallbackColor, useDdayGoalColors } from '@/features/dday';
+import { goalApi } from '@/features/goals/goal-api';
+import { goalQueryKeys } from '@/features/goals/goal-query-keys';
+import { projectGoalPractice } from '@/features/goals/goal-practice-projection';
+import { readPlanGoalPreferences } from '@/features/goals/plan-goal-preferences';
+import { useTaskGoalOccurrences } from '@/features/goals/use-task-goal-occurrence';
 import { getUserFacingApiErrorMessage } from '@/services/api';
 import { useAppToday } from '@/services/time/use-app-today';
 import { radii, spacing, useAppTheme } from '@/theme';
+import type { GoalPlanOccurrenceResponse } from '@/types';
 import { formatDateLabel, shiftLocalDate } from '@/utils';
 
-import { type CompletedEvidenceGroup, getCompletedEvidence } from './completed-evidence';
+import {
+  type CompletedEvidenceGroup,
+  completedRecords,
+  getCompletedEvidence,
+} from './completed-evidence';
 import { useCompletedWeek } from './use-completed-week';
 
 const RECORD_BATCH_SIZE = 20;
+const MAX_CONCURRENT_LOOKUPS = 6;
 
 export function WeeklyEvidenceOverview() {
+  const auth = useAuthState();
+  if (auth.status !== 'registered' && auth.status !== 'guest') {
+    return <ListSkeleton accessibilityLabel="주간 완료 기록을 불러오는 중" />;
+  }
+  const scope = JSON.stringify([env.apiMode, env.apiUrl ?? null, auth.user.id]);
+  return <MemberWeek key={scope} scope={scope} />;
+}
+
+function MemberWeek({ scope }: { scope: string }) {
   const router = useRouter();
   const theme = useAppTheme();
   const { width } = useWindowDimensions();
@@ -33,14 +56,11 @@ export function WeeklyEvidenceOverview() {
   const [browsedDate, setBrowsedDate] = useState<string | null>(null);
   const [currentWeekFocused, setCurrentWeekFocused] = useState(false);
   const selectedDate = browsedDate ?? today;
-  const week = useCompletedWeek(selectedDate);
+  const week = useCompletedWeek(selectedDate, scope);
   const start = week.days[0]?.date ?? selectedDate;
   const end = week.days.at(-1)?.date ?? selectedDate;
   const isCurrentWeek = start <= today && today <= end;
-  const groups = getCompletedEvidence(week.days);
-  const colors = useDdayGoalColors(
-    groups.flatMap((group) => (group.goalId === null ? [] : [group.goalId])),
-  );
+  const records = completedRecords(week.days);
   const moveWeek = (offset: number) => {
     const next = shiftLocalDate(selectedDate, offset);
     if (next) {
@@ -60,7 +80,7 @@ export function WeeklyEvidenceOverview() {
   const compactYearRange = width <= 360 && 'year' in rangeOptions;
   const compactDate = (date: string, withYear: boolean) =>
     `${withYear ? `${date.slice(2, 4)}.` : ''}${Number(date.slice(5, 7))}.${Number(date.slice(8, 10))}`;
-  const isEmpty = !week.isPending && !week.error && groups.length === 0;
+  const isEmpty = !week.isPending && !week.error && records.length === 0;
 
   return (
     <Screen
@@ -150,22 +170,12 @@ export function WeeklyEvidenceOverview() {
             </Button>
           }
         />
-      ) : groups.length ? (
+      ) : records.length ? (
         <View style={styles.evidence}>
           <AppText accessibilityRole="header" variant="sectionTitle" weight="bold">
             {isCurrentWeek ? '이번 주' : '이 주'}에 남긴 기록
           </AppText>
-          {groups.map((group) => (
-            <EvidenceGroup
-              key={`${start}:${group.goalId ?? 'unlinked'}`}
-              group={group}
-              color={
-                group.goalId === null
-                  ? theme.colors.textMuted
-                  : (colors[String(group.goalId)] ?? getDdayGoalFallbackColor(group.goalId))
-              }
-            />
-          ))}
+          <EvidenceList key={start} records={records} scope={scope} />
         </View>
       ) : (
         <View style={styles.emptyArea}>
@@ -184,12 +194,94 @@ export function WeeklyEvidenceOverview() {
   );
 }
 
+function useEvidenceMetadata(scope: string, needsTitles: boolean) {
+  const goals = useQuery({
+    queryKey: [...goalQueryKeys.list(), scope],
+    queryFn: ({ signal }) => goalApi.list(signal),
+    enabled: needsTitles,
+  });
+  const preferences = useQuery({
+    queryKey: ['today-goal-preferences', scope],
+    queryFn: () => readPlanGoalPreferences(scope),
+  });
+  const refreshColors = preferences.refetch;
+  const refreshGoals = goals.refetch;
+  useFocusEffect(
+    useCallback(() => {
+      void refreshColors();
+      if (needsTitles) void refreshGoals();
+    }, [refreshColors, refreshGoals, needsTitles]),
+  );
+
+  return { goals, preferences };
+}
+
+function EvidenceList({
+  records,
+  scope,
+}: {
+  records: ReturnType<typeof completedRecords>;
+  scope: string;
+}) {
+  const theme = useAppTheme();
+  const queries = useTaskGoalOccurrences(
+    records.map(({ task }) => task.id),
+    MAX_CONCURRENT_LOOKUPS,
+  );
+  const lookups = new Map<number, GoalPlanOccurrenceResponse | null>();
+  records.forEach(({ task }, index) => {
+    const query = queries[index];
+    if (!query.isError && query.data !== undefined) lookups.set(task.id, query.data);
+  });
+  const needsTitles = records.some(({ task }) => {
+    const row = lookups.get(task.id);
+    if (row === undefined) return false;
+    return row ? row.goalId != null && !row.snapshotGoalTitle?.trim() : task.linkedGoalId != null;
+  });
+  const { goals, preferences } = useEvidenceMetadata(scope, needsTitles);
+  const groups = getCompletedEvidence(records, lookups, goals.data ?? []);
+  const colors = useDdayGoalColors(
+    groups.flatMap(({ key }) => (key?.startsWith('dday:') ? [Number(key.slice(5))] : [])),
+  );
+  const failed = queries.filter((query) => query.isError);
+  if (queries.some((query) => query.isPending))
+    return <ListSkeleton accessibilityLabel="실천 기록을 확인하는 중" />;
+  return (
+    <>
+      {needsTitles && goals.isError ? (
+        <Button variant="ghost" size="compact" onPress={() => void goals.refetch()}>
+          목표 이름 다시 확인
+        </Button>
+      ) : null}
+      {failed.length ? (
+        <Button
+          variant="ghost"
+          size="compact"
+          onPress={() => void Promise.all(failed.map((query) => query.refetch()))}
+        >
+          실천 기록 다시 확인
+        </Button>
+      ) : null}
+      {groups.map((group) => {
+        const key = group.key;
+        const color =
+          !key || key === 'unresolved'
+            ? theme.colors.textMuted
+            : ((key.startsWith('goal:') ? preferences.data?.colors[key] : colors[key.slice(5)]) ??
+              getDdayGoalFallbackColor(Number(key.slice(5))));
+        return <EvidenceGroup key={key ?? 'unlinked'} group={group} color={color} />;
+      })}
+    </>
+  );
+}
+
 function EvidenceGroup({ group, color }: { group: CompletedEvidenceGroup; color: string }) {
   const router = useRouter();
   const theme = useAppTheme();
   const [visibleCount, setVisibleCount] = useState(RECORD_BATCH_SIZE);
   const [focusedId, setFocusedId] = useState<number | null>(null);
   const remaining = Math.max(0, group.records.length - visibleCount);
+  const visible = group.records.slice(0, visibleCount);
 
   return (
     <View style={styles.group}>
@@ -205,36 +297,48 @@ function EvidenceGroup({ group, color }: { group: CompletedEvidenceGroup; color:
         </View>
       </View>
       <View style={styles.records}>
-        {group.records.slice(0, visibleCount).map(({ task, date }) => (
-          <Pressable
-            {...uiAuditProps({ uiRow: 'review-record', uiAlign: 'text-block', uiTouch: '44' })}
-            key={task.id}
-            accessibilityRole="button"
-            accessibilityLabel={`${task.title}, ${formatDateLabel(date, { dateStyle: 'full' })} 완료 기록`}
-            accessibilityHint="원본 할 일 상세를 엽니다"
-            onFocus={() => setFocusedId(task.id)}
-            onBlur={() => setFocusedId(null)}
-            onPress={() =>
-              router.push({ pathname: '/tasks/[taskId]', params: { taskId: String(task.id) } })
-            }
-            style={({ pressed }) => [
-              styles.record,
-              {
-                backgroundColor:
-                  pressed || focusedId === task.id ? theme.colors.primarySoft : 'transparent',
-                borderColor: focusedId === task.id ? theme.colors.primary : 'transparent',
-              },
-            ]}
-          >
-            <View {...uiAuditProps({ uiText: 'block' })} style={styles.recordCopy}>
-              <AppText>{task.title}</AppText>
-              <AppText variant="label" tone="secondary">
-                {formatDateLabel(date, { month: 'numeric', day: 'numeric', weekday: 'short' })}
-              </AppText>
-            </View>
-            <AppIcon name="chevron-right" size="meta" color={theme.colors.textMuted} />
-          </Pressable>
-        ))}
+        {visible.map(({ task, date, occurrence }) => {
+          const practice = occurrence ? projectGoalPractice(task, occurrence) : null;
+          const title = practice?.title ?? task.title;
+          return (
+            <Pressable
+              {...uiAuditProps({ uiRow: 'review-record', uiAlign: 'text-block', uiTouch: '44' })}
+              key={task.id}
+              accessibilityRole="button"
+              accessibilityLabel={`${title}, ${formatDateLabel(date, { dateStyle: 'full' })} 완료 기록`}
+              accessibilityHint="원본 할 일 상세를 엽니다"
+              onFocus={() => setFocusedId(task.id)}
+              onBlur={() => setFocusedId(null)}
+              onPress={() =>
+                router.push({ pathname: '/tasks/[taskId]', params: { taskId: String(task.id) } })
+              }
+              style={({ pressed }) => [
+                styles.record,
+                {
+                  backgroundColor:
+                    pressed || focusedId === task.id ? theme.colors.primarySoft : 'transparent',
+                  borderColor: focusedId === task.id ? theme.colors.primary : 'transparent',
+                },
+              ]}
+            >
+              <View {...uiAuditProps({ uiText: 'block' })} style={styles.recordCopy}>
+                <AppText>{title}</AppText>
+                {practice?.label ? (
+                  <AppText variant="label" tone="secondary">
+                    {practice.label}
+                  </AppText>
+                ) : null}
+                {occurrence === undefined ? (
+                  <AppText tone="secondary">실천 기록을 확인하지 못했어요</AppText>
+                ) : null}
+                <AppText variant="label" tone="secondary">
+                  {formatDateLabel(date, { month: 'numeric', day: 'numeric', weekday: 'short' })}
+                </AppText>
+              </View>
+              <AppIcon name="chevron-right" size="meta" color={theme.colors.textMuted} />
+            </Pressable>
+          );
+        })}
         {remaining > 0 ? (
           <Button
             variant="ghost"

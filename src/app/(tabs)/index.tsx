@@ -40,38 +40,40 @@ export default function TodayScreen() {
   }, [params.linked, router]);
 
   return (
-    <View style={styles.container}>
-      <Screen
-        style={{ backgroundColor: theme.colors.groupedBackground }}
-        safeAreaEdges={['left', 'right']}
-        scroll
-        contentContainerStyle={styles.screen}
-        scrollViewProps={{
-          showsVerticalScrollIndicator: false,
-          keyboardShouldPersistTaps: 'handled',
-          refreshControl: (
-            <RefreshControl
-              colors={[theme.colors.primary]}
-              progressBackgroundColor={theme.colors.surface}
-              refreshing={!overview.isPending && overview.isRefreshing}
-              tintColor={theme.colors.primary}
-              onRefresh={() => void overview.refetch()}
+    <View style={[styles.container, { backgroundColor: theme.colors.groupedBackground }]}>
+      <View testID="today-reading-viewport" style={styles.readingViewport}>
+        <Screen
+          style={{ backgroundColor: theme.colors.groupedBackground }}
+          safeAreaEdges={['left', 'right']}
+          scroll
+          contentContainerStyle={styles.screen}
+          scrollViewProps={{
+            showsVerticalScrollIndicator: false,
+            keyboardShouldPersistTaps: 'handled',
+            refreshControl: (
+              <RefreshControl
+                colors={[theme.colors.primary]}
+                progressBackgroundColor={theme.colors.surface}
+                refreshing={!overview.isPending && overview.isRefreshing}
+                tintColor={theme.colors.primary}
+                onRefresh={() => void overview.refetch()}
+              />
+            ),
+          }}
+        >
+          {linkedNoticeMessage ? (
+            <InlineNotice tone="success" title="계정 연결 완료" message={linkedNoticeMessage} />
+          ) : null}
+          {params.planned === '1' ? (
+            <InlineNotice
+              tone="success"
+              title="오늘 계획 완료"
+              message="먼저 할 일을 확인했어요. 이제 한 가지씩 시작해 보세요."
             />
-          ),
-        }}
-      >
-        {linkedNoticeMessage ? (
-          <InlineNotice tone="success" title="계정 연결 완료" message={linkedNoticeMessage} />
-        ) : null}
-        {params.planned === '1' ? (
-          <InlineNotice
-            tone="success"
-            title="오늘 계획 완료"
-            message="먼저 할 일을 확인했어요. 이제 한 가지씩 시작해 보세요."
-          />
-        ) : null}
-        <TodayOverview key={today} date={today} overview={overview} />
-      </Screen>
+          ) : null}
+          <TodayOverview key={today} date={today} overview={overview} />
+        </Screen>
+      </View>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.quickCaptureLayer}
@@ -107,16 +109,17 @@ const styles = StyleSheet.create({
   },
   screen: {
     gap: spacing[5],
-    paddingBottom: 112,
+    paddingBottom: spacing[4],
     paddingTop: spacing[4],
   },
+  // Keep the scroll clipping boundary above the dock, including when its menu or composer grows.
+  readingViewport: {
+    flex: 1,
+    minHeight: 0,
+    overflow: 'hidden',
+  },
   quickCaptureLayer: {
-    bottom: 0,
-    justifyContent: 'flex-end',
-    left: 0,
-    pointerEvents: 'box-none',
-    position: 'absolute',
-    right: 0,
-    top: 0,
+    flexShrink: 0,
+    paddingTop: spacing[4],
   },
 });

@@ -15,9 +15,16 @@ export function useReopenTask(date: LocalDateString) {
   const queryClient = useQueryClient();
 
   return useMutation({
+    retry: false,
     onMutate: () => ({ ownerId: queryClient.getQueryData<{ id: number }>(['auth', 'me'])?.id }),
     mutationFn: (taskId: number) => taskApi.reopenToday(taskId, date),
-    onSuccess: (reopenedTask) => {
+    onSuccess: (reopenedTask, _variables, context) => {
+      if (
+        !context?.ownerId ||
+        queryClient.getQueryData<{ id: number }>(['auth', 'me'])?.id !== context.ownerId ||
+        !getAccessToken()
+      )
+        return;
       queryClient.setQueryData(taskQueryKeys.detail(reopenedTask.id), reopenedTask);
       queryClient.setQueryData<TaskResponse[]>(taskQueryKeys.done(date), (tasks = []) =>
         tasks.filter((task) => task.id !== reopenedTask.id),
@@ -31,14 +38,20 @@ export function useReopenTask(date: LocalDateString) {
       requestTaskNotificationSync();
       void queryClient.invalidateQueries({ queryKey: ddayQueryKeys.all });
     },
-    onSettled: (_data, _error, _taskId, context) => {
+    onSettled: async (_data, _error, _taskId, context) => {
       if (
         !context?.ownerId ||
         queryClient.getQueryData<{ id: number }>(['auth', 'me'])?.id !== context.ownerId ||
         !getAccessToken()
       )
         return;
-      void queryClient.invalidateQueries({ queryKey: goalOccurrenceQueryKeys.all });
+      await queryClient.invalidateQueries({ queryKey: goalOccurrenceQueryKeys.all });
+      if (
+        queryClient.getQueryData<{ id: number }>(['auth', 'me'])?.id !== context.ownerId ||
+        !getAccessToken()
+      )
+        return;
+      await queryClient.invalidateQueries({ queryKey: taskQueryKeys.all });
       void queryClient.invalidateQueries({ queryKey: goalJourneyQueryKeys.all });
     },
   });

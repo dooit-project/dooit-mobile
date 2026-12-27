@@ -21,6 +21,9 @@ import {
 import { useDdayGoals } from '@/features/dday';
 import { TaskScheduleForm } from '@/features/tasks/task-schedule-form';
 import { getTaskScheduleLabel } from '@/features/tasks/task-schedule-label';
+import { useTaskGoalOccurrences } from '@/features/goals/use-task-goal-occurrence';
+import { projectGoalPractice } from '@/features/goals/goal-practice-projection';
+import { TaskDescription, TaskPracticeContext } from '@/features/goals/task-practice-context';
 import { TaskGoalPath } from '@/features/tasks/task-goal-path';
 import { useTaskUnloadProtection } from '@/features/tasks/use-task-unload-protection';
 import { useTaskFormSettingsNavigation } from '@/features/tasks/use-task-form-settings-navigation';
@@ -547,6 +550,8 @@ function TaskContent({
   const { fontScale } = useMobileLayout();
   const today = useAppToday();
   const [dateExpanded, setDateExpanded] = useState(false);
+  const [practiceQuery] = useTaskGoalOccurrences([task.id]);
+  const practice = practiceQuery.data ? projectGoalPractice(task, practiceQuery.data) : null;
   const titleLineHeight = typography.lineHeight.title * fontScale;
   const leadingHeight = Math.max(sizes.touchTarget, titleLineHeight);
   const done = task.status === 'DONE';
@@ -564,7 +569,7 @@ function TaskContent({
         <Pressable
           {...uiAuditProps({ uiIcon: 'control', uiTouch: '44' })}
           accessibilityRole="checkbox"
-          accessibilityLabel={`${task.title} ${done ? '완료 취소' : '완료하기'}`}
+          accessibilityLabel={`${practice?.title ?? task.title} ${done ? '완료 취소' : '완료하기'}`}
           accessibilityHint={
             done
               ? '오늘 목록으로 되돌립니다.'
@@ -596,10 +601,11 @@ function TaskContent({
             weight="semibold"
             style={done && { color: theme.colors.textMuted, textDecorationLine: 'line-through' }}
           >
-            {task.title}
+            {practice?.title ?? task.title}
           </AppText>
         </View>
       </View>
+      <TaskPracticeContext task={task} query={practiceQuery} />
       {completionError ? <InlineNotice tone="danger" message={completionError} /> : null}
       <View style={panelStyles.fields}>
         {scheduleLabel !== '없음' ? (
@@ -649,7 +655,7 @@ function TaskContent({
           </AppText>
         ) : null}
       </View>
-      {task.description ? <AppText tone="secondary">{task.description}</AppText> : null}
+      <TaskDescription key={task.id} task={task} query={practiceQuery} />
       <TaskChecklistSection
         taskId={task.id}
         grouped

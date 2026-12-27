@@ -10,6 +10,12 @@ import type {
 const OCCURRENCES_PATH = '/api/v1/goal-plan-occurrences';
 
 export const goalOccurrenceApi = {
+  forTask(taskId: number, signal?: AbortSignal) {
+    return apiClient.get<GoalPlanOccurrenceResponse | null>(
+      `/api/v1/tasks/${taskId}/goal-plan-occurrence`,
+      { signal },
+    );
+  },
   list(query: GoalOccurrenceListQuery, signal?: AbortSignal) {
     return apiClient.get<GoalPlanOccurrenceResponse[]>(OCCURRENCES_PATH, { query, signal });
   },

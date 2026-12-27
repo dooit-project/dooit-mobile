@@ -51,6 +51,133 @@ describe('Goal occurrence and Task integration', () => {
     return mockApiClient.get<TaskResponse>(`/api/v1/tasks/${id}`);
   }
 
+  it('reports a late practice on its completion day, independently of its service date', async () => {
+    await setup();
+    const [row] = await list();
+    expect(row.linkedTaskId).not.toBeNull();
+    jest.setSystemTime(new Date('2026-10-19T03:00:00Z'));
+    await mockApiClient.put(`${PATH}/${row.id}/result`, {
+      actionVariant: 'STANDARD',
+      practicedAt: '2026-10-19T08:00:00',
+      occurrenceVersion: row.occurrenceVersion,
+    });
+    const done = (date: string) =>
+      mockApiClient.get<TaskResponse[]>('/api/v1/tasks/done', { query: { date } });
+    expect(await done('2026-10-19')).toEqual([expect.objectContaining({ id: row.linkedTaskId })]);
+    expect(await done(row.serviceDate)).toEqual([]);
+  });
+
+  it('owned ordinary Task read returns null without altering Task; failures remain errors', async () => {
+    const ordinary = await mockApiClient.post<TaskResponse>('/api/v1/tasks', {
+      title: '일반 할 일',
+      type: 'TODO',
+    });
+    expect(await mockApiClient.get(`/api/v1/tasks/${ordinary.id}/goal-plan-occurrence`)).toBeNull();
+    expect(await task(ordinary.id)).toEqual(ordinary);
+  });
+
+  it('Task-ID read preserves stored historical inactive snapshots and distinguishes null from404', async () => {
+    const { plan } = await setup({
+      standardAction: { text: '가'.repeat(500) },
+      nextAction: '나'.repeat(300),
+    });
+    const [row] = await list();
+    const before = await task(row.linkedTaskId!);
+    const path = `/api/v1/tasks/${row.linkedTaskId}/goal-plan-occurrence`;
+    expect(await mockApiClient.get(path)).toEqual(row);
+    expect(await task(row.linkedTaskId!)).toEqual(before);
+    await mockApiClient.patch(`/api/v1/goal-plans/${plan.id}/status`, { status: 'PAUSED' });
+    const pausedTask = await task(row.linkedTaskId!);
+    const stored = await mockApiClient.get<GoalPlanOccurrenceResponse>(path);
+    expect(stored.snapshotStandardActionText).toHaveLength(500);
+    expect(stored.snapshotNextAction).toHaveLength(300);
+    expect(await mockApiClient.get(path)).toEqual(stored);
+    expect(await task(row.linkedTaskId!)).toEqual(pausedTask);
+    await expect(
+      mockApiClient.get('/api/v1/tasks/999999/goal-plan-occurrence'),
+    ).rejects.toMatchObject({ status: 404 });
+    await mockApiClient.post('/api/v1/auth/guest');
+    await expect(mockApiClient.get(path)).rejects.toMatchObject({ status: 404 });
+  });
+
+  it.each([null, { text: '3개 읽기' }])(
+    'uses standard with minimum %p and resyncs current/future pending Tasks without changing snapshots',
+    async (minimumAction) => {
+      const { plan, request } = await setup({ minimumAction });
+      const before = await list(TODAY, '2026-10-19');
+      const tasksBefore = await Promise.all(before.map((row) => task(row.linkedTaskId!)));
+      for (const row of before) {
+        expect(await task(row.linkedTaskId!)).toMatchObject({
+          title: '30개 외우기',
+          description: `기본: 30개 외우기\n최소: ${minimumAction?.text ?? '미설정'}`,
+        });
+      }
+      expect(await list(TODAY, '2026-10-19')).toEqual(before);
+      await mockApiClient.patch(`/api/v1/goal-plans/${plan.id}`, {
+        ...request,
+        standardAction: { text: '가'.repeat(300) },
+        effectiveFromDate: TODAY,
+      });
+      const after = await list(TODAY, '2026-10-19');
+      for (const [index, row] of after.entries()) {
+        expect(row).toMatchObject({
+          id: before[index].id,
+          linkedTaskId: before[index].linkedTaskId,
+          snapshotStandardActionText: '가'.repeat(300),
+          snapshotMinimumActionText: minimumAction?.text ?? null,
+          snapshotNextAction: null,
+          result: null,
+        });
+        expect(await task(row.linkedTaskId!)).toMatchObject({
+          title: '가'.repeat(255),
+          plannedDate: row.serviceDate,
+          targetDate: row.serviceDate,
+          createdAt: tasksBefore[index].createdAt,
+        });
+      }
+      expect(await list(TODAY, '2026-10-19')).toEqual(after);
+      expect(await mockApiClient.get(`/api/v1/goal-plans/${plan.id}`)).toMatchObject({
+        minimumAction,
+      });
+    },
+  );
+
+  it.each(['다음 단어 복습', '나'.repeat(300)])(
+    'prioritizes nextAction %s and preserves its full snapshot on repeated materialization',
+    async (nextAction) => {
+      await setup({ nextAction });
+      const before = await list(TODAY, '2026-10-19');
+      for (const row of before) {
+        expect(row.snapshotNextAction).toBe(nextAction);
+        expect(row.snapshotMinimumActionText).toBe('3개 읽기');
+        expect(await task(row.linkedTaskId!)).toMatchObject({ title: nextAction.slice(0, 255) });
+      }
+      expect(await list(TODAY, '2026-10-19')).toEqual(before);
+    },
+  );
+
+  it('preserves past, practiced and rested full Task/occurrence rows on new plan versions', async () => {
+    const { plan, request } = await setup();
+    const original = await list(TODAY, '2026-10-20');
+    jest.setSystemTime(new Date('2026-10-19T03:00:00Z'));
+    await mockApiClient.put(`${PATH}/${original[1].id}/result`, {
+      actionVariant: 'STANDARD',
+      practicedAt: '2026-10-19T12:00:00',
+      occurrenceVersion: original[1].occurrenceVersion,
+    });
+    await mockApiClient.put(`${PATH}/${original[2].id}/rest`);
+    const before = await list(TODAY, '2026-10-20');
+    const tasksBefore = await Promise.all(before.map((row) => task(row.linkedTaskId!)));
+    await mockApiClient.patch(`/api/v1/goal-plans/${plan.id}`, {
+      ...request,
+      standardAction: { text: '새 평소 행동' },
+      minimumAction: null,
+      effectiveFromDate: '2026-10-19',
+    });
+    expect(await list(TODAY, '2026-10-20')).toEqual(before);
+    expect(await Promise.all(before.map((row) => task(row.linkedTaskId!)))).toEqual(tasksBefore);
+  });
+
   it('keeps absent minimum nullable and rejects MINIMUM without mutating occurrence or task', async () => {
     await setup({ minimumAction: null });
     const [before] = await list();
@@ -103,7 +230,7 @@ describe('Goal occurrence and Task integration', () => {
       plannedDate: TODAY,
       targetDate: TODAY,
       unscheduled: true,
-      title: '3개 읽기',
+      title: '30개 외우기',
       notificationEnabled: false,
       notifyAt: null,
     });

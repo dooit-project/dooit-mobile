@@ -1016,11 +1016,10 @@ function syncGoalOccurrenceTask(
       owned.add(task.id);
       taskIdsByUser.set(ownerId, owned);
     }
-    task.title = (
-      occurrence.snapshotNextAction ??
-      occurrence.snapshotMinimumActionText ??
-      occurrence.snapshotStandardActionText
-    ).slice(0, 255);
+    task.title = (occurrence.snapshotNextAction ?? occurrence.snapshotStandardActionText).slice(
+      0,
+      255,
+    );
     task.description =
       `기본: ${occurrence.snapshotStandardActionText}\n최소: ${occurrence.snapshotMinimumActionText ?? '미설정'}`.slice(
         0,
@@ -1706,7 +1705,7 @@ export const mockApiClient = {
       const date = getDate(options.query);
 
       return getVisibleTasks()
-        .filter((task) => task.status === 'DONE' && task.plannedDate === date)
+        .filter((task) => task.status === 'DONE' && task.completedAt?.slice(0, 10) === date)
         .map(cloneTask) as T;
     }
 
@@ -1845,6 +1844,13 @@ export const mockApiClient = {
     }
 
     const taskId = getTaskId(path);
+    if (taskId && path === `${TASKS_PATH}/${taskId}/goal-plan-occurrence`) {
+      getTask(taskId);
+      if (!goalOccurrenceStore.canAccessTask(taskId, getMockActor().id)) {
+        throw new ApiClientError('Task를 찾을 수 없습니다.', { kind: 'http', status: 404 });
+      }
+      return goalOccurrenceStore.forTask(taskId, getMockActor().id) as T;
+    }
     if (taskId && path === `${TASKS_PATH}/${taskId}`) {
       return cloneTask(getTask(taskId)) as T;
     }

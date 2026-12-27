@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { Platform } from 'react-native';
+import { useAuthState } from '@/features/auth';
 
 import { dailyPlanQueryKeys } from '@/features/daily-plan/daily-plan-query-keys';
 import { taskQueryKeys } from '@/features/tasks/task-query-keys';
@@ -38,20 +39,30 @@ export function todayGoalOccurrenceOptions(client: QueryClient, date: LocalDateS
 
 export function useTodayGoalOccurrences(date: LocalDateString) {
   const client = useQueryClient();
+  const auth = useAuthState();
+  const ownerId = auth.status === 'guest' || auth.status === 'registered' ? auth.user.id : null;
   return useQuery({
     ...todayGoalOccurrenceOptions(client, date),
+    queryKey: [...goalOccurrenceQueryKeys.list({ from: date, to: date }), ownerId],
     enabled: Platform.OS !== 'web' || typeof window !== 'undefined',
   });
 }
 
 export function useChangeGoalOccurrence() {
   const client = useQueryClient();
+  const auth = useAuthState();
+  const ownerId =
+    auth.status === 'guest' || auth.status === 'registered' ? auth.user.id : undefined;
   return useMutation({
-    mutationFn: changeGoalOccurrence,
+    mutationFn: (change: Parameters<typeof changeGoalOccurrence>[0]) => {
+      if (!sameOwner(client, ownerId)) throw new Error('계정이 변경되었어요.');
+      return changeGoalOccurrence(change);
+    },
     retry: false,
     onMutate: async () => {
-      const ownerId = owner(client);
+      if (!sameOwner(client, ownerId)) throw new Error('계정이 변경되었어요.');
       await client.cancelQueries({ queryKey: goalOccurrenceQueryKeys.all });
+      if (!sameOwner(client, ownerId)) throw new Error('계정이 변경되었어요.');
       return { ownerId };
     },
     // A failed response can still have reached the server. Refresh, but never replay the mutation.
