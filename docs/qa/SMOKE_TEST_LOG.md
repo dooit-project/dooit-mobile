@@ -1,8 +1,12 @@
 # Smoke Test Log
 
-Last updated: 2026-10-25
+Last updated: 2026-12-31
 
 이 문서는 현재 유효한 검증 기준선과 미검증 범위만 기록한다. 개별 실행 명령과 판정 기준은 [`SMOKE_TEST_CHECKLIST.md`](./SMOKE_TEST_CHECKLIST.md), 배포 후보 확인은 [`RELEASE_CHECKLIST.md`](./RELEASE_CHECKLIST.md)를 따른다.
+
+## 2026-12-31 주간 기록 및 대표 화면
+
+[연말 주간 범위](../audits/weekly-range-2026-12-31/README.md)를 390px와 320px에서 확인했다. [대표 화면 15개](../screenshots/README.md)는 모의 앱에서 촬영했다. 실제 서버, 기기 설치와 운영 배포는 확인 범위 밖이다.
 
 ## 2026-10-25 개인 Task 소유권 STG
 
@@ -12,7 +16,7 @@ Last updated: 2026-10-25
 - 두 게스트 계정의 새 합성 Task ID만 사용, 운영 호출/기존 고객 데이터/서버 변경 없음. guest/idempotency row는 기존 수명 주기 대상, access token 즉시 폐기는 미검증.
 - 운영 legacy 차단은 백엔드 보고상 미반영. 운영/회원 계정 조합/Workspace 전체/UI는 통과로 기록하지 않는다. [백엔드 요청서](../api/API_TASK_AUTHORIZATION_VERIFICATION_REQUEST.md).
 
-## 자동 검증 기준선
+## 2026-09-14 자동 검증 이력
 
 - 날짜: 2026-09-14
 - frontend 기준: `dce8d20` + 전반 검토 문서 작업 트리

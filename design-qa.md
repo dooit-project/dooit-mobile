@@ -1,4 +1,37 @@
-# 최신 Design QA — 작성 시트 보정 구현·독립 검증 완료
+# 돌아보기 주간 날짜와 대표 화면
+
+2026-12-31 · [날짜 표시 검사](./docs/audits/weekly-range-2026-12-31/README.md) · [대표 화면](./docs/screenshots/README.md)
+
+전체 기록과 목표별 기록에서 날짜를 한 줄로 표시했다. 390px에서는 연도를 두 자리로 줄이고 320px에서는 월과 일만 표시했다. 모의 앱에서 날짜와 주 이동 버튼이 겹치지 않음을 확인했다. 실제 기기와 보조 기술 검증은 남아 있다.
+
+아래는 각 검토일 당시의 기록이다.
+
+---
+
+# 공유 노트 — 구현자 자체 검증
+
+2026-12-14 · 현재 실제 mock Web 감사 · [모바일 API 연결](./docs/api/shared-notes-2026-12-14.md)
+
+선택2의 refined-inline을 기존 Workspace에 구현했다. API/mock·production hook+real QueryClient·렌더된 UI 집중 검사는45개 통과했고, 실제 normal390/생성/오류/상세와 초점·inert를 관측했다. 100자 제목320·짧은 화면·430과 CRUD/버리기/초점·inert를 확인했다. 전체 validate833 passed/기존1 skipped이며 새 기하4조건과 현재 PNG15개 exact 영수증 검사를 통과했다. Native/live 및 별도 디자이너·독립 기능 검토는 pending이며 자체 pass를 독립 완료로 쓰지 않는다.
+
+final result: 구현자 자체 검증 pass, 독립 시각/기능 검토 pending
+
+---
+
+# 최신 Design QA — 반복 계획 오류 복구 완료
+
+2026-12-01 · 최종 결과와 검증 한계
+
+- 요일·날짜 오류 정리, 짧은 화면의 초점 행 가림, 상태 변경 확인 중 실패 안내를 보정했다.
+- 독립 시각 재검토 및 기능 검증은 범위 내 pass, 직접27 tests 통과다. 정상 승인 시안·nullable minimum·입력 보존을 유지했다.
+- 이후 대표 화면14개 실제 갱신 및 최종 확인으로 전체 validate가 통과했다(733 tests, 기존1 skip). 오류 복구 단위 당시의 만료 실패는 아래 과거 근거로 보존한다. 실기기·실API는 미검증이며 다음 오늘 행동 점검을 이어간다.
+- 이전 시트 보정은 모바일 e42ba5d/서버9e5f744로 푸시 완료했다. 이번 오류 복구 변경은 미커밋이다.
+
+final result: 오류 복구·대표 캡처 갱신과 전체 검증 완료, 오늘 행동 표시·완료 기록 점검 진행
+
+---
+
+# 이전 Design QA — 작성 시트 보정 구현·독립 검증 완료
 
 2026-12-01 · [최종 검토 결과](./docs/audits/repeat-plan-sheet-polish-2026-11-30/COORDINATOR_RESULT.md)
 

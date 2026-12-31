@@ -1,10 +1,10 @@
 {
-  "capturedAt": "2026-12-01",
-  "sourceCommit": "e42ba5d + uncommitted error recovery working tree; source SHA256 inventory: docs/audits/canonical-refresh-2026-12-01/source-start.json",
+  "capturedAt": "2026-12-31",
+  "sourceCommit": "5611824 + integrated mobile working tree (2026-12-31), see docs/audits/weekly-range-2026-12-31/README.md",
   "environment": {
     "platform": "Expo Web",
     "apiMode": "mock",
-    "browser": "Orca embedded browser (IAB host unavailable fallback)",
+    "browser": "Orca embedded browser",
     "viewport": "390x844",
     "theme": "light",
     "timezone": "Asia/Seoul"
@@ -14,52 +14,52 @@
     {
       "file": "today.png",
       "route": "/",
-      "state": "오늘 목록 빈 상태"
+      "state": "오늘의 목표와 일정, 할 일 목록"
     },
     {
       "file": "quick-capture.png",
       "route": "/",
-      "state": "빠른 기록 입력 중"
+      "state": "빠른 기록에서 제목 입력 중, 저장 전"
     },
     {
       "file": "calendar.png",
       "route": "/calendar",
-      "state": "오늘 선택, 일정 없는 상태와 첫 사용 안내"
+      "state": "12월 31일 선택, 여러 날 일정과 당일 일정"
     },
     {
       "file": "profile.png",
       "route": "/profile",
-      "state": "게스트 계정 화면"
+      "state": "모의 데모 계정"
     },
     {
       "file": "settings.png",
       "route": "/settings",
-      "state": "mock 개발자 진단"
+      "state": "모의 데이터 연결 상태와 알림 설정"
     },
     {
       "file": "search.png",
       "route": "/search",
-      "state": "검색어 입력 전 기본 상태"
+      "state": "검색어 입력 전"
     },
     {
       "file": "completed.png",
       "route": "/completed",
-      "state": "이번 주 완료 기록 없는 상태"
+      "state": "이번 주 목요일에 완료한 두 건"
     },
     {
       "file": "dday.png",
       "route": "/dday",
-      "state": "현재 목표 화면, 목표 없는 상태 (기존 D-Day 경로)"
+      "state": "목표 두 개 중 MVP 데모 선택"
     },
     {
       "file": "task-detail.png",
-      "route": "/tasks/100",
-      "state": "UI 빠른 기록으로 생성한 대표 화면 확인용 할 상세 패널, 실행일 12월 6일; 오늘 빈 목록 위"
+      "route": "/tasks/4",
+      "state": "오늘 목록에서 연 회의 일정 상세"
     },
     {
       "file": "organize.png",
       "route": "/today/review",
-      "state": "다시 판단할 항목 없는 상태"
+      "state": "먼저 할 일, 지난 미완료와 추천"
     },
     {
       "file": "task-new.png",
@@ -69,17 +69,22 @@
     {
       "file": "login.png",
       "route": "/login",
-      "state": "기본 로그인"
+      "state": "로그인 입력 전"
     },
     {
       "file": "register.png",
       "route": "/register",
-      "state": "기본 회원가입"
+      "state": "회원가입 입력 전"
     },
     {
       "file": "password-reset.png",
       "route": "/password-reset",
-      "state": "재설정 메일 요청"
+      "state": "비밀번호 재설정 요청 전"
+    },
+    {
+      "file": "review.png",
+      "route": "/review",
+      "state": "연말·연초를 잇는 주의 전체 기록과 목표 필터"
     }
   ]
 }
