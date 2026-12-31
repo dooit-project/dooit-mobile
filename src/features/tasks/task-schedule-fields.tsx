@@ -1,5 +1,5 @@
-import { useState, type ReactNode, type Ref } from 'react';
-import { Pressable, StyleSheet, Switch, View, type TextInput } from 'react-native';
+import { useState, type KeyboardEvent, type ReactNode, type Ref } from 'react';
+import { Platform, Pressable, StyleSheet, Switch, View, type TextInput } from 'react-native';
 import { AppText, TextField, uiAuditProps } from '@/components/ui';
 import { spacing, useAppTheme } from '@/theme';
 
@@ -43,6 +43,14 @@ export function TaskScheduleFields({
 }) {
   const theme = useAppTheme();
   const [focused, setFocused] = useState(false);
+  const toggleAllDay = () => updateField('allDay', !values.allDay);
+  // RN Web handles Enter on a switch but only binds Space to button roles.
+  const handleSwitchKey = (event: KeyboardEvent) => {
+    if (event.key !== ' ') return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (!isSubmitting && !event.repeat) toggleAllDay();
+  };
   return (
     <View style={styles.scheduleFields}>
       <View style={styles.field}>
@@ -81,7 +89,8 @@ export function TaskScheduleFields({
         accessibilityState={{ checked: values.allDay, disabled: isSubmitting }}
         aria-checked={values.allDay}
         disabled={isSubmitting}
-        onPress={() => updateField('allDay', !values.allDay)}
+        {...(Platform.OS === 'web' ? { onKeyDownCapture: handleSwitchKey } : {})}
+        onPress={toggleAllDay}
         onFocus={(event) => {
           const target = event.target as unknown as { matches?: (selector: string) => boolean };
           setFocused(target.matches?.(':focus-visible') ?? true);
@@ -107,6 +116,7 @@ export function TaskScheduleFields({
         </View>
         <View
           {...uiAuditProps({ uiIcon: 'control' })}
+          {...(Platform.OS === 'web' ? { inert: true } : {})}
           style={styles.switchTarget}
           pointerEvents="none"
           aria-hidden
@@ -117,7 +127,9 @@ export function TaskScheduleFields({
             accessible={false}
             aria-hidden
             disabled={isSubmitting}
-            onValueChange={(value) => updateField('allDay', value)}
+            onValueChange={
+              Platform.OS === 'web' ? undefined : (value) => updateField('allDay', value)
+            }
             thumbColor={values.allDay ? theme.colors.primary : theme.colors.surface}
             trackColor={{ false: theme.colors.borderStrong, true: theme.colors.primarySoft }}
             value={values.allDay}
@@ -170,7 +182,7 @@ export function TaskScheduleFields({
                 keyboardType="numbers-and-punctuation"
                 maxLength={5}
                 onChangeText={(value) => updateField('endTime', value)}
-                placeholder="10:00"
+                placeholder="선택 안 함"
                 placeholderTextColor={theme.colors.textMuted}
                 returnKeyType="done"
                 value={values.endTime}

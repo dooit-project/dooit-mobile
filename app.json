@@ -14,6 +14,10 @@
     "android": {
       "package": "pj.dooit",
       "versionCode": 1,
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -28,6 +32,10 @@
     },
     "plugins": [
       "expo-router",
+      [
+        "expo-image-picker",
+        { "cameraPermission": false, "microphonePermission": false, "photosPermission": false }
+      ],
       [
         "expo-splash-screen",
         {

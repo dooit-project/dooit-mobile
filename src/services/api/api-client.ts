@@ -5,16 +5,22 @@ import type { TokenResponse } from '@/types';
 import { parseApiLocalDateTime } from '@/utils';
 
 import { ApiClientError, parseRetryAfterSeconds } from './api-error';
-import { notifySessionExpired } from './auth-session';
 import {
-  clearSessionCredential,
+  assertPhotoOwner,
+  assertSession,
+  captureSession,
+  changeSession,
+  clearSession,
+  notifySessionExpired,
+  saveSession,
+  waitForCredentials,
+  type AuthSession,
+} from './auth-session';
+import {
   getAccessToken,
   getAccessTokenExpiresAt,
   getAuthAccountType,
   getRefreshToken,
-  setAuthAccountType,
-  setAuthEmail,
-  setSessionCredential,
 } from './auth-token-store';
 import { mockApiClient } from './mock-api-client';
 
@@ -61,7 +67,7 @@ type ApiRequestOptions = Omit<RequestInit, 'body' | 'method'> & {
   retriedAfterTimeout?: boolean;
 };
 
-let refreshPromise: Promise<TokenResponse> | null = null;
+const refreshes = new WeakMap<AuthSession, Promise<TokenResponse>>();
 
 function createIdempotencyKey() {
   return Crypto.randomUUID();
@@ -93,7 +99,9 @@ function shouldRefreshAccessToken(now = Date.now()) {
   return expiration ? expiration.getTime() - now <= PROACTIVE_REFRESH_WINDOW_MS : false;
 }
 
-async function refreshSession() {
+async function refreshSession(session: AuthSession) {
+  assertSession(session);
+  const refreshPromise = refreshes.get(session);
   if (refreshPromise) {
     return refreshPromise;
   }
@@ -105,27 +113,18 @@ async function refreshSession() {
 
   const path =
     getAuthAccountType() === 'GUEST' ? `${AUTH_PATH}/guest/refresh` : `${AUTH_PATH}/refresh`;
-  refreshPromise = request<TokenResponse>(path, {
+  const pending = request<TokenResponse>(path, {
     method: 'POST',
     body: { refreshToken },
     skipAuthRefresh: true,
   })
     .then(async (response) => {
-      await setSessionCredential({
-        accessToken: response.accessToken,
-        accessTokenExpiresAt: response.expiresAt,
-        refreshToken: response.refreshToken,
-        refreshTokenExpiresAt: response.refreshExpiresAt,
-      });
-      await setAuthAccountType(response.user.accountType);
-      await setAuthEmail(response.user.accountType === 'REGISTERED' ? response.user.email : null);
+      await saveSession(session, response, true);
       return response;
     })
-    .finally(() => {
-      refreshPromise = null;
-    });
-
-  return refreshPromise;
+    .finally(() => refreshes.delete(session));
+  refreshes.set(session, pending);
+  return pending;
 }
 
 function buildUrl(path: string, query?: QueryParams) {
@@ -191,18 +190,35 @@ export async function request<T>(path: string, options: ApiRequestOptions = {}):
     retriedAfterTimeout = false,
     ...requestOptions
   } = options;
+  const session = captureSession();
+  const sensitive = path.startsWith('/api/v1/tasks') || path.startsWith(AUTH_PATH);
+  const photo = path === '/api/v1/tasks/inbox-image' || /^\/api\/v1\/tasks\/\d+\/image$/.test(path);
   const idempotencyKey =
     requestedIdempotencyKey ??
     (supportsIdempotency(path, method) ? createIdempotencyKey() : undefined);
 
+  // Validate the destination before even a proactive refresh can send credentials.
+  if (photo) {
+    assertPhotoOwner(session);
+    if (!buildUrl(path).startsWith('https://')) {
+      throw new ApiClientError('사진 동기화 연결을 확인해 주세요.', { kind: 'configuration' });
+    }
+  }
+  await waitForCredentials();
+  assertSession(session, externalSignal);
+  if (session.closing && canRefreshRequest(path)) {
+    throw new ApiClientError('다시 로그인해 주세요.', { kind: 'cancelled' });
+  }
   if (!skipAuthRefresh && canRefreshRequest(path) && shouldRefreshAccessToken()) {
     try {
-      await refreshSession();
-    } catch {
+      await refreshSession(session);
+    } catch (error) {
+      if (photo) throw error;
       // 네트워크 오류일 수 있으므로 기존 access token으로 원 요청을 계속한다.
     }
   }
 
+  assertSession(session, externalSignal);
   const controller = new AbortController();
   const headers = new Headers(customHeaders);
   let timedOut = false;
@@ -220,11 +236,8 @@ export async function request<T>(path: string, options: ApiRequestOptions = {}):
   }
 
   const cancelFromExternalSignal = () => controller.abort();
-  if (externalSignal?.aborted) {
-    controller.abort();
-  } else {
-    externalSignal?.addEventListener('abort', cancelFromExternalSignal, { once: true });
-  }
+  externalSignal?.addEventListener('abort', cancelFromExternalSignal, { once: true });
+  session.controller.signal.addEventListener('abort', cancelFromExternalSignal, { once: true });
 
   const timeoutId = setTimeout(() => {
     timedOut = true;
@@ -232,14 +245,21 @@ export async function request<T>(path: string, options: ApiRequestOptions = {}):
   }, timeoutMs);
 
   try {
-    const response = await fetch(buildUrl(path, query), {
+    if (photo) assertPhotoOwner(session);
+    const url = buildUrl(path, query);
+    assertSession(session, externalSignal);
+    const response = await fetch(url, {
       ...requestOptions,
+      ...(photo || path.startsWith(AUTH_PATH)
+        ? { cache: 'no-store' as const, redirect: 'error' as const }
+        : {}),
       method,
       headers,
       signal: controller.signal,
       body: body === undefined ? undefined : JSON.stringify(body),
     });
     const { value: responseBody, parseError } = await readBody(response);
+    assertSession(session, externalSignal);
     const envelope = isApiEnvelope(responseBody) ? responseBody : null;
 
     if (!response.ok) {
@@ -252,19 +272,27 @@ export async function request<T>(path: string, options: ApiRequestOptions = {}):
           getRefreshToken()
         ) {
           try {
-            await refreshSession();
-            return request<T>(path, { ...options, retriedAfterRefresh: true });
-          } catch {
-            // refresh 실패가 확정되면 아래에서 세션을 종료한다.
+            if (accessToken === getAccessToken()) await refreshSession(session);
+            assertSession(session, externalSignal);
+            return request<T>(path, { ...options, idempotencyKey, retriedAfterRefresh: true });
+          } catch (error) {
+            // A failed connection does not prove that a refresh credential is invalid.
+            if (photo && (!(error instanceof ApiClientError) || error.status !== 401)) throw error;
           }
         }
 
-        await clearSessionCredential();
-        notifySessionExpired();
+        assertSession(session, externalSignal);
+        if (accessToken === getAccessToken() && path !== `${AUTH_PATH}/logout`) {
+          const expired = changeSession(true);
+          await clearSession(expired);
+          assertSession(expired);
+          notifySessionExpired();
+        }
       }
 
       throw new ApiClientError(
-        envelope?.error?.message ?? `요청에 실패했습니다. (HTTP ${response.status})`,
+        (photo ? undefined : envelope?.error?.message) ??
+          `요청에 실패했습니다. (HTTP ${response.status})`,
         {
           kind: 'http',
           status: response.status,
@@ -278,7 +306,7 @@ export async function request<T>(path: string, options: ApiRequestOptions = {}):
       throw new ApiClientError('서버 응답을 읽을 수 없습니다.', {
         kind: 'invalid-response',
         status: response.status,
-        cause: parseError,
+        cause: sensitive ? undefined : parseError,
       });
     }
 
@@ -294,11 +322,14 @@ export async function request<T>(path: string, options: ApiRequestOptions = {}):
     }
 
     if (envelope.status !== 'success') {
-      throw new ApiClientError(envelope.error?.message ?? '요청 처리에 실패했습니다.', {
-        kind: 'api',
-        status: response.status,
-        code: envelope.error?.code,
-      });
+      throw new ApiClientError(
+        (photo ? undefined : envelope.error?.message) ?? '요청 처리에 실패했습니다.',
+        {
+          kind: 'api',
+          status: response.status,
+          code: envelope.error?.code,
+        },
+      );
     }
 
     return envelope.data as T;
@@ -307,6 +338,7 @@ export async function request<T>(path: string, options: ApiRequestOptions = {}):
       throw error;
     }
 
+    assertSession(session, externalSignal);
     if (timedOut) {
       if (idempotencyKey && !retriedAfterTimeout) {
         return request<T>(path, {
@@ -318,23 +350,17 @@ export async function request<T>(path: string, options: ApiRequestOptions = {}):
 
       throw new ApiClientError('요청 시간이 초과되었습니다. 다시 시도해 주세요.', {
         kind: 'timeout',
-        cause: error,
-      });
-    }
-
-    if (externalSignal?.aborted) {
-      throw new ApiClientError('요청이 취소되었습니다.', {
-        kind: 'cancelled',
-        cause: error,
+        cause: sensitive ? undefined : error,
       });
     }
 
     throw new ApiClientError('서버에 연결할 수 없습니다. 네트워크를 확인해 주세요.', {
       kind: 'network',
-      cause: error,
+      cause: sensitive ? undefined : error,
     });
   } finally {
     clearTimeout(timeoutId);
+    session.controller.signal.removeEventListener('abort', cancelFromExternalSignal);
     externalSignal?.removeEventListener('abort', cancelFromExternalSignal);
   }
 }

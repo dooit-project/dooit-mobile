@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { assertSession, getSession, isCurrentSession } from '@/services/api/auth-session';
 import { ddayQueryKeys } from '@/features/dday/dday-query-keys';
 import { dailyPlanQueryKeys } from '@/features/daily-plan';
 import { goalJourneyQueryKeys } from '@/features/goals/goal-journey-query-keys';
@@ -17,11 +18,15 @@ type UpdateTaskVariables = {
 
 export function useUpdateTask() {
   const queryClient = useQueryClient();
+  const session = getSession();
 
   return useMutation({
-    mutationFn: ({ taskId, recurrenceScope, request }: UpdateTaskVariables) =>
-      taskApi.update(taskId, request, recurrenceScope),
+    mutationFn: ({ taskId, recurrenceScope, request }: UpdateTaskVariables) => {
+      assertSession(session);
+      return taskApi.update(taskId, request, recurrenceScope);
+    },
     onSuccess: (updatedTask) => {
+      if (!isCurrentSession(session)) return;
       queryClient.setQueryData<TaskResponse>(taskQueryKeys.detail(updatedTask.id), updatedTask);
       void queryClient.invalidateQueries({ queryKey: taskQueryKeys.all });
       void queryClient.invalidateQueries({ queryKey: dailyPlanQueryKeys.all });

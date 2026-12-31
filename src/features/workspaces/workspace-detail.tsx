@@ -43,6 +43,8 @@ import {
   useUpdateWorkspaceMemberRole,
 } from './use-workspace-member-mutations';
 import { useWorkspace, useWorkspaceMembers } from './use-workspaces';
+import { useWorkspaceNotes } from './use-workspace-notes';
+import { WorkspaceNotesSection } from './workspace-notes-section';
 import { WorkspaceDdaySection } from './workspace-dday-section';
 import {
   getWorkspaceAccessErrorPresentation,
@@ -85,6 +87,7 @@ export function WorkspaceDetail({ workspaceId }: { workspaceId: number | null })
   const auth = useAuthState();
   const [showInvite, setShowInvite] = useState(false);
   const [section, setSection] = useState<WorkspaceSection>('tasks');
+  const notes = useWorkspaceNotes(workspaceId ?? 0, section === 'notes');
   const detail = useWorkspace(workspaceId ?? 0);
   const members = useWorkspaceMembers(workspaceId ?? 0);
   const me =
@@ -100,8 +103,18 @@ export function WorkspaceDetail({ workspaceId }: { workspaceId: number | null })
   return (
     <Screen scroll contentContainerStyle={styles.screen}>
       <PageHeader
-        title={detail.data?.name ?? '공유 공간'}
-        description={detail.data?.description ?? undefined}
+        title={
+          section === 'notes'
+            ? notes.canRead
+              ? (notes.access.data?.workspace.name ?? '공유 공간')
+              : '공유 공간'
+            : (detail.data?.name ?? '공유 공간')
+        }
+        description={
+          section === 'notes'
+            ? `공유 공간 · ${notes.canRead ? (notes.canWrite ? '편집 가능' : '보기 전용') : '권한 확인 중'}`
+            : (detail.data?.description ?? undefined)
+        }
         leading={
           <IconButton {...getScreenBackAction(router, '/workspaces', '공유 공간 목록으로 이동')}>
             <SymbolView
@@ -112,7 +125,12 @@ export function WorkspaceDetail({ workspaceId }: { workspaceId: number | null })
           </IconButton>
         }
       />
-      {workspaceId === null ? (
+      {section === 'notes' && workspaceId !== null ? (
+        <>
+          <WorkspaceSectionTabs value={section} onChange={setSection} />
+          <WorkspaceNotesSection key={notes.scopeKey} controller={notes} />
+        </>
+      ) : workspaceId === null ? (
         <InlineNotice
           title="공유 공간을 찾을 수 없어요"
           message="목록에서 공유 공간을 다시 선택해 주세요."
@@ -227,6 +245,7 @@ function WorkspaceSectionTabs({
             key={item.value}
             accessibilityRole="tab"
             accessibilityState={{ selected }}
+            aria-selected={selected}
             onPress={() => onChange(item.value)}
             style={[
               styles.sectionTab,

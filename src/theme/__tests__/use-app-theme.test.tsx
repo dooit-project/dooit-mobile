@@ -16,7 +16,7 @@ it('keeps independent Web consumers synchronized across rerenders and both media
     const [draft, setDraft] = useState('');
     const theme = useAppTheme();
     return (
-      <button onClick={() => setDraft('초안')} style={{ color: theme.colors.text }}>
+      <button onClick={() => setDraft(draft + '초안')} style={{ color: theme.colors.text }}>
         {draft}
       </button>
     );
@@ -36,6 +36,13 @@ it('keeps independent Web consumers synchronized across rerenders and both media
   });
   const controls = () => screen.root.findAllByType('button');
   act(() => controls()[0].props.onClick());
+  // A viewport change can coalesce the media event while one row is editing.
+  for (const next of ['dark', 'light'] as const) {
+    scheme = next;
+    act(() => controls()[next === 'dark' ? 1 : 0].props.onClick());
+    const expected = next === 'dark' ? '#F2EFE7' : '#0F172A';
+    expect(controls().map((node) => node.props.style.color)).toEqual([expected, expected]);
+  }
   for (const next of ['dark', 'light'] as const) {
     expect(listeners.size).toBe(1);
     act(() => {
@@ -44,7 +51,7 @@ it('keeps independent Web consumers synchronized across rerenders and both media
     });
     const expected = next === 'dark' ? '#F2EFE7' : '#0F172A';
     expect(controls().map((node) => node.props.style.color)).toEqual([expected, expected]);
-    expect(controls()[0].children).toEqual(['초안']);
+    expect(controls()[0].children).toEqual(['초안초안']);
   }
   act(() => screen.unmount());
   expect(listeners.size).toBe(0);

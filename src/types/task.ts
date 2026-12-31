@@ -146,7 +146,14 @@ export type TaskRecurrenceResponse = {
   recurrenceCount: number | null;
 };
 
+export type TaskPhoto = {
+  taskId: number;
+  mediaType: 'image/png' | 'image/jpeg';
+  imageBase64: string;
+};
+
 export type TaskResponse = {
+  readonly hasImage?: boolean;
   id: number;
   linkedGoalId?: number | null;
   type: TaskType;

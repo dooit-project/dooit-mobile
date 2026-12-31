@@ -1,3 +1,6 @@
+import { deleteMockPhoto, ownsMockPhoto, readMockPhoto, writeMockPhoto } from './mock-task-photos';
+import { invalidPhoto, photoNoteError } from './task-photo';
+import { createMockWorkspaceNoteStore } from './mock-workspace-note-store';
 import { ApiClientError } from './api-error';
 import { getAccessToken } from './auth-token-store';
 import { createMockGoalStore } from './mock-goal-store';
@@ -70,6 +73,7 @@ type MockApiOptions = {
   query?: MockQueryParams;
   signal?: AbortSignal;
   idempotencyKey?: string;
+  skipAuthRefresh?: boolean;
 };
 
 const now = '2026-06-30T09:00:00';
@@ -113,6 +117,7 @@ const goalJourneyStore = createMockGoalJourneyStore({
   plans: (ownerId) => goalPlanStore.forMaterialization(ownerId),
   tasks: (ownerId) =>
     getVisibleTasks()
+      .filter((task) => !task.hasImage)
       .filter(
         (task) =>
           !goalLinkedTaskOwners.has(task.id) || goalLinkedTaskOwners.get(task.id) === ownerId,
@@ -284,6 +289,7 @@ function createTask(
 ): TaskResponse {
   return {
     id: overrides.id,
+    ...(overrides.hasImage ? { hasImage: true } : {}),
     type: overrides.type ?? 'TODO',
     title: overrides.title,
     description: overrides.description ?? null,
@@ -617,6 +623,7 @@ function getVisibleTasks() {
   const ownedIds = getOwnedIds(taskIdsByUser);
   return tasks.filter(
     (task) =>
+      (!task.hasImage || ownsMockPhoto(currentUser, task.id)) &&
       (!ownedIds || ownedIds.has(task.id)) &&
       (!goalLinkedTaskOwners.has(task.id) ||
         goalLinkedTaskOwners.get(task.id) === getMockActor().id) &&
@@ -976,6 +983,11 @@ function applyTaskRecurrence(task: TaskResponse, request: TaskUpsertRequest) {
 
 function setTaskStatus(task: TaskResponse, status: TaskStatus, date?: LocalDateString) {
   task.status = status;
+  if (task.hasImage && status === 'TODAY' && date && !task.startAt) {
+    task.startAt = `${date}T00:00:00`;
+    task.endAt = `${date}T23:59:59`;
+    task.allDay = true;
+  }
   task.plannedDate = status === 'INBOX' ? null : (date ?? task.plannedDate);
   task.unscheduled = task.plannedDate === null;
   task.completedAt = status === 'DONE' ? `${date ?? today}T12:00:00` : null;
@@ -1514,6 +1526,27 @@ function getWorkspace(workspaceId: number) {
   return workspace;
 }
 
+const workspaceNoteStore = createMockWorkspaceNoteStore((workspaceId, write) => {
+  if (!currentUser)
+    throw new ApiClientError('인증이 필요합니다.', { kind: 'http', status: 401, code: 11002 });
+  if (currentUser.accountType !== 'REGISTERED')
+    throw new ApiClientError('등록 계정이 필요합니다.', { kind: 'http', status: 403, code: 11003 });
+  const membership = workspaceMembers.find(
+    (member) =>
+      member.workspaceId === workspaceId &&
+      member.userId === currentUser!.id &&
+      member.status === 'ACTIVE',
+  );
+  if (!workspaces.some((workspace) => workspace.id === workspaceId) || !membership)
+    throw new ApiClientError('Workspace를 찾을 수 없습니다.', {
+      kind: 'http',
+      status: 404,
+      code: 50001,
+    });
+  if (write && membership.role === 'VIEWER')
+    throw new ApiClientError('편집 권한이 없습니다.', { kind: 'http', status: 403, code: 11003 });
+});
+
 function cloneWorkspaceMember(member: WorkspaceMemberResponse) {
   return { ...member };
 }
@@ -1557,6 +1590,15 @@ function getWorkspaceDdayGoal(workspaceId: number, goalId: number) {
 export const mockApiClient = {
   async get<T>(path: string, options: MockApiOptions = {}) {
     requireNotAborted(options.signal);
+    const photo = /^\/api\/v1\/tasks\/(\d+)\/image$/.exec(path);
+    if (photo) {
+      if (options.query) invalidPhoto();
+      const image = readMockPhoto(currentUser, Number(photo[1]));
+      getTask(image.taskId);
+      return image as T;
+    }
+    if (workspaceNoteStore.handles(path))
+      return workspaceNoteStore.request('GET', path, undefined, options.query) as T;
 
     const journeyMatch = /^\/api\/v1\/goals\/(\d+)\/journey$/.exec(path);
     if (journeyMatch)
@@ -1591,7 +1633,16 @@ export const mockApiClient = {
     }
 
     if (path === `${AUTH_PATH}/me`) {
-      const user = currentUser ?? restoreGuestUserFromAccessToken(getAccessToken()) ?? users[0];
+      const saved = getAccessToken();
+      const user =
+        currentUser ??
+        restoreGuestUserFromAccessToken(saved) ??
+        users.find(
+          (entry) =>
+            entry.accountType === 'REGISTERED' &&
+            saved === `mock-access-token-registered-${entry.id}`,
+        ) ??
+        users[0];
       currentUser = user;
       const response: AuthenticatedUserResponse = {
         id: user.id,
@@ -1879,6 +1930,30 @@ export const mockApiClient = {
 
   async post<T>(path: string, body?: unknown, options: MockApiOptions = {}) {
     requireNotAborted(options.signal);
+    if (path === `${AUTH_PATH}/logout`) {
+      currentUser = null;
+      return null as T;
+    }
+    if (path === `${TASKS_PATH}/inbox-image`) {
+      if (options.query) invalidPhoto();
+      const taskId = writeMockPhoto(currentUser, options.idempotencyKey, body, (description) => {
+        const task = createTask({
+          id: nextTaskId++,
+          title: '캡처한 이미지',
+          description,
+          hasImage: true,
+          plannedDate: null,
+          notificationEnabled: false,
+          createdAt: toApiLocalDateTime(new Date()),
+        });
+        tasks.unshift(task);
+        rememberTask(task.id);
+        return task.id;
+      });
+      return cloneTask(getTask(taskId)) as T;
+    }
+    if (workspaceNoteStore.handles(path))
+      return workspaceNoteStore.request('POST', path, body, options.query) as T;
 
     const aiGoalMatch =
       /^\/api\/v1\/goals\/(\d+)\/(plan-draft|adjustment-draft|journey-summary)$/.exec(path);
@@ -2312,6 +2387,8 @@ export const mockApiClient = {
 
   async put<T>(path: string, body?: unknown, options: MockApiOptions = {}) {
     requireNotAborted(options.signal);
+    if (workspaceNoteStore.handles(path))
+      return workspaceNoteStore.request('PUT', path, body, options.query) as T;
 
     const goalLinkMatch = /^\/api\/v1\/tasks\/(\d+)\/goal-link$/.exec(path);
     if (goalLinkMatch) {
@@ -2405,6 +2482,12 @@ export const mockApiClient = {
     if (taskId && path === `${TASKS_PATH}/${taskId}`) {
       const task = getTask(taskId);
       const request = body as TaskUpsertRequest;
+      if (
+        task.hasImage &&
+        request.description != null &&
+        (typeof request.description !== 'string' || photoNoteError(request.description))
+      )
+        invalidPhoto();
       validateGoalRequest(request, task);
       applyPersonalTaskUpdate(task, request, options.query?.recurrenceScope);
       return (
@@ -2442,6 +2525,8 @@ export const mockApiClient = {
 
   async patch<T>(path: string, _body?: unknown, options: MockApiOptions = {}) {
     requireNotAborted(options.signal);
+    if (workspaceNoteStore.handles(path))
+      return workspaceNoteStore.request('PATCH', path, _body, options.query) as T;
 
     if (goalDirectLogStore.handles('PATCH', path)) {
       return goalDirectLogStore.request('PATCH', path, _body, getMockActor().id) as T;
@@ -2590,6 +2675,8 @@ export const mockApiClient = {
 
   async delete<T>(path: string, options: MockApiOptions = {}) {
     requireNotAborted(options.signal);
+    if (workspaceNoteStore.handles(path))
+      return workspaceNoteStore.request('DELETE', path, undefined, options.query) as T;
 
     const goalLinkMatch = /^\/api\/v1\/tasks\/(\d+)\/goal-link$/.exec(path);
     if (goalLinkMatch) {
@@ -2665,6 +2752,7 @@ export const mockApiClient = {
         workspaces.findIndex((item) => item.id === workspacePath.workspaceId),
         1,
       );
+      workspaceNoteStore.deleteWorkspace(workspacePath.workspaceId);
       workspaceTasks.delete(workspacePath.workspaceId);
       workspaceDdayGoals.delete(workspacePath.workspaceId);
       return null as T;
@@ -2713,6 +2801,7 @@ export const mockApiClient = {
       const index = tasks.findIndex((task) => task.id === taskId);
 
       if (index >= 0) {
+        deleteMockPhoto(taskId);
         tasks.splice(index, 1);
       }
       checklistItems.delete(taskId);

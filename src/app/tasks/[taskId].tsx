@@ -19,6 +19,7 @@ import {
   focusControl,
 } from '@/components/ui';
 import { useDdayGoals } from '@/features/dday';
+import { TaskPhotoView } from '@/features/tasks/task-photo-view';
 import { TaskScheduleForm } from '@/features/tasks/task-schedule-form';
 import { getTaskScheduleLabel } from '@/features/tasks/task-schedule-label';
 import { useTaskGoalOccurrences } from '@/features/goals/use-task-goal-occurrence';
@@ -655,6 +656,7 @@ function TaskContent({
           </AppText>
         ) : null}
       </View>
+      {task.hasImage ? <TaskPhotoView taskId={task.id} /> : null}
       <TaskDescription key={task.id} task={task} query={practiceQuery} />
       <TaskChecklistSection
         taskId={task.id}

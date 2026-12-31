@@ -1,15 +1,21 @@
 import { useAppToday } from '@/services/time/use-app-today';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useIsFocused, useLocalSearchParams, useRouter } from 'expo-router';
 import { KeyboardAvoidingView, Platform, RefreshControl, StyleSheet, View } from 'react-native';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { InlineNotice, Screen } from '@/components/ui';
-import { getGuestMergeNoticeMessage } from '@/features/auth';
+import { getGuestMergeNoticeMessage, useAuthState } from '@/features/auth';
 import { QuickCapture, TodayCaptureDock, TodayOverview, useTodayOverview } from '@/features/today';
+import { beginScheduleDraft, releaseScheduleDraft } from '@/features/tasks/quick-schedule-draft';
 import { spacing, useAppTheme } from '@/theme';
 import { toApiLocalDate } from '@/utils';
 
+// Keep automatic time inference out of the initial personal-use release.
+const automaticScheduleSuggestionsEnabled = false;
+
 export default function TodayScreen() {
+  const auth = useAuthState();
+  const owner = 'user' in auth ? auth.user.id : null;
   const router = useRouter();
   const params = useLocalSearchParams<{
     linked?: string;
@@ -22,7 +28,6 @@ export default function TodayScreen() {
   const theme = useAppTheme();
   const today = useAppToday();
   const overview = useTodayOverview(today);
-  const [isQuickCaptureExpanded, setIsQuickCaptureExpanded] = useState(false);
   const [linkedNoticeMessage] = useState(() =>
     params.linked === '1' ? getGuestMergeNoticeMessage(params) : null,
   );
@@ -74,32 +79,79 @@ export default function TodayScreen() {
           <TodayOverview key={today} date={today} overview={overview} />
         </Screen>
       </View>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={styles.quickCaptureLayer}
-      >
-        {isQuickCaptureExpanded ? (
-          <QuickCapture
-            isExpanded
-            showCollapsedTrigger={false}
-            onExpandedChange={setIsQuickCaptureExpanded}
-          />
-        ) : (
-          <TodayCaptureDock
-            onCreateIdea={() =>
-              router.push({ pathname: '/tasks/new', params: { type: 'IDEA', quickCapture: '1' } })
-            }
-            onCreateSchedule={() =>
-              router.push({
-                pathname: '/tasks/new',
-                params: { date: toApiLocalDate(), type: 'SCHEDULE' },
-              })
-            }
-            onCreateTask={() => setIsQuickCaptureExpanded(true)}
-          />
-        )}
-      </KeyboardAvoidingView>
+      <CaptureLayer key={owner} owner={owner} />
     </View>
+  );
+}
+
+function CaptureLayer({ owner }: { owner: number | null }) {
+  const router = useRouter();
+  const isFocused = useIsFocused();
+  const draftId = useRef<string | null>(null);
+  const [restoreFocus, setRestoreFocus] = useState(false);
+
+  useEffect(() => {
+    if (isFocused && draftId.current) {
+      releaseScheduleDraft(draftId.current);
+      draftId.current = null;
+    }
+  }, [isFocused]);
+  useEffect(
+    () => () => {
+      if (draftId.current) releaseScheduleDraft(draftId.current);
+    },
+    [],
+  );
+  const [isQuickCaptureExpanded, setIsQuickCaptureExpanded] = useState(false);
+  return (
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      style={[styles.quickCaptureLayer, !isQuickCaptureExpanded && { paddingTop: spacing[4] }]}
+    >
+      {isQuickCaptureExpanded ? (
+        <QuickCapture
+          isExpanded={isFocused}
+          showCollapsedTrigger={false}
+          onExpandedChange={(expanded) => {
+            setRestoreFocus(!expanded);
+            setIsQuickCaptureExpanded(expanded);
+          }}
+          onConvert={
+            owner === null || !automaticScheduleSuggestionsEnabled
+              ? undefined
+              : (schedule) => {
+                  if (draftId.current || !isFocused) return;
+                  const id = beginScheduleDraft(owner, schedule, () => {
+                    setIsQuickCaptureExpanded(false);
+                  });
+                  draftId.current = id;
+                  router.push({
+                    pathname: '/tasks/new',
+                    params: { type: 'SCHEDULE', captureId: id },
+                  });
+                }
+          }
+          onCreateIdea={() =>
+            router.push({ pathname: '/tasks/new', params: { type: 'IDEA', quickCapture: '1' } })
+          }
+          onCreateSchedule={() =>
+            router.push({
+              pathname: '/tasks/new',
+              params: { date: toApiLocalDate(), type: 'SCHEDULE', quickCapture: '1' },
+            })
+          }
+        />
+      ) : (
+        <TodayCaptureDock
+          restoreFocus={restoreFocus}
+          onOpenInbox={() => router.push('/today/inbox')}
+          onCreateTask={() => {
+            setRestoreFocus(false);
+            setIsQuickCaptureExpanded(true);
+          }}
+        />
+      )}
+    </KeyboardAvoidingView>
   );
 }
 
@@ -120,6 +172,5 @@ const styles = StyleSheet.create({
   },
   quickCaptureLayer: {
     flexShrink: 0,
-    paddingTop: spacing[4],
   },
 });

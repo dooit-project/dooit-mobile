@@ -2,10 +2,12 @@ import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { usePreventRemove } from 'expo-router/react-navigation';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 
 import { AppText, Button, IconButton, InlineNotice, PageHeader, Screen } from '@/components/ui';
+import { useAuthState } from '@/features/auth';
+import { getScheduleDraft } from '@/features/tasks/quick-schedule-draft';
 import { ddayApi } from '@/features/dday/dday-api';
 import { ddayQueryKeys } from '@/features/dday/dday-query-keys';
 import {
@@ -28,7 +30,39 @@ import type { TaskResponse, TaskType, TaskUpsertRequest } from '@/types';
 import { isLocalDateString } from '@/utils';
 
 export default function NewTaskScreen() {
+  const { captureId } = useLocalSearchParams<{ captureId?: string }>();
+  return captureId ? <ConvertedSchedule id={captureId} /> : <TaskEditor />;
+}
+
+function ConvertedSchedule({ id }: { id: string }) {
+  const auth = useAuthState();
   const router = useRouter();
+  const draft = 'user' in auth ? getScheduleDraft(id, auth.user.id) : undefined;
+  if (!draft) {
+    return (
+      <Screen contentContainerStyle={styles.screen}>
+        <InlineNotice
+          tone="warning"
+          message="전환할 입력이 만료됐어요. 오늘 화면에서 다시 입력해 주세요."
+        />
+        <Button onPress={() => leaveNewTaskScreen(router)}>돌아가기</Button>
+      </Screen>
+    );
+  }
+  return <TaskEditor key={id} draft={draft} />;
+}
+
+type EditorProps = { draft?: ReturnType<typeof getScheduleDraft> };
+function TaskEditor({ draft }: EditorProps) {
+  const router = useRouter();
+  const saving = useRef(false);
+  const active = useRef(true);
+  useEffect(() => {
+    active.current = true;
+    return () => {
+      active.current = false;
+    };
+  }, []);
   const { formRef, scrollRef, settingsOpen, onScroll, onSettingsChange, closeSettings } =
     useTaskFormSettingsNavigation();
   usePreventRemove(settingsOpen, () => {
@@ -44,12 +78,12 @@ export default function NewTaskScreen() {
   const theme = useAppTheme();
   const createTask = useCreateTask();
   const linkGoal = useTaskDdayGoal();
-  const parsedGoalId = Number(params.goalId);
+  const parsedGoalId = draft ? NaN : Number(params.goalId);
   const goalId =
     /^\d+$/.test(params.goalId ?? '') && Number.isSafeInteger(parsedGoalId) && parsedGoalId > 0
       ? parsedGoalId
       : null;
-  const hasGoalContext = params.goalId !== undefined;
+  const hasGoalContext = !draft && params.goalId !== undefined;
   const goalQuery = useQuery({
     queryKey: ddayQueryKeys.detail(goalId ?? 0),
     queryFn: ({ signal }) => ddayApi.get(goalId!, signal),
@@ -59,18 +93,23 @@ export default function NewTaskScreen() {
   const [isFinishing, setIsFinishing] = useState(false);
   const [notificationPromptTask, setNotificationPromptTask] = useState<TaskResponse | null>(null);
   const initialDate = params.date && isLocalDateString(params.date) ? params.date : undefined;
-  const initialType: TaskType | undefined =
-    params.type === 'SCHEDULE' || params.type === 'TODO' || params.type === 'IDEA'
+  usePreventRemove(Boolean(draft && createTask.isPending), () => {});
+  const initialType: TaskType | undefined = draft
+    ? 'SCHEDULE'
+    : params.type === 'SCHEDULE' || params.type === 'TODO' || params.type === 'IDEA'
       ? params.type
       : undefined;
   const autoFocusTitle =
+    Boolean(draft) ||
     isQuickCaptureEntry(params.quickCapture) ||
     (Platform.OS === 'web' && params.fromCalendar === '1');
   const leaveScreen = () => {
+    if (draft && saving.current) return;
     if (!closeSettings()) leaveNewTaskScreen(router);
   };
 
   const openTask = (task: TaskResponse) => {
+    if (!active.current) return;
     router.replace({ pathname: '/tasks/[taskId]', params: { taskId: String(task.id) } });
   };
 
@@ -79,6 +118,7 @@ export default function NewTaskScreen() {
     setUnlinkedTask(null);
     void Promise.all([initializeAppPreferences(), getNotificationPermissionState()])
       .then(async ([preferences, permissionState]) => {
+        if (!active.current) return;
         if (
           shouldPromptForNotificationPermission({
             platform: Platform.OS,
@@ -112,8 +152,14 @@ export default function NewTaskScreen() {
   const handleSubmit = (request: TaskUpsertRequest) => {
     if (hasGoalContext && !goalQuery.data) return;
     if (unlinkedTask || isFinishing || createTask.isPending || linkGoal.isPending) return;
+    if (saving.current) return;
+    saving.current = true;
     createTask.mutate(request, {
+      onError: () => {
+        saving.current = false;
+      },
       onSuccess: (task) => {
+        draft?.onSaved();
         if (goalId !== null) {
           setUnlinkedTask(task);
           connectTask(task);
@@ -212,6 +258,7 @@ export default function NewTaskScreen() {
             autoFocusTitle={autoFocusTitle}
             errorMessage={createTask.error?.message}
             initialDate={initialDate}
+            initialSchedule={draft?.schedule}
             initialType={initialType}
             isSubmitting={createTask.isPending}
             submitLabel="저장하기"

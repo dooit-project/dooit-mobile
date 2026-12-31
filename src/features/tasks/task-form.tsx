@@ -19,31 +19,23 @@ import {
   focusControl,
 } from '@/components/ui';
 import { radii, spacing, useAppTheme } from '@/theme';
-import type {
-  LocalDateString,
-  RecurrenceFrequency,
-  TaskResponse,
-  TaskType,
-  TaskUpsertRequest,
-} from '@/types';
+import type { LocalDateString, TaskResponse, TaskType, TaskUpsertRequest } from '@/types';
 import { taskLimits } from '@/types';
-import { isLocalDateString, toApiLocalDate } from '@/utils';
+import { toApiLocalDate } from '@/utils';
 
+import { getInitialRecurrenceValues } from './task-form-recurrence';
 import {
-  buildTaskRecurrenceRequest,
-  getInitialRecurrenceValues,
-  isValidRecurrenceInterval,
-  type RecurrenceMode,
-} from './task-form-recurrence';
+  buildTaskFormRequest,
+  type TaskFormValues,
+  type ValidationError,
+  type ValidationField,
+} from './task-form-request';
+import type { QuickSchedule } from './quick-schedule';
 import { TaskScheduleFields } from './task-schedule-fields';
-import { normalizeScheduleFormInput } from './task-form-schedule';
 import {
-  buildTaskNotificationFields,
   getInitialTaskNotificationTiming,
   taskNotificationTimingOptions,
-  type TaskNotificationTiming,
 } from './task-notification-timing';
-import { parseEstimatedDurationMinutes } from './task-duration';
 import { useTaskDraftChange } from './use-task-draft-change';
 import { TaskFormPropertyRow } from './task-form-property-row';
 import {
@@ -51,31 +43,6 @@ import {
   getRecurrenceFormLabel,
   type TaskFormSetting,
 } from './task-form-settings';
-
-type TaskFormValues = {
-  title: string;
-  description: string;
-  category: string;
-  estimatedDurationMinutes: string;
-  type: TaskType;
-  allDay: boolean;
-  scheduleDate: string;
-  startTime: string;
-  endTime: string;
-  recurrenceMode: RecurrenceMode;
-  recurrenceFrequency: RecurrenceFrequency;
-  recurrenceInterval: string;
-  notificationTiming: TaskNotificationTiming;
-};
-
-type ValidationField =
-  | 'title'
-  | 'scheduleDate'
-  | 'startTime'
-  | 'endTime'
-  | 'estimatedDurationMinutes'
-  | 'recurrenceMode';
-type ValidationError = { field: ValidationField; message: string };
 
 export type TaskFormHandle = { closeSettings: () => boolean };
 
@@ -86,6 +53,7 @@ type TaskFormProps = {
   initialTask?: TaskResponse;
   initialDate?: LocalDateString;
   initialType?: TaskType;
+  initialSchedule?: QuickSchedule;
   submitLabel: string;
   isSubmitting?: boolean;
   errorMessage?: string | null;
@@ -113,6 +81,7 @@ export function TaskForm({
   initialTask,
   initialDate,
   initialType,
+  initialSchedule,
   submitLabel,
   isSubmitting = false,
   errorMessage,
@@ -126,7 +95,7 @@ export function TaskForm({
     const recurrence = getInitialRecurrenceValues(initialTask);
 
     return {
-      title: initialTask?.title ?? '',
+      title: initialTask?.title ?? initialSchedule?.title ?? '',
       description: initialTask?.description ?? '',
       category: initialTask?.category ?? '',
       estimatedDurationMinutes: initialTask?.estimatedDurationMinutes
@@ -138,9 +107,10 @@ export function TaskForm({
         initialTask?.startAt?.slice(0, 10) ??
         initialTask?.targetDate ??
         initialTask?.plannedDate ??
+        initialSchedule?.date ??
         initialDate ??
         toApiLocalDate(),
-      startTime: initialTask?.startAt?.slice(11, 16) ?? '09:00',
+      startTime: initialTask?.startAt?.slice(11, 16) ?? initialSchedule?.startTime ?? '09:00',
       endTime: initialTask?.endAt?.slice(11, 16) ?? '',
       recurrenceMode: recurrence.mode,
       recurrenceFrequency: recurrence.customFrequency,
@@ -188,6 +158,7 @@ export function TaskForm({
   const [validationError, setValidationError] = useState<ValidationError | null>(null);
   const validationId = useId();
   const titleRef = useRef<TextInput>(null);
+  const descriptionRef = useRef<TextInput>(null);
   const dateRef = useRef<TextInput>(null);
   const startRef = useRef<TextInput>(null);
   const endRef = useRef<TextInput>(null);
@@ -221,6 +192,7 @@ export function TaskForm({
       else {
         const controls = {
           title: titleRef,
+          description: descriptionRef,
           scheduleDate: dateRef,
           startTime: startRef,
           endTime: endRef,
@@ -232,7 +204,7 @@ export function TaskForm({
     return () => cancelAnimationFrame(frame);
   }, [validationError]);
   const reportValidationError = (field: ValidationField, message: string) => {
-    if (field === 'estimatedDurationMinutes') setIsDetailsExpanded(true);
+    if (field === 'description' || field === 'estimatedDurationMinutes') setIsDetailsExpanded(true);
     setValidationError({ field, message });
   };
   const validationProps = (field: ValidationField) => ({
@@ -266,95 +238,17 @@ export function TaskForm({
   };
 
   const handleSubmit = () => {
-    const title = values.title.trim();
-    const description = values.description.trim();
-    const category = values.category.trim();
-
-    if (!title) {
-      reportValidationError('title', '제목을 입력해 주세요.');
+    const result = buildTaskFormRequest(
+      values,
+      initialValues,
+      Boolean(initialTask),
+      initialTask?.hasImage,
+    );
+    if (!result.ok) {
+      reportValidationError(result.field, result.message);
       return;
     }
-
-    const schedule = isSchedule
-      ? normalizeScheduleFormInput({
-          allDay: values.allDay,
-          date: values.scheduleDate,
-          startTime: values.startTime,
-          endTime: values.endTime,
-        })
-      : null;
-
-    if (schedule && !schedule.ok) {
-      reportValidationError(
-        schedule.field === 'date' ? 'scheduleDate' : schedule.field,
-        schedule.message,
-      );
-      return;
-    }
-
-    if (isSchedule && values.recurrenceMode !== 'NONE') {
-      if (!isLocalDateString(values.scheduleDate)) {
-        reportValidationError(
-          'scheduleDate',
-          '반복 기준 날짜를 YYYY-MM-DD 형식으로 입력해 주세요.',
-        );
-        return;
-      }
-
-      if (
-        values.recurrenceMode === 'CUSTOM' &&
-        !isValidRecurrenceInterval(values.recurrenceInterval)
-      ) {
-        reportValidationError(
-          'recurrenceMode',
-          '반복 간격은 1부터 99 사이의 숫자로 입력해 주세요.',
-        );
-        return;
-      }
-    }
-
-    const estimatedDuration = parseEstimatedDurationMinutes(values.estimatedDurationMinutes);
-    if (!estimatedDuration.ok) {
-      reportValidationError(
-        'estimatedDurationMinutes',
-        '예상 시간은 5분 이상 1440분 이하로 입력해 주세요.',
-      );
-      return;
-    }
-
-    const recurrence =
-      isSchedule && isLocalDateString(values.scheduleDate)
-        ? buildTaskRecurrenceRequest(
-            {
-              mode: values.recurrenceMode,
-              customFrequency: values.recurrenceFrequency,
-              customInterval: values.recurrenceInterval,
-            },
-            values.scheduleDate,
-          )
-        : null;
-    const notification = schedule
-      ? buildTaskNotificationFields(values.notificationTiming, schedule.startAt, schedule.allDay)
-      : { notificationEnabled: false, notifyAt: null };
-
-    onSubmit({
-      title,
-      description: description || null,
-      category: category || null,
-      estimatedDurationMinutes: estimatedDuration.value,
-      type: values.type,
-      allDay: schedule?.allDay ?? false,
-      startAt: schedule?.startAt ?? null,
-      endAt: schedule?.endAt ?? null,
-      recurrence:
-        initialTask &&
-        values.recurrenceMode === initialValues.recurrenceMode &&
-        values.recurrenceFrequency === initialValues.recurrenceFrequency &&
-        values.recurrenceInterval === initialValues.recurrenceInterval
-          ? undefined
-          : recurrence,
-      ...notification,
-    });
+    onSubmit(result.request);
   };
 
   return (
@@ -512,9 +406,11 @@ export function TaskForm({
                 </AppText>
               </View>
               <TextField
+                ref={descriptionRef}
+                {...validationProps('description')}
                 accessibilityLabel="Task 설명"
                 editable={!isSubmitting}
-                maxLength={taskLimits.description}
+                maxLength={initialTask?.hasImage ? undefined : taskLimits.description}
                 multiline
                 onChangeText={(value) => updateField('description', value)}
                 placeholder="필요한 맥락이나 다음 행동"
@@ -523,6 +419,7 @@ export function TaskForm({
                 textAlignVertical="top"
                 value={values.description}
               />
+              {fieldError('description')}
             </View>
           ) : null}
 

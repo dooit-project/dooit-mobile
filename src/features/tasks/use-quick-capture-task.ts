@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { requestTaskNotificationSync } from '@/features/notifications';
-import type { TaskQuickCaptureRequest } from '@/types';
+import type { AuthenticatedUserResponse, TaskQuickCaptureRequest } from '@/types';
 
 import { taskApi } from './task-api';
 import { cacheCreatedTask } from './task-cache';
@@ -12,7 +12,10 @@ export function useQuickCaptureTask() {
 
   return useMutation({
     mutationFn: (request: TaskQuickCaptureRequest) => taskApi.quickCapture(request),
-    onSuccess: (response) => {
+    onMutate: () => queryClient.getQueryData<AuthenticatedUserResponse>(['auth', 'me'])?.id,
+    onSuccess: (response, _request, ownerId) => {
+      if (queryClient.getQueryData<AuthenticatedUserResponse>(['auth', 'me'])?.id !== ownerId)
+        return;
       cacheCreatedTask(queryClient, response.task);
       void queryClient.invalidateQueries({ queryKey: taskQueryKeys.all });
       requestTaskNotificationSync();

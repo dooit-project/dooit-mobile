@@ -1,4 +1,4 @@
-export type WorkspaceSection = 'tasks' | 'ddays' | 'members';
+export type WorkspaceSection = 'tasks' | 'notes' | 'ddays' | 'members';
 
 export type WorkspaceFeature = WorkspaceSection | 'sharedTemplates' | 'serverPushSettings';
 
@@ -7,6 +7,7 @@ type WorkspaceFeatureStatus = 'available' | 'contract-required';
 export const workspaceFeatureStatus: Readonly<Record<WorkspaceFeature, WorkspaceFeatureStatus>> =
   Object.freeze({
     tasks: 'available',
+    notes: 'available',
     ddays: 'available',
     members: 'available',
     sharedTemplates: 'contract-required',
@@ -15,6 +16,7 @@ export const workspaceFeatureStatus: Readonly<Record<WorkspaceFeature, Workspace
 
 const workspaceSections: readonly { value: WorkspaceSection; label: string }[] = [
   { value: 'tasks', label: '일정' },
+  { value: 'notes', label: '노트' },
   { value: 'ddays', label: 'D-Day' },
   { value: 'members', label: '멤버' },
 ];

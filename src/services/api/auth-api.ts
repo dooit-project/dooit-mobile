@@ -12,26 +12,16 @@ import type {
 } from '@/types';
 
 import { apiClient } from './api-client';
+import { getRefreshToken } from './auth-token-store';
 import {
-  clearSessionCredential,
-  getRefreshToken,
-  setAuthAccountType,
-  setAuthEmail,
-  setSessionCredential,
-} from './auth-token-store';
+  bindSession,
+  captureSession,
+  changeSession,
+  clearSession,
+  saveSession,
+} from './auth-session';
 
 const AUTH_PATH = '/api/v1/auth';
-
-async function persistTokenResponse(response: TokenResponse) {
-  await setSessionCredential({
-    accessToken: response.accessToken,
-    accessTokenExpiresAt: response.expiresAt,
-    refreshToken: response.refreshToken,
-    refreshTokenExpiresAt: response.refreshExpiresAt,
-  });
-  await setAuthAccountType(response.user.accountType);
-  await setAuthEmail(response.user.accountType === 'REGISTERED' ? response.user.email : null);
-}
 
 export function isTokenResponse(response: UserResponse | TokenResponse): response is TokenResponse {
   return 'accessToken' in response;
@@ -39,44 +29,51 @@ export function isTokenResponse(response: UserResponse | TokenResponse): respons
 
 export const authApi = {
   async guest(signal?: AbortSignal) {
+    const session = captureSession();
     const response = await apiClient.post<TokenResponse>(`${AUTH_PATH}/guest`, undefined, {
       signal,
     });
-    await persistTokenResponse(response);
+    await saveSession(session, response);
     return response;
   },
 
   async refreshGuest(signal?: AbortSignal) {
+    const session = captureSession();
     const refreshToken = getRefreshToken();
     const response = await apiClient.post<TokenResponse>(
       `${AUTH_PATH}/guest/refresh`,
       refreshToken ? { refreshToken } : undefined,
       { signal },
     );
-    await persistTokenResponse(response);
+    await saveSession(session, response, true);
     return response;
   },
 
   async register(request: RegisterRequest, signal?: AbortSignal) {
+    const session = captureSession();
     const response = await apiClient.post<UserResponse | TokenResponse>(
       `${AUTH_PATH}/register`,
       request,
       { signal },
     );
     if (isTokenResponse(response)) {
-      await persistTokenResponse(response);
+      await saveSession(session, response);
     }
     return response;
   },
 
   async login(request: LoginRequest, signal?: AbortSignal) {
+    const session = captureSession();
     const response = await apiClient.post<TokenResponse>(`${AUTH_PATH}/login`, request, { signal });
-    await persistTokenResponse(response);
+    await saveSession(session, response);
     return response;
   },
 
-  me(signal?: AbortSignal) {
-    return apiClient.get<AuthenticatedUserResponse>(`${AUTH_PATH}/me`, { signal });
+  async me(signal?: AbortSignal) {
+    const session = captureSession();
+    const user = await apiClient.get<AuthenticatedUserResponse>(`${AUTH_PATH}/me`, { signal });
+    bindSession(session, user);
+    return user;
   },
 
   requestPasswordReset(request: PasswordResetRequest, signal?: AbortSignal) {
@@ -104,6 +101,7 @@ export const authApi = {
   },
 
   async logout(signal?: AbortSignal) {
+    const session = changeSession(true);
     const refreshToken = getRefreshToken();
     try {
       await apiClient.post<null>(
@@ -112,7 +110,7 @@ export const authApi = {
         { signal },
       );
     } finally {
-      await clearSessionCredential();
+      await clearSession(session);
     }
   },
 

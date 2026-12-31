@@ -43,3 +43,6 @@ export {
   useWorkspaceMembers,
   useWorkspaces,
 } from './use-workspaces';
+
+export { workspaceNoteApi } from './workspace-note-api';
+export { useWorkspaceNotes } from './use-workspace-notes';

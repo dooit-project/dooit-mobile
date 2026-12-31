@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { assertSession, getSession, isCurrentSession } from '@/services/api/auth-session';
 import { ddayQueryKeys } from '@/features/dday/dday-query-keys';
 import { goalOccurrenceQueryKeys } from '@/features/goals/goal-plan-query-keys';
 import { goalJourneyQueryKeys } from '@/features/goals/goal-journey-query-keys';
@@ -13,12 +14,17 @@ import { taskQueryKeys } from './task-query-keys';
 
 export function useReopenTask(date: LocalDateString) {
   const queryClient = useQueryClient();
+  const session = getSession();
 
   return useMutation({
     retry: false,
     onMutate: () => ({ ownerId: queryClient.getQueryData<{ id: number }>(['auth', 'me'])?.id }),
-    mutationFn: (taskId: number) => taskApi.reopenToday(taskId, date),
+    mutationFn: (taskId: number) => {
+      assertSession(session);
+      return taskApi.reopenToday(taskId, date);
+    },
     onSuccess: (reopenedTask, _variables, context) => {
+      if (!isCurrentSession(session)) return;
       if (
         !context?.ownerId ||
         queryClient.getQueryData<{ id: number }>(['auth', 'me'])?.id !== context.ownerId ||
@@ -39,6 +45,7 @@ export function useReopenTask(date: LocalDateString) {
       void queryClient.invalidateQueries({ queryKey: ddayQueryKeys.all });
     },
     onSettled: async (_data, _error, _taskId, context) => {
+      if (!isCurrentSession(session)) return;
       if (
         !context?.ownerId ||
         queryClient.getQueryData<{ id: number }>(['auth', 'me'])?.id !== context.ownerId ||

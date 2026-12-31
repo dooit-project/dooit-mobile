@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 
+import { captureSession, isCurrentSession } from '@/services/api/auth-session';
 import { taskApi } from '@/features/tasks/task-api';
 import type { TaskNotificationCandidateResponse } from '@/types';
 import { shiftLocalDate, toApiLocalDate } from '@/utils';
@@ -27,6 +28,13 @@ type NotificationCancelDependencies = {
   cancel: (identifier: string) => Promise<void>;
 };
 
+// A rejected OS call must not leave sibling writes running into the next reconciliation.
+async function finishWrites(writes: Promise<void>[]) {
+  const results = await Promise.allSettled(writes);
+  const failure = results.find((result) => result.status === 'rejected');
+  if (failure) throw failure.reason;
+}
+
 export async function cancelManagedTaskNotifications(
   dependencies?: NotificationCancelDependencies,
 ) {
@@ -38,7 +46,7 @@ export async function cancelManagedTaskNotifications(
   const scheduled = await resolvedDependencies.getScheduled();
   const managed = scheduled.filter((notification) => notification.source === NOTIFICATION_SOURCE);
 
-  await Promise.all(
+  await finishWrites(
     managed.map((notification) => resolvedDependencies.cancel(notification.identifier)),
   );
   return managed.length;
@@ -84,8 +92,10 @@ export async function reconcileTaskNotifications(
     return true;
   });
 
-  await Promise.all(stale.map((notification) => dependencies.cancel(notification.identifier)));
-  await Promise.all([...pending.values()].map(({ candidate }) => dependencies.schedule(candidate)));
+  await finishWrites(stale.map((notification) => dependencies.cancel(notification.identifier)));
+  await finishWrites(
+    [...pending.values()].map(({ candidate }) => dependencies.schedule(candidate)),
+  );
 
   return {
     cancelled: stale.length,
@@ -107,26 +117,42 @@ export function getTaskNotificationFingerprint(candidate: TaskNotificationCandid
     : '';
 }
 
-export async function syncUpcomingTaskNotifications(now = new Date()) {
+type NativeTaskNotifications = Pick<
+  typeof import('expo-notifications'),
+  | 'getPermissionsAsync'
+  | 'getAllScheduledNotificationsAsync'
+  | 'scheduleNotificationAsync'
+  | 'cancelScheduledNotificationAsync'
+  | 'SchedulableTriggerInputTypes'
+>;
+
+export async function syncUpcomingTaskNotifications(
+  now = new Date(),
+  native?: NativeTaskNotifications,
+) {
   if (Platform.OS !== 'android' && Platform.OS !== 'ios') {
     return { cancelled: 0, scheduled: 0, kept: 0 };
   }
 
+  const session = captureSession();
   const from = toApiLocalDate(now);
   const to = shiftLocalDate(from, NOTIFICATION_WINDOW_DAYS);
   if (!to) {
     return { cancelled: 0, scheduled: 0, kept: 0 };
   }
 
-  const Notifications = await import('expo-notifications');
+  const Notifications = native ?? (await import('expo-notifications'));
   const permissions = await Notifications.getPermissionsAsync();
-  if (!permissions.granted) {
+  if (!permissions.granted || !isCurrentSession(session)) {
     return { cancelled: 0, scheduled: 0, kept: 0 };
   }
 
   const candidates = await taskApi.getNotificationCandidates(from, to);
+  if (!isCurrentSession(session)) return { cancelled: 0, scheduled: 0, kept: 0 };
   return reconcileTaskNotifications(
-    candidates,
+    candidates.filter(
+      (candidate) => !candidate.task.hasImage || session.owner?.accountType === 'REGISTERED',
+    ),
     {
       getScheduled: async () => {
         const scheduled = await Notifications.getAllScheduledNotificationsAsync();
@@ -136,14 +162,17 @@ export async function syncUpcomingTaskNotifications(now = new Date()) {
           fingerprint: notification.content.data?.fingerprint,
         }));
       },
-      cancel: (identifier) => Notifications.cancelScheduledNotificationAsync(identifier),
+      cancel: async (identifier) => {
+        if (isCurrentSession(session))
+          await Notifications.cancelScheduledNotificationAsync(identifier);
+      },
       schedule: async (candidate) => {
         const delivery = getTaskNotificationDelivery(candidate);
-        if (!delivery) {
+        if (!delivery || !isCurrentSession(session)) {
           return;
         }
 
-        await Notifications.scheduleNotificationAsync({
+        const scheduled = await Notifications.scheduleNotificationAsync({
           identifier: candidate.notificationKey,
           content: {
             title: delivery.title,
@@ -160,6 +189,8 @@ export async function syncUpcomingTaskNotifications(now = new Date()) {
             channelId: Platform.OS === 'android' ? 'tasks' : undefined,
           },
         });
+        if (!isCurrentSession(session))
+          await Notifications.cancelScheduledNotificationAsync(scheduled);
       },
     },
     now,

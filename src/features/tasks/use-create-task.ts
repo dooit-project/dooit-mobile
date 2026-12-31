@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { requestTaskNotificationSync } from '@/features/notifications';
-import type { TaskUpsertRequest } from '@/types';
+import type { AuthenticatedUserResponse, TaskUpsertRequest } from '@/types';
 
 import { taskApi } from './task-api';
 import { cacheCreatedTask } from './task-cache';
@@ -12,7 +12,10 @@ export function useCreateTask() {
 
   return useMutation({
     mutationFn: (request: TaskUpsertRequest) => taskApi.create(request),
-    onSuccess: (createdTask) => {
+    onMutate: () => queryClient.getQueryData<AuthenticatedUserResponse>(['auth', 'me'])?.id,
+    onSuccess: (createdTask, _request, ownerId) => {
+      if (queryClient.getQueryData<AuthenticatedUserResponse>(['auth', 'me'])?.id !== ownerId)
+        return;
       cacheCreatedTask(queryClient, createdTask);
       void queryClient.invalidateQueries({ queryKey: taskQueryKeys.all });
       requestTaskNotificationSync();

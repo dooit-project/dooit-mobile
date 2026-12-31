@@ -1,5 +1,14 @@
 import { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
-import { Keyboard, Modal, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import {
+  Keyboard,
+  Modal,
+  Platform,
+  Pressable,
+  StyleSheet,
+  TextInput,
+  View,
+  ScrollView,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
@@ -17,6 +26,7 @@ import { formatDdayTargetDateInput } from '@/features/dday/dday-validation';
 import { getUserFacingApiErrorMessage } from '@/services/api';
 import { useAppToday } from '@/services/time/use-app-today';
 import { palette, radii, spacing, useAppTheme, useMobileLayout } from '@/theme';
+import { isLocalDateString } from '@/utils';
 import { TaskFormPropertyRow } from '@/features/tasks/task-form-property-row';
 import type { GoalPlanResponse, GoalPlanStatus } from '@/types';
 
@@ -73,6 +83,7 @@ export function GoalPlanForm({
   const [setting, setSetting] = useState<'days' | 'startDate' | null>(null);
   const [discard, setDiscard] = useState(false);
   const [initial] = useState(() => initialGoalPlanValues(today, plan));
+  const scrollRef = useRef<ScrollView>(null);
   const actionRef = useRef<TextInput>(null);
   const fields = useRef<Partial<Record<keyof GoalPlanValues, TextInput | null>>>({});
   const [errorField, setErrorField] = useState<keyof GoalPlanValues | null>(null);
@@ -101,7 +112,21 @@ export function GoalPlanForm({
         element?.focus({ preventScroll: true });
         const id = element?.getAttribute('aria-describedby');
         const explanation = id ? document.getElementById(id) : null;
-        (explanation?.parentElement ?? element)?.scrollIntoView({ block: 'nearest' });
+        const scroller = scrollRef.current?.getScrollableNode() as HTMLElement | undefined;
+        if (element && scroller) {
+          const visible = scroller.getBoundingClientRect();
+          const controlBounds = element.getBoundingClientRect();
+          const explanationBounds = explanation?.getBoundingClientRect();
+          const top = Math.min(controlBounds.top, explanationBounds?.top ?? controlBounds.top);
+          const bottom = Math.max(
+            controlBounds.bottom,
+            explanationBounds?.bottom ?? controlBounds.bottom,
+          );
+          // Scroll only the sheet body. Keep the control and its explanation together.
+          const offset =
+            top < visible.top ? top - visible.top : Math.max(0, bottom - visible.bottom);
+          scroller.scrollTop += offset;
+        }
       } else control?.focus();
     });
     return () => cancelAnimationFrame(frame);
@@ -112,8 +137,23 @@ export function GoalPlanForm({
   const locked = busy || confirmation !== null || blocked;
   const update = (field: keyof GoalPlanValues, value: string) => {
     setValues((old) => ({ ...old, [field]: value }));
-    setError(null);
+    clearFieldError(field);
   };
+  function clearFieldError(field: keyof GoalPlanValues) {
+    if (errorField !== field) return;
+    setError(null);
+    setErrorField(null);
+  }
+  function finishSetting(field: 'days' | 'startDate', cancel = false) {
+    const restored = cancel ? settingsOriginal.current[field] : values[field];
+    if (cancel) setValues((old) => ({ ...old, [field]: restored }));
+    if (
+      field === 'days' ? (restored as string[]).length > 0 : isLocalDateString(restored as string)
+    )
+      clearFieldError(field);
+    setSetting(null);
+    actionRef.current?.focus();
+  }
   async function save() {
     if (submitting.current || blocked) return;
     let request: ReturnType<typeof buildGoalPlanRequest>;
@@ -158,6 +198,7 @@ export function GoalPlanForm({
     <PlanErrorContext.Provider value={{ field: errorField, message: error }}>
       <Modal transparent animationType="slide" onRequestClose={close}>
         <DetailSheet
+          scrollRef={scrollRef}
           collapsedHeight="70%"
           expanded={
             advanced ||
@@ -291,42 +332,28 @@ export function GoalPlanForm({
                             accessibilityLabel={`${day.label}요일`}
                             accessibilityState={{ selected: values.days.includes(day.value) }}
                             variant={values.days.includes(day.value) ? 'secondary' : 'ghost'}
-                            onPress={() =>
+                            onPress={() => {
+                              clearFieldError('days');
                               setValues((old) => ({
                                 ...old,
                                 days: old.days.includes(day.value)
                                   ? old.days.filter((value) => value !== day.value)
                                   : [...old.days, day.value],
-                              }))
-                            }
+                              }));
+                            }}
                           >
                             {day.label}
                           </Button>
                         ))}
                       </View>
                     </View>
-                    <Button
-                      variant="secondary"
-                      onPress={() => {
-                        setSetting(null);
-                        actionRef.current?.focus();
-                      }}
-                    >
+                    <Button variant="secondary" onPress={() => finishSetting('days')}>
                       완료
                     </Button>
                     <Button
                       variant="ghost"
                       disabled={locked}
-                      onPress={() => {
-                        setValues((old) => ({
-                          ...old,
-                          ...(setting === 'days'
-                            ? { days: settingsOriginal.current.days }
-                            : { startDate: settingsOriginal.current.startDate }),
-                        }));
-                        setSetting(null);
-                        actionRef.current?.focus();
-                      }}
+                      onPress={() => finishSetting('days', true)}
                     >
                       설정 변경 취소
                     </Button>
@@ -362,26 +389,13 @@ export function GoalPlanForm({
                     <AppText variant="caption" tone="secondary">
                       반복 날짜 기준: {plan?.schedule.timeZone ?? 'Asia/Seoul'}
                     </AppText>
-                    <Button
-                      variant="secondary"
-                      onPress={() => {
-                        setSetting(null);
-                        actionRef.current?.focus();
-                      }}
-                    >
+                    <Button variant="secondary" onPress={() => finishSetting('startDate')}>
                       완료
                     </Button>
                     <Button
                       variant="ghost"
                       disabled={locked}
-                      onPress={() => {
-                        setValues((old) => ({
-                          ...old,
-                          startDate: settingsOriginal.current.startDate,
-                        }));
-                        setSetting(null);
-                        actionRef.current?.focus();
-                      }}
+                      onPress={() => finishSetting('startDate', true)}
                     >
                       설정 변경 취소
                     </Button>
@@ -575,6 +589,7 @@ export function GoalPlanForm({
                 <AppText variant="caption" tone="secondary">
                   입력 중인 내용 수정은 저장하지 않고 상태만 바꿔요.
                 </AppText>
+                {error && !errorField ? <InlineNotice tone="danger" message={error} /> : null}
                 <View style={styles.row}>
                   <Button
                     variant="ghost"

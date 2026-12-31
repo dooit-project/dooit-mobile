@@ -1,5 +1,5 @@
 import React from 'react';
-import { Switch, TextInput } from 'react-native';
+import { Platform, Switch, TextInput } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import { Button } from '@/components/ui';
 import type { RecurrenceEditScope, TaskResponse } from '@/types';
@@ -71,6 +71,25 @@ test('변경하지 않은 저장은 API 요청 없이 상세로 복귀하고 원
   save();
   expect(cancel).toHaveBeenCalledTimes(1);
   expect(submit).not.toHaveBeenCalled();
+});
+
+test('Web 종일 스위치는 행에서만 조작하고 Space 반복을 무시한다', () => {
+  const platform = jest.replaceProperty(Platform, 'OS', 'web');
+  try {
+    mount();
+    const row = () => screen.root.findAllByProps({ accessibilityLabel: '종일 일정 여부' })[0];
+    expect(row().findAllByProps({ inert: true }).length).toBeGreaterThan(0);
+    const event = { key: ' ', preventDefault: jest.fn(), stopPropagation: jest.fn() };
+    act(() => row().props.onKeyDownCapture(event));
+    expect(event.preventDefault).toHaveBeenCalled();
+    expect(row().props['aria-checked']).toBe(true);
+    act(() => row().props.onKeyDownCapture({ ...event, repeat: true }));
+    expect(row().props['aria-checked']).toBe(true);
+    act(() => row().props.onPress());
+    expect(row().props['aria-checked']).toBe(false);
+  } finally {
+    platform.restore();
+  }
 });
 
 test('잘못된 날짜를 고친 후 원문과 알림 off를 보존해 제출한다', () => {

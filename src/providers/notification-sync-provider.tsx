@@ -1,7 +1,7 @@
 import type { PropsWithChildren } from 'react';
 import type { Href } from 'expo-router';
 import { useRouter } from 'expo-router';
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import { AppState, Platform } from 'react-native';
 
 import {
@@ -18,18 +18,20 @@ type NotificationSync = () => Promise<unknown>;
 
 export function createNotificationSyncRunner(sync: NotificationSync) {
   let inFlight: Promise<void> | null = null;
+  let changed = false;
 
-  return () => {
-    if (inFlight) {
-      return inFlight;
-    }
+  async function drain() {
+    do {
+      changed = false;
+      await sync().catch(() => undefined);
+    } while (changed);
+    inFlight = null;
+  }
 
-    inFlight = sync()
-      .then(() => undefined)
-      .catch(() => undefined)
-      .finally(() => {
-        inFlight = null;
-      });
+  return (reason: 'active' | 'change' = 'active') => {
+    // Activation can share the current snapshot. Mutations invalidate it, even during a rerun.
+    if (reason === 'change') changed = true;
+    inFlight ??= drain();
 
     return inFlight;
   };
@@ -37,34 +39,6 @@ export function createNotificationSyncRunner(sync: NotificationSync) {
 
 export function NotificationSyncProvider({ children }: PropsWithChildren) {
   const router = useRouter();
-  const runSync = useMemo(
-    () =>
-      createNotificationSyncRunner(async () => {
-        await Promise.all([syncUpcomingTaskNotifications(), syncUpcomingWorkspaceNotifications()]);
-      }),
-    [],
-  );
-
-  useEffect(() => {
-    if (Platform.OS === 'web') {
-      return;
-    }
-
-    void runSync();
-    const unsubscribeTaskChanges = subscribeTaskNotificationSync(() => {
-      void runSync();
-    });
-    const subscription = AppState.addEventListener('change', (state) => {
-      if (state === 'active') {
-        void runSync();
-      }
-    });
-
-    return () => {
-      unsubscribeTaskChanges();
-      subscription.remove();
-    };
-  }, [runSync]);
 
   useEffect(() => {
     if (Platform.OS === 'web') {
@@ -72,27 +46,44 @@ export function NotificationSyncProvider({ children }: PropsWithChildren) {
     }
 
     let currentToken = getAccessToken();
-    return subscribeAccessToken((nextToken) => {
-      if (nextToken === currentToken) {
-        return;
+    let resetAccount = false;
+    const runSync = createNotificationSyncRunner(async () => {
+      if (resetAccount) {
+        resetAccount = false;
+        await Promise.allSettled([
+          cancelManagedTaskNotifications(),
+          cancelManagedWorkspaceNotifications(),
+        ]);
       }
-
-      const hadPreviousAccount = Boolean(currentToken);
+      if (!getAccessToken() || resetAccount) return;
+      await Promise.allSettled([
+        syncUpcomingTaskNotifications(),
+        syncUpcomingWorkspaceNotifications(),
+      ]);
+    });
+    const unsubscribeAccount = subscribeAccessToken((nextToken) => {
+      if (nextToken === currentToken) return;
+      // Retire outstanding OS writes before clearing the old account and reading the new one.
+      if (currentToken) resetAccount = true;
       currentToken = nextToken;
-
-      if (hadPreviousAccount) {
-        void Promise.all([cancelManagedTaskNotifications(), cancelManagedWorkspaceNotifications()])
-          .catch(() => undefined)
-          .then(() => {
-            if (nextToken) {
-              return runSync();
-            }
-          });
-      } else if (nextToken) {
+      void runSync('change');
+    });
+    const unsubscribeTaskChanges = subscribeTaskNotificationSync(() => {
+      void runSync('change');
+    });
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') {
         void runSync();
       }
     });
-  }, [runSync]);
+    void runSync();
+
+    return () => {
+      unsubscribeAccount();
+      unsubscribeTaskChanges();
+      subscription.remove();
+    };
+  }, []);
 
   useEffect(() => {
     if (Platform.OS === 'web') {

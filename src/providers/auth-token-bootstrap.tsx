@@ -14,6 +14,8 @@ import {
   initializeRefreshCredential,
   subscribeAccessToken,
 } from '@/services/api';
+import { discardPendingPhoto } from '@/features/today/pick-inbox-photo';
+import { getSession, matchesOwner } from '@/services/api/auth-session';
 import { completeOnboarding } from '@/services/preferences';
 import { spacing } from '@/theme';
 import type { AuthenticatedUserResponse } from '@/types';
@@ -86,7 +88,9 @@ const defaultDependencies: BootstrapDependencies = {
   initializeRefreshCredential,
   getCurrentUser: () => authApi.me(),
   refreshGuest: () => authApi.refreshGuest(),
-  cacheUser: (user) => queryClient.setQueryData(['auth', 'me'], user),
+  cacheUser: (user) => {
+    if (matchesOwner(getSession(), user)) queryClient.setQueryData(['auth', 'me'], user);
+  },
 };
 
 export async function bootstrapAuthSession(dependencies = defaultDependencies) {
@@ -134,6 +138,9 @@ export function AuthTokenBootstrap({ children }: PropsWithChildren) {
   const [guestErrorMessage, setGuestErrorMessage] = useState<string | null>(null);
   const [retryKey, setRetryKey] = useState(0);
   const lastGuestRefreshAttemptAt = useRef(0);
+  useEffect(() => {
+    void discardPendingPhoto().catch(() => undefined);
+  }, []);
 
   useEffect(() => {
     let mounted = true;

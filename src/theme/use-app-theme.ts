@@ -1,18 +1,25 @@
-import { useSyncExternalStore } from 'react';
+import { useLayoutEffect, useSyncExternalStore } from 'react';
 import { Appearance, Platform, useColorScheme } from 'react-native';
 
 import { darkTheme, lightTheme } from './theme';
 
-// RN Web re-subscribes each component after every render. A parent update can
-// remove child listeners during the same media event. Read one live snapshot.
+// A resize can coalesce the media event. Publish one shared snapshot so that
+// editing a single field cannot move just its subtree to the new palette.
 const subscribers = new Set<() => void>();
 let subscription: ReturnType<typeof Appearance.addChangeListener> | undefined;
+let scheme = Platform.OS === 'web' ? Appearance.getColorScheme() : 'light';
+const getSnapshot = () => scheme;
+
+function syncScheme() {
+  const next = Appearance.getColorScheme();
+  if (scheme === next) return;
+  scheme = next;
+  for (const listener of [...subscribers]) listener();
+}
 
 function subscribeWeb(notify: () => void) {
   subscribers.add(notify);
-  subscription ??= Appearance.addChangeListener(() => {
-    for (const listener of [...subscribers]) listener();
-  });
+  subscription ??= Appearance.addChangeListener(syncScheme);
   return () => {
     subscribers.delete(notify);
     if (subscribers.size === 0) {
@@ -23,7 +30,9 @@ function subscribeWeb(notify: () => void) {
 }
 
 function useWebScheme() {
-  return useSyncExternalStore(subscribeWeb, Appearance.getColorScheme, () => 'light');
+  const snapshot = useSyncExternalStore(subscribeWeb, getSnapshot, () => 'light');
+  useLayoutEffect(syncScheme);
+  return snapshot;
 }
 
 const useSystemScheme = Platform.OS === 'web' ? useWebScheme : useColorScheme;

@@ -132,3 +132,4 @@ export type {
   WorkspaceResponse,
   WorkspaceRole,
 } from './workspace';
+export * from './workspace-note';

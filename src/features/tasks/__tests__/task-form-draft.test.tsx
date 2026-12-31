@@ -1,5 +1,5 @@
 import React from 'react';
-import { Switch, TextInput } from 'react-native';
+import { Platform, Switch, TextInput, View } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import type { TaskResponse } from '@/types';
@@ -246,6 +246,41 @@ test('폼을 닫으면 부모의 초안 상태를 해제한다', () => {
   expect(report).toHaveBeenLastCalledWith(false);
 });
 
+test.each([false, true])(
+  '선택 종료는 placeholder이며 비우면 null로 저장한다 (입력 후 지우기 %s)',
+  (entered) => {
+    const submit = jest.fn();
+    act(() => {
+      screen = create(
+        <TaskForm
+          initialType="SCHEDULE"
+          initialDate="2026-12-29"
+          submitLabel="저장하기"
+          onSubmit={submit}
+        />,
+      );
+    });
+    const title = input('Task 제목');
+    const end = input('일정 종료 시간');
+    expect(end.props.value).toBe('');
+    expect(end.props.placeholder).toBe('선택 안 함');
+    act(() => title.props.onChangeText('종료 없는 일정'));
+    if (entered) {
+      act(() => end.props.onChangeText('10:00'));
+      act(() => input('일정 종료 시간').props.onChangeText(''));
+    }
+    act(() =>
+      screen.root
+        .findAllByProps({ accessibilityLabel: '저장하기' })
+        .find((node) => node.props.onPress)!
+        .props.onPress(),
+    );
+    expect(submit).toHaveBeenCalledWith(
+      expect.objectContaining({ startAt: '2026-12-29T09:00:00', endAt: null }),
+    );
+  },
+);
+
 test('유형 선택 후 저장 계약과 일정으로 되돌렸을 때의 날짜·시간을 유지한다', () => {
   const submit = jest.fn();
   act(() => {
@@ -378,4 +413,167 @@ test('기본 화면에는 현재 값만 보이고 설정 이동·취소가 다�
       recurrence: undefined,
     }),
   );
+});
+
+test('날짜 주변 공백은 일반 일정에서 정규화하지만 반복 날짜 검사에는 원문을 사용한다', () => {
+  const { press, changeText, submit } = mount();
+  changeText('일정 날짜', ' 2026-10-25 ');
+  press('수정 완료');
+  expect(submit).toHaveBeenCalledTimes(1);
+  expect(submit.mock.calls[0][0]).toStrictEqual({
+    title: task.title,
+    description: null,
+    category: null,
+    estimatedDurationMinutes: null,
+    type: 'SCHEDULE',
+    allDay: false,
+    startAt: task.startAt,
+    endAt: task.endAt,
+    recurrence: undefined,
+    notificationEnabled: true,
+    notifyAt: null,
+  });
+  press('반복, 반복 없음, 변경');
+  press('매일 선택');
+  press('수정 완료');
+  expect(input('일정 날짜').props.accessibilityHint).toBe(
+    '반복 기준 날짜를 YYYY-MM-DD 형식으로 입력해 주세요.',
+  );
+  expect(submit).toHaveBeenCalledTimes(1);
+});
+
+test.each(['TODO', 'IDEA'] as const)(
+  '%s는 숨겨진 일정 값을 무시하고 정확한 키와 trim 값을 전송한다',
+  (type) => {
+    const submit = jest.fn();
+    act(() => {
+      screen = create(
+        <TaskForm
+          initialType={type}
+          initialSchedule={{
+            date: '잘못된 날짜',
+            startTime: '25:00',
+            title: '  제목  ',
+            label: '',
+          }}
+          submitLabel="저장하기"
+          onSubmit={submit}
+        />,
+      );
+    });
+    const press = (label: string) =>
+      act(() =>
+        screen.root
+          .findAllByProps({ accessibilityLabel: label })
+          .find((node) => node.props.onPress)!
+          .props.onPress(),
+      );
+    press('설명·추가 정보 보기');
+    act(() => input('Task 설명').props.onChangeText('  설명  '));
+    act(() => input('Task 카테고리').props.onChangeText('  업무  '));
+    act(() => input('예상 소요 시간(분)').props.onChangeText(' 5 '));
+    press('저장하기');
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(submit.mock.calls[0][0]).toStrictEqual({
+      title: '제목',
+      description: '설명',
+      category: '업무',
+      estimatedDurationMinutes: 5,
+      type,
+      allDay: false,
+      startAt: null,
+      endAt: null,
+      recurrence: null,
+      notificationEnabled: false,
+      notifyAt: null,
+    });
+  },
+);
+
+test('조회 갱신 후에도 최초 반복 기준과 비교하고 반복 해제는 명시적인 null을 전송한다', () => {
+  const initial = { ...task, recurrence: { frequency: 'WEEKLY', interval: 2 } } as TaskResponse;
+  const { press, render, submit } = mount(initial);
+  act(() =>
+    screen.update(
+      render({ ...initial, recurrence: { frequency: 'MONTHLY', interval: 3 } } as TaskResponse),
+    ),
+  );
+  press('수정 완료');
+  expect(submit.mock.calls[0][0]).toHaveProperty('recurrence', undefined);
+  press('반복, 2주마다, 변경');
+  press('반복 없음 선택');
+  press('수정 완료');
+  expect(submit.mock.calls[1][0]).toHaveProperty('recurrence', null);
+});
+
+test('접힌 시간 오류와 같은 오류의 재제출은 각각 펼친 입력 ref에 초점을 요청한다', () => {
+  act(() => {
+    screen = create(<TaskForm initialTask={task} submitLabel="수정 완료" onSubmit={jest.fn()} />);
+  });
+  const press = (label: string) =>
+    act(() =>
+      screen.root
+        .findAllByProps({ accessibilityLabel: label })
+        .find((node) => node.props.onPress)!
+        .props.onPress(),
+    );
+  press('설명·추가 정보 보기');
+  act(() => input('예상 소요 시간(분)').props.onChangeText('1'));
+  input('예상 소요 시간(분)').instance.focus.mockClear();
+  press('추가 정보 접기');
+  press('수정 완료');
+  const focus = input('예상 소요 시간(분)').instance.focus;
+  act(() => jest.runOnlyPendingTimers());
+  expect(focus).toHaveBeenCalledTimes(1);
+  expect(focus.mock.contexts[0]).toBe(input('예상 소요 시간(분)').instance);
+  press('수정 완료');
+  act(() => jest.runOnlyPendingTimers());
+  expect(focus).toHaveBeenCalledTimes(2);
+});
+
+test('반복 간격 오류는 반복 버튼 ref로 초점을 요청한다', () => {
+  const platform = jest.replaceProperty(Platform, 'OS', 'web');
+  try {
+    act(() => {
+      screen = create(
+        <TaskForm
+          initialTask={
+            { ...task, recurrence: { frequency: 'WEEKLY', interval: 100 } } as TaskResponse
+          }
+          submitLabel="수정 완료"
+          onSubmit={jest.fn()}
+        />,
+      );
+    });
+    const control = screen.root
+      .findAllByType(View)
+      .find((node) => node.props.accessibilityLabel === '반복, 100주마다, 변경')!.instance;
+    control.focus.mockClear();
+    act(() =>
+      screen.root
+        .findAllByProps({ accessibilityLabel: '수정 완료' })
+        .find((node) => node.props.onPress)!
+        .props.onPress(),
+    );
+    act(() => jest.runOnlyPendingTimers());
+    expect(control.focus).toHaveBeenCalledTimes(1);
+    expect(control.focus.mock.contexts[0]).toBe(control);
+  } finally {
+    platform.restore();
+  }
+});
+
+test('사진 설명 수정은 접어도 256단위를 거절하고 255단위 이모지와 양끝 공백을 보존한다', () => {
+  const { press, changeText, submit } = mount({ ...task, hasImage: true, description: '메모' });
+  const exact = '  ' + '📸'.repeat(126) + ' ';
+  changeText('Task 설명', exact + ' ');
+  press('추가 정보 접기');
+  press('수정 완료');
+  expect(input('Task 설명').props['aria-invalid']).toBe(true);
+  expect(input('Task 설명').props.value.length).toBe(256);
+  expect(submit).not.toHaveBeenCalled();
+  changeText('Task 설명', exact);
+  press('수정 완료');
+  expect(submit.mock.calls[0][0].description === exact).toBe(true);
+  expect(submit.mock.calls[0][0]).not.toHaveProperty('hasImage');
 });

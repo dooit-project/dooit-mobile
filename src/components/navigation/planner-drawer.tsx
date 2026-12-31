@@ -39,11 +39,9 @@ export const plannerDrawerGroups: DrawerItem[][] = [
   [{ href: '/search', icon: 'search', label: '검색' }],
   [
     {
-      href: { pathname: '/today/review', params: { focus: 'inbox' } },
+      href: '/today/inbox',
       icon: 'inbox',
       label: '기록함',
-      match: '/today/review',
-      focus: 'inbox',
     },
     {
       href: { pathname: '/today/review', params: { focus: 'stale' } },

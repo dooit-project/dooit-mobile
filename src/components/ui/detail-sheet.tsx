@@ -29,6 +29,7 @@ import { sizes, spacing, useAppTheme, useMobileLayout } from '@/theme';
 import { isolateModal } from './modal-isolation';
 
 let openingControl: HTMLElement | null = null;
+let sheetGeneration = 0;
 
 /** Capture the initiating control before the navigator hides its screen and blurs it. */
 export function useDetailSheetTriggerTracking() {
@@ -132,6 +133,7 @@ export function DetailSheet({
     if (Platform.OS !== 'web') return;
     const dialog = dialogRef.current as unknown as HTMLElement | null;
     if (!dialog) return;
+    const generation = ++sheetGeneration;
     const previous = openingControl ?? (document.activeElement as HTMLElement | null);
     openingControl = null;
     const releaseIsolation = isolateModal(dialog);
@@ -149,7 +151,10 @@ export function DetailSheet({
       );
     // Start at the dialog's reading position. Tab still reaches the controls in order.
     const focusFirst = () => dialog.focus({ preventScroll: true });
-    const frame = requestAnimationFrame(focusFirst);
+    const frame = requestAnimationFrame(() => {
+      // A fast Tab or a nested modal may already have chosen its control.
+      if (!modalActiveRef.current && !dialog.contains(document.activeElement)) focusFirst();
+    });
     const onKeyDown = (event: KeyboardEvent) => {
       // An active menu owns its first Escape and keyboard navigation.
       if (modalActiveRef.current || event.defaultPrevented || dialog.querySelector('[role="menu"]'))
@@ -165,7 +170,8 @@ export function DetailSheet({
           dialog.focus();
         } else if (
           (event.shiftKey && index <= 0) ||
-          (!event.shiftKey && index === elements.length - 1)
+          (!event.shiftKey &&
+            (document.activeElement === document.body || index === elements.length - 1))
         ) {
           event.preventDefault();
           elements[event.shiftKey ? elements.length - 1 : 0].focus();
@@ -186,10 +192,15 @@ export function DetailSheet({
       releaseIsolation();
       // The stack can reveal its previous screen after this route unmounts.
       const restore = (remaining: number) => {
+        // A newly mounted sheet owns its own reading position and row return.
+        if (generation !== sheetGeneration) return;
         const available = (element: HTMLElement) =>
           element.isConnected &&
           !element.closest('[inert], [aria-hidden="true"]') &&
           element.getClientRects().length > 0;
+        const focused = document.activeElement;
+        if (focused instanceof HTMLElement && focused !== document.body && available(focused))
+          return;
         const original =
           previous && previous !== document.body && available(previous) ? previous : null;
         const matching = returnLabelRef.current

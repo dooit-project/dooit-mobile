@@ -188,6 +188,8 @@ function ActionMenuOverlay({
   useEffect(() => {
     if (!ready || focusedOnce.current) return;
     const frame = requestAnimationFrame(() => {
+      // Navigation or direct focus can reach an item after this frame was queued.
+      if (focusedOnce.current) return;
       focusedOnce.current = true;
       focusControl(itemRefs.current[initialFocus === 'last' ? latest.current.items.length - 1 : 0]);
     });
@@ -322,7 +324,10 @@ function ActionMenuOverlay({
               accessibilityLabel={item.label}
               tabIndex={-1}
               onPress={() => choose(item)}
-              onFocus={() => setFocused(index)}
+              onFocus={() => {
+                focusedOnce.current = true;
+                setFocused(index);
+              }}
               onBlur={() => setFocused(null)}
               style={({ pressed }) => [
                 styles.item,

@@ -1,3 +1,6 @@
+import { getSession, saveSession, changeSession } from '@/services/api/auth-session';
+import { taskApi } from '@/features/tasks/task-api';
+import { Platform } from 'react-native';
 import type { TaskNotificationCandidateResponse, TaskResponse } from '@/types';
 
 import {
@@ -5,6 +8,7 @@ import {
   getTaskNotificationFingerprint,
   MAX_SCHEDULED_TASK_NOTIFICATIONS,
   reconcileTaskNotifications,
+  syncUpcomingTaskNotifications,
 } from '../sync-task-notifications';
 
 const task: TaskResponse = {
@@ -50,6 +54,31 @@ function candidate(
 }
 
 describe('task notification reconciliation', () => {
+  it('한 예약이 실패해도 다른 OS 예약이 끝나기 전에 다음 동기화를 시작하지 않는다', async () => {
+    let release!: () => void;
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const events: string[] = [];
+    const result = reconcileTaskNotifications(
+      [candidate(), candidate({ notificationKey: 'task:2', taskId: 2 })],
+      {
+        getScheduled: async () => [],
+        cancel: jest.fn(),
+        schedule: async (item) => {
+          if (item.taskId === 1) throw new Error('failed');
+          await pending;
+          events.push('scheduled');
+        },
+      },
+      new Date('2026-08-11T08:00:00'),
+    ).catch(() => events.push('failed'));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    release();
+    await result;
+    expect(events).toEqual(['scheduled', 'failed']);
+  });
+
   it('기존 Dooit 예약을 갱신하고 현재 후보를 예약한다', async () => {
     const cancel = jest.fn().mockResolvedValue(undefined);
     const schedule = jest.fn().mockResolvedValue(undefined);
@@ -225,5 +254,46 @@ describe('task notification reconciliation', () => {
 
     expect(cancel).toHaveBeenCalledTimes(1);
     expect(cancel).toHaveBeenCalledWith('task:1');
+  });
+});
+
+describe('사진 알림의 소유 세대', () => {
+  it('메모를 예약에 담지 않고 전환 중 마친 예약만 취소한다', async () => {
+    const initial = Platform.OS;
+    const cancel = jest.fn();
+    const schedule = jest.fn(async () => {
+      changeSession();
+      return 'late';
+    });
+    const native = {
+      getPermissionsAsync: async () => ({ granted: true }),
+      getAllScheduledNotificationsAsync: async () => [],
+      cancelScheduledNotificationAsync: cancel,
+      scheduleNotificationAsync: schedule,
+      SchedulableTriggerInputTypes: { DATE: 'date' },
+    } as unknown as Parameters<typeof syncUpcomingTaskNotifications>[1];
+    const fetchCandidates = jest.spyOn(taskApi, 'getNotificationCandidates').mockResolvedValue([
+      candidate({
+        task: { ...task, hasImage: true, title: '캡처한 이미지', description: '외부 노출 금지' },
+      }),
+    ]);
+    try {
+      Platform.OS = 'android';
+      await saveSession(getSession(), {
+        accessToken: 'synthetic',
+        expiresAt: '2099-01-01T00:00:00',
+        user: { id: 1, accountType: 'REGISTERED' },
+      } as import('@/types').TokenResponse);
+      const now = new Date('2026-08-11T08:00:00');
+      await syncUpcomingTaskNotifications(now, native);
+      expect(schedule).toHaveBeenCalledTimes(1);
+      expect(JSON.stringify(schedule.mock.calls).includes('외부 노출 금지')).toBe(false);
+      expect(cancel).toHaveBeenCalledWith('late');
+      await syncUpcomingTaskNotifications(now, native);
+      expect(schedule).toHaveBeenCalledTimes(1);
+    } finally {
+      fetchCandidates.mockRestore();
+      Platform.OS = initial;
+    }
   });
 });

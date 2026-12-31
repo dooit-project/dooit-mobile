@@ -1,23 +1,31 @@
-import { useAppToday } from '@/services/time/use-app-today';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useRouter } from 'expo-router';
 import { Keyboard, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppIcon, AppText, Button, Card, IconButton, InlineNotice } from '@/components/ui';
 import {
-  getQuickCaptureResultMessage,
-  useMoveTaskToToday,
-  useQuickCaptureTask,
-} from '@/features/tasks';
+  AppIcon,
+  AppText,
+  Button,
+  Card,
+  IconButton,
+  InlineNotice,
+  uiAuditProps,
+} from '@/components/ui';
+import { getQuickCaptureResultMessage } from '@/features/tasks';
+import { suggestSchedule, type QuickSchedule } from '@/features/tasks/quick-schedule';
 import { radii, sizes, spacing, useAppTheme, useMobileLayout } from '@/theme';
 import type { TaskQuickCaptureResponse } from '@/types';
-import { APP_TIME_ZONE, toApiLocalDate } from '@/utils';
+
+import { useQuickCaptureState } from './use-quick-capture-state';
 
 type QuickCaptureProps = {
   isExpanded: boolean;
   showCollapsedTrigger?: boolean;
   onExpandedChange: (isExpanded: boolean) => void;
+  onCreateIdea?: () => void;
+  onCreateSchedule?: () => void;
+  onConvert?: (schedule: QuickSchedule) => void;
   onCaptured?: (response: TaskQuickCaptureResponse) => void;
 };
 
@@ -25,6 +33,9 @@ export function QuickCapture({
   isExpanded,
   showCollapsedTrigger = true,
   onCaptured,
+  onCreateIdea,
+  onCreateSchedule,
+  onConvert,
   onExpandedChange,
 }: QuickCaptureProps) {
   const theme = useAppTheme();
@@ -32,232 +43,288 @@ export function QuickCapture({
   const insets = useSafeAreaInsets();
   const { screenPadding } = useMobileLayout();
   const containerInsets = {
-    paddingBottom: screenPadding + spacing[3],
+    paddingBottom: spacing[4],
     paddingLeft: Math.max(screenPadding, insets.left),
     paddingRight: Math.max(screenPadding, insets.right),
-    paddingTop: screenPadding,
+    paddingTop: spacing[2],
   };
   const inputRef = useRef<TextInput>(null);
-  const submittingRef = useRef(false);
-  const today = useAppToday();
-  const quickCapture = useQuickCaptureTask();
-  const moveToToday = useMoveTaskToToday();
-  const [title, setTitle] = useState('');
-  const [validationMessage, setValidationMessage] = useState<string | null>(null);
-  const [result, setResult] = useState<TaskQuickCaptureResponse | null>(null);
+  const composerRef = useRef<View>(null);
+  const {
+    today,
+    title,
+    error,
+    failure,
+    moveFailure,
+    result,
+    isBusy,
+    canSubmit,
+    isCapturing,
+    isMoving,
+    canOpenForm,
+    handleChange: changeTitle,
+    handleSubmit: submit,
+    closeComposer,
+    handleMoveToToday,
+    clearResult,
+  } = useQuickCaptureState({ isExpanded, onExpandedChange, onCaptured });
   const [isInputFocused, setIsInputFocused] = useState(false);
-  const isBusy = quickCapture.isPending || moveToToday.isPending;
-  const canSubmit = title.trim().length > 0 && !isBusy;
+  const errorId = useId();
+
+  useEffect(() => {
+    if (!failure || isBusy || !isExpanded) return;
+    const input = inputRef.current;
+    // Wait for the editable field to commit. A tab or account change unmounts it.
+    const frame = requestAnimationFrame(() => {
+      if (!input || input !== inputRef.current) return;
+      if (Platform.OS === 'web') {
+        const field = input as unknown as HTMLElement;
+        const composer = composerRef.current as unknown as HTMLElement | null;
+        if (!field.isConnected || field.closest('[inert], [aria-hidden="true"]')) return;
+        if (document.activeElement !== document.body && !composer?.contains(document.activeElement))
+          return;
+      }
+      input.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [failure, isBusy, isExpanded]);
+
+  const suggestion = onConvert ? suggestSchedule(title, today) : null;
+  const [suggestionFocused, setSuggestionFocused] = useState(false);
+  const openForm = (navigate: () => void) => {
+    if (!canOpenForm()) return;
+    setSuggestionFocused(false);
+    Keyboard.dismiss();
+    navigate();
+  };
 
   const handleChange = (value: string) => {
-    setTitle(value);
-    setValidationMessage(null);
-    setResult(null);
-    quickCapture.reset();
-    moveToToday.reset();
+    if (!changeTitle(value)) return;
+    setSuggestionFocused(false);
   };
 
   const handleSubmit = () => {
-    if (submittingRef.current || isBusy) return;
-    const normalizedTitle = title.trim();
-
-    if (!normalizedTitle) {
-      setValidationMessage('기록할 내용을 입력해 주세요.');
-      inputRef.current?.focus();
-      return;
-    }
-
-    submittingRef.current = true;
-    quickCapture.mutate(
-      {
-        text: normalizedTitle,
-        referenceDate: toApiLocalDate(),
-        timeZone: APP_TIME_ZONE,
-        requestedType: 'TODO',
-      },
-      {
-        onSuccess: (response) => {
-          setTitle('');
-          setResult(response);
-          onCaptured?.(response);
-          Keyboard.dismiss();
-        },
-        onSettled: () => {
-          submittingRef.current = false;
-        },
-      },
-    );
+    if (submit() === 'invalid') inputRef.current?.focus();
   };
 
   const openComposer = () => {
     onExpandedChange(true);
-    requestAnimationFrame(() => inputRef.current?.focus());
   };
-  const closeComposer = useCallback(() => {
-    if (submittingRef.current || quickCapture.isPending || moveToToday.isPending) return;
-    onExpandedChange(false);
-    setValidationMessage(null);
-    setResult(null);
-    moveToToday.reset();
-    Keyboard.dismiss();
-  }, [moveToToday, onExpandedChange, quickCapture.isPending]);
-
-  const handleMoveToToday = () => {
-    if (!result || isBusy || submittingRef.current) return;
-
-    submittingRef.current = true;
-    moveToToday.mutate(result.task.id, {
-      onSuccess: (task) =>
-        setResult((current) => (current?.task.id === task.id ? { ...current, task } : current)),
-      onSettled: () => {
-        submittingRef.current = false;
-      },
-    });
-  };
-
-  useEffect(() => {
-    if (isExpanded) {
-      requestAnimationFrame(() => inputRef.current?.focus());
-    }
-  }, [isExpanded]);
-
   useEffect(() => {
     if (Platform.OS !== 'web' || !isExpanded || isBusy) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
+      if (
+        event.key !== 'Escape' ||
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.keyCode === 229
+      )
+        return;
 
+      const container = composerRef.current as unknown as HTMLElement | null;
+      if (!container?.contains(event.target as Node)) return;
       event.preventDefault();
       closeComposer();
     };
 
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    document.addEventListener('keydown', handleKeyDown, true);
+    return () => document.removeEventListener('keydown', handleKeyDown, true);
   }, [closeComposer, isExpanded, isBusy]);
 
   return (
-    <View style={[styles.container, containerInsets]}>
+    <View ref={composerRef} style={[styles.container, containerInsets]}>
       {isExpanded ? (
-        <Card
-          style={[
-            styles.composerCard,
-            {
-              borderColor: theme.colors.borderStrong,
-              shadowColor: theme.colors.shadow,
-            },
-          ]}
-        >
-          <View style={styles.composerRow}>
-            <IconButton
-              accessibilityLabel="빠른 기록 닫기"
+        <>
+          {suggestion && onConvert ? (
+            <Pressable
+              {...uiAuditProps({
+                uiRow: 'schedule-suggestion',
+                uiAlign: 'text-block',
+                uiTouch: '44',
+              })}
+              accessibilityRole="button"
+              accessibilityLabel={suggestion.date + ' ' + suggestion.label + ', 일정으로 전환'}
+              accessibilityHint="저장하기 전에 제목과 시간을 수정할 수 있습니다."
               disabled={isBusy}
-              onPress={closeComposer}
-              style={styles.closeButton}
-            >
-              <AppIcon name="x" color={theme.colors.textSecondary} />
-            </IconButton>
-            <TextInput
-              ref={inputRef}
-              accessibilityLabel="빠르게 할 일 기록"
-              accessibilityHint="날짜가 있으면 할 일의 계획일로 저장합니다. 시각과 반복 표현은 지원하지 않습니다."
-              editable={!isBusy}
-              enterKeyHint="done"
-              maxLength={100}
-              onBlur={() => setIsInputFocused(false)}
-              onChangeText={handleChange}
-              onFocus={() => setIsInputFocused(true)}
-              onKeyPress={(event) => {
-                if (Platform.OS === 'web' && event.nativeEvent.key === 'Escape' && !isBusy) {
-                  closeComposer();
-                }
-              }}
-              onSubmitEditing={handleSubmit}
-              placeholder="할 일을 입력하세요"
-              placeholderTextColor={theme.colors.textMuted}
-              returnKeyType="done"
-              style={[
-                styles.input,
+              onFocus={() => setSuggestionFocused(true)}
+              onBlur={() => setSuggestionFocused(false)}
+              onPress={() => openForm(() => onConvert(suggestion))}
+              style={({ pressed }) => [
+                styles.suggestion,
                 {
-                  backgroundColor: isInputFocused
-                    ? theme.colors.surface
-                    : theme.colors.surfaceMuted,
-                  borderColor: validationMessage
-                    ? theme.colors.danger
-                    : isInputFocused
-                      ? theme.colors.primarySoft
-                      : theme.colors.border,
-                  borderWidth: 1,
-                  color: theme.colors.text,
+                  backgroundColor: pressed ? theme.colors.border : theme.colors.primarySoft,
+                  borderColor: suggestionFocused ? theme.colors.primary : 'transparent',
                 },
               ]}
-              value={title}
-            />
-            <Button
-              disabled={!canSubmit}
-              loading={quickCapture.isPending}
-              size="compact"
-              onPress={handleSubmit}
-              style={styles.submitButton}
             >
-              추가
-            </Button>
-          </View>
-
-          {validationMessage ? (
-            <AppText accessibilityLiveRegion="polite" tone="danger" variant="caption">
-              {validationMessage}
-            </AppText>
+              <AppIcon name="calendar" size="menu" color={theme.colors.textSecondary} />
+              <AppText
+                {...uiAuditProps({ uiText: 'block' })}
+                style={styles.suggestionTime}
+                variant="label"
+                weight="medium"
+              >
+                {suggestion.label}
+              </AppText>
+              <View style={styles.convertAction}>
+                <AppText tone="primary" variant="label" weight="bold" style={styles.convertLabel}>
+                  일정으로 전환
+                </AppText>
+                <AppIcon name="chevron-right" size="chevron" color={theme.colors.primary} />
+              </View>
+            </Pressable>
+          ) : onCreateSchedule && onCreateIdea && !result ? (
+            <View style={styles.typeActions}>
+              <Button
+                variant="ghost"
+                size="compact"
+                focusAppearance="ring"
+                accessibilityLabel="일정 추가"
+                disabled={isBusy}
+                leading={<AppIcon name="calendar" size="menu" color={theme.colors.textSecondary} />}
+                onPress={() => openForm(onCreateSchedule)}
+              >
+                일정
+              </Button>
+              <Button
+                variant="ghost"
+                size="compact"
+                focusAppearance="ring"
+                accessibilityLabel="아이디어 추가"
+                disabled={isBusy}
+                leading={<AppIcon name="idea" size="menu" color={theme.colors.textSecondary} />}
+                onPress={() => openForm(onCreateIdea)}
+              >
+                아이디어
+              </Button>
+            </View>
           ) : null}
+          <Card
+            style={[
+              styles.composerCard,
+              {
+                borderColor: theme.colors.borderStrong,
+                shadowColor: theme.colors.shadow,
+              },
+            ]}
+          >
+            <View style={styles.composerRow}>
+              <IconButton
+                accessibilityLabel="빠른 기록 닫기"
+                disabled={isBusy}
+                onPress={closeComposer}
+                style={styles.closeButton}
+              >
+                <AppIcon name="x" color={theme.colors.textSecondary} />
+              </IconButton>
+              <TextInput
+                {...uiAuditProps({ uiTouch: '44' })}
+                autoFocus
+                ref={inputRef}
+                accessibilityLabel="빠르게 할 일 기록"
+                accessibilityHint={
+                  error ??
+                  '날짜는 할 일의 계획일로 저장합니다. 시각·반복은 일정에서 직접 설정해 주세요.'
+                }
+                aria-invalid={error ? true : undefined}
+                {...(Platform.OS === 'web' && error ? { 'aria-describedby': errorId } : {})}
+                blurOnSubmit={false}
+                editable={!isBusy}
+                enterKeyHint="done"
+                maxLength={100}
+                onBlur={() => setIsInputFocused(false)}
+                onChangeText={handleChange}
+                onFocus={() => {
+                  setSuggestionFocused(false);
+                  setIsInputFocused(true);
+                }}
+                onSubmitEditing={handleSubmit}
+                placeholder="할 일을 입력하세요"
+                placeholderTextColor={theme.colors.textMuted}
+                returnKeyType="done"
+                style={[
+                  styles.input,
+                  {
+                    backgroundColor:
+                      error || isInputFocused ? theme.colors.surface : theme.colors.surfaceMuted,
+                    borderColor: error
+                      ? theme.colors.danger
+                      : isInputFocused
+                        ? theme.colors.primarySoft
+                        : theme.colors.border,
+                    borderWidth: 1,
+                    outlineColor: theme.colors.primary,
+                    outlineOffset: 2,
+                    outlineWidth: isInputFocused ? 2 : 0,
+                    color: theme.colors.text,
+                  },
+                ]}
+                value={title}
+              />
+              <Button
+                disabled={!canSubmit}
+                loading={isCapturing}
+                size="compact"
+                onPress={handleSubmit}
+                style={styles.submitButton}
+              >
+                추가
+              </Button>
+            </View>
 
-          {quickCapture.error ? (
-            <InlineNotice message={quickCapture.error.message} tone="danger" />
-          ) : null}
+            {error ? (
+              <View nativeID={errorId}>
+                <InlineNotice message={error} tone="danger" />
+              </View>
+            ) : null}
 
-          {result ? (
-            <InlineNotice
-              actionPosition="bottom"
-              message={getQuickCaptureResultMessage(result, today)}
-              title={result.task.title}
-              tone="success"
-              action={
-                <View style={styles.resultActions}>
-                  {result.task.status === 'INBOX' ? (
+            {result ? (
+              <InlineNotice
+                actionPosition="bottom"
+                message={getQuickCaptureResultMessage(result, today)}
+                title={result.task.title}
+                tone="success"
+                action={
+                  <View style={styles.resultActions}>
+                    {result.task.status === 'INBOX' ? (
+                      <Button
+                        disabled={isMoving}
+                        loading={isMoving}
+                        size="compact"
+                        variant="secondary"
+                        onPress={handleMoveToToday}
+                        style={styles.resultAction}
+                      >
+                        오늘로 옮기기
+                      </Button>
+                    ) : null}
                     <Button
-                      disabled={moveToToday.isPending}
-                      loading={moveToToday.isPending}
+                      disabled={isMoving}
                       size="compact"
-                      variant="secondary"
-                      onPress={handleMoveToToday}
+                      variant="ghost"
+                      onPress={() => {
+                        const taskId = result.task.id;
+                        clearResult();
+                        router.push({
+                          pathname: '/tasks/[taskId]',
+                          params: { taskId: String(taskId) },
+                        });
+                      }}
                       style={styles.resultAction}
                     >
-                      오늘로 옮기기
+                      내용 확인
                     </Button>
-                  ) : null}
-                  <Button
-                    disabled={moveToToday.isPending}
-                    size="compact"
-                    variant="ghost"
-                    onPress={() =>
-                      router.push({
-                        pathname: '/tasks/[taskId]',
-                        params: { taskId: String(result.task.id) },
-                      })
-                    }
-                    style={styles.resultAction}
-                  >
-                    내용 확인
-                  </Button>
-                </View>
-              }
-            />
-          ) : null}
-          {moveToToday.error ? (
-            <InlineNotice message={moveToToday.error.message} tone="danger" />
-          ) : null}
-        </Card>
+                  </View>
+                }
+              />
+            ) : null}
+            {moveFailure ? <InlineNotice message={moveFailure.message} tone="danger" /> : null}
+          </Card>
+        </>
       ) : showCollapsedTrigger ? (
         <Pressable
-          accessibilityHint="입력창을 열어 날짜와 시간을 해석한 기록을 추가합니다."
+          accessibilityHint="입력창을 열어 할 일을 기록합니다. 시각·반복은 일정에서 직접 설정해 주세요."
           accessibilityLabel="빠르게 기록 열기"
           accessibilityRole="button"
           accessibilityState={{ expanded: false }}
@@ -284,9 +351,31 @@ const styles = StyleSheet.create({
   container: {
     alignItems: 'flex-end',
     alignSelf: 'center',
+    gap: 10,
     maxWidth: sizes.contentMaxWidth,
     width: '100%',
   },
+  typeActions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
+    gap: spacing[1],
+  },
+  suggestion: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 2,
+    borderRadius: radii.lg,
+    minHeight: 48,
+    width: '100%',
+    paddingLeft: spacing[4],
+    paddingRight: spacing[2],
+    paddingVertical: spacing[1],
+    gap: spacing[3],
+  },
+  suggestionTime: { flex: 1, minWidth: 0, fontSize: 15 },
+  convertAction: { flexDirection: 'row', alignItems: 'center', maxWidth: '48%' },
+  convertLabel: { flexShrink: 1, fontSize: 15 },
   composerCard: {
     gap: spacing[1],
     paddingHorizontal: spacing[2],
@@ -311,7 +400,7 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     flex: 1,
     fontSize: 15,
-    minHeight: 40,
+    minHeight: 44,
     minWidth: 0,
     outlineColor: 'transparent',
     outlineWidth: 0,

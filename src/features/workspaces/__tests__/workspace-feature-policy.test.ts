@@ -5,9 +5,10 @@ import {
 } from '@/features/workspaces/workspace-feature-policy';
 
 describe('Workspace 기능 노출 정책', () => {
-  test('계약이 확정된 일정·D-Day·멤버 탭만 노출한다', () => {
+  test('계약이 확정된 일정·노트·D-Day·멤버 탭만 노출한다', () => {
     expect(getVisibleWorkspaceSections()).toEqual([
       { value: 'tasks', label: '일정' },
+      { value: 'notes', label: '노트' },
       { value: 'ddays', label: 'D-Day' },
       { value: 'members', label: '멤버' },
     ]);

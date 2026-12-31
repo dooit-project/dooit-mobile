@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { assertSession, getSession, isCurrentSession } from '@/services/api/auth-session';
 import { ddayQueryKeys } from '@/features/dday/dday-query-keys';
 import { goalJourneyQueryKeys } from '@/features/goals/goal-journey-query-keys';
 
@@ -16,12 +17,19 @@ type DeleteTaskVariables = {
 
 export function useDeleteTask() {
   const queryClient = useQueryClient();
+  const session = getSession();
 
   return useMutation({
-    mutationFn: ({ taskId, recurrenceScope }: DeleteTaskVariables) =>
-      taskApi.delete(taskId, recurrenceScope),
+    mutationFn: ({ taskId, recurrenceScope }: DeleteTaskVariables) => {
+      assertSession(session);
+      return taskApi.delete(taskId, recurrenceScope);
+    },
     onSuccess: (_result, { taskId }) => {
+      if (!isCurrentSession(session)) return;
       queryClient.removeQueries({ queryKey: taskQueryKeys.detail(taskId) });
+      queryClient.setQueryData<TaskResponse[]>(taskQueryKeys.inbox(), (tasks) =>
+        tasks?.filter((task) => task.id !== taskId),
+      );
       queryClient.setQueryData<TaskResponse[]>(taskQueryKeys.stale(), (tasks = []) =>
         tasks.filter((task) => task.id !== taskId),
       );

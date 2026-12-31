@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Linking, View } from 'react-native';
+import { inboxLink } from '@/features/today/inbox-capture';
 import { AppText, Button, InlineNotice } from '@/components/ui';
 import type { GoalPlanOccurrenceResponse, TaskResponse } from '@/types';
 import type { useTaskGoalOccurrences } from './use-task-goal-occurrence';
@@ -60,10 +61,37 @@ export function TaskPracticeContext({ task, query }: { task: TaskResponse; query
 
 export function TaskDescription({ task, query }: { task: TaskResponse; query: PracticeQuery }) {
   const [expanded, setExpanded] = useState(false);
+  const [failedLink, setFailedLink] = useState<string | null>(null);
   const { description } = task;
   if (!description) return null;
   const row = query.data;
   const original = <AppText tone="secondary">{description}</AppText>;
+  const link = inboxLink(description);
+  if (link && task.category !== '목표 계획') {
+    return (
+      <View>
+        <AppText selectable tone="secondary">
+          {description}
+        </AppText>
+        <Button
+          variant="ghost"
+          contentAlignment="start"
+          accessibilityRole="link"
+          onPress={() => {
+            setFailedLink(null);
+            void Linking.openURL(link.address).catch(() => setFailedLink(link.address));
+          }}
+        >
+          {link.host} 열기
+        </Button>
+        {failedLink === link.address ? (
+          <AppText tone="danger" accessibilityRole="alert">
+            링크를 열 수 없어요. 위 주소를 복사해 주세요.
+          </AppText>
+        ) : null}
+      </View>
+    );
+  }
   if (query.isError || !row || task.category !== '목표 계획' || !completedAsPlanned(task, row))
     return original;
 

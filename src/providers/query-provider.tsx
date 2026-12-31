@@ -3,6 +3,8 @@ import type { PropsWithChildren } from 'react';
 import { useEffect } from 'react';
 import { AppState, Platform } from 'react-native';
 
+import { subscribeSessionChange } from '@/services/api/auth-session';
+
 import { shouldRetryQuery } from './query-retry';
 
 const isServerRendering = Platform.OS === 'web' && typeof window === 'undefined';
@@ -23,6 +25,15 @@ export const queryClient = new QueryClient({
 });
 
 export function QueryProvider({ children }: PropsWithChildren) {
+  useEffect(
+    () =>
+      subscribeSessionChange(() => {
+        // Reset active observers too. Removing cached entries alone leaves their previous result rendered.
+        for (const query of queryClient.getQueryCache().getAll()) query.reset();
+        queryClient.clear();
+      }),
+    [],
+  );
   useEffect(() => {
     if (Platform.OS === 'web') {
       return;

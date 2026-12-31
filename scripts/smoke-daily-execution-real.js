@@ -96,9 +96,23 @@ async function main() {
       headers: { 'Idempotency-Key': randomUUID() },
     });
     assert(session?.accessToken, 'guest access token missing');
-    assert(session?.refreshToken, 'guest refresh token missing');
+    const guestId = session.user?.id;
+    assert(
+      Number.isSafeInteger(guestId) && session.user?.accountType === 'GUEST',
+      'guest identity missing',
+    );
+    const renewed = await request('/api/v1/auth/guest/refresh', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${session.accessToken}` },
+    });
+    assert(renewed?.accessToken, 'renewed guest access token missing');
+    assert(
+      renewed.user?.id === guestId && renewed.user?.accountType === 'GUEST',
+      'renewed guest identity mismatch',
+    );
+    session = renewed;
     const headers = { Authorization: `Bearer ${session.accessToken}` };
-    console.log('✓ isolated guest session issued');
+    console.log('✓ isolated guest session issued and renewed for the same user');
 
     const quickHalfHour = await request('/api/v1/tasks/quick-capture', {
       method: 'POST',
@@ -270,4 +284,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { assertCategorySummary, assertDailyPlanSummary };
+module.exports = { assertCategorySummary, assertDailyPlanSummary, main };

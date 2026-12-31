@@ -19,6 +19,7 @@ import {
   TabBarIcon,
   TabBarLabel,
 } from '@/components/navigation';
+import { TabScene } from '@/components/navigation/tab-scene';
 import { sizes, spacing, typography, useAppTheme } from '@/theme';
 
 export default function TabLayout() {
@@ -47,6 +48,9 @@ export default function TabLayout() {
     <View style={styles.container}>
       <PlannerHeader ref={menuTriggerRef} onMenuPress={() => setMenuOpen(true)} />
       <Tabs
+        screenLayout={
+          Platform.OS === 'web' ? ({ children }) => <TabScene>{children}</TabScene> : undefined
+        }
         screenOptions={{
           headerShown: false,
           tabBarActiveTintColor: theme.colors.primary,

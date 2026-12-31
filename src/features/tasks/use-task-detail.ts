@@ -10,6 +10,8 @@ export function useTaskDetail(taskId: number | null) {
   return useQuery({
     queryKey: taskId ? taskQueryKeys.detail(taskId) : taskQueryKeys.all,
     queryFn: ({ signal }) => taskApi.get(taskId ?? 0, signal),
+    refetchOnMount: (query) => (query.state.data?.hasImage ? 'always' : true),
+    refetchOnWindowFocus: (query) => (query.state.data?.hasImage ? 'always' : true),
     enabled: canFetch && taskId !== null,
   });
 }
