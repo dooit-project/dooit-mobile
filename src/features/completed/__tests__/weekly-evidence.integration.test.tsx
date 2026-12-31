@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import { AppText, Button } from '@/components/ui';
+import { ddayApi } from '@/features/dday/dday-api';
 import { goalApi } from '@/features/goals/goal-api';
 import { goalOccurrenceApi } from '@/features/goals/goal-occurrence-api';
 import { readPlanGoalPreferences } from '@/features/goals/plan-goal-preferences';
@@ -10,12 +11,15 @@ import type { GoalResponse, GoalPlanOccurrenceResponse, TaskResponse } from '@/t
 import { WeeklyEvidenceOverview } from '../weekly-evidence-overview';
 
 let mockOwner = 1;
+let mockGoal: string | string[] | undefined;
+const mockSetParams = jest.fn();
 jest.mock('@/features/auth', () => ({
   useAuthState: () => ({ status: 'registered', user: { id: mockOwner } }),
 }));
 jest.mock('expo-router', () => ({
   useFocusEffect: () => {},
-  useRouter: () => ({ push: jest.fn() }),
+  useLocalSearchParams: () => ({ goal: mockGoal }),
+  useRouter: () => ({ push: jest.fn(), setParams: mockSetParams }),
 }));
 jest.mock('@/features/goals/plan-goal-preferences', () => ({ readPlanGoalPreferences: jest.fn() }));
 jest.mock('@/features/tasks', () => ({
@@ -73,6 +77,7 @@ async function mount() {
 }
 beforeEach(() => {
   mockOwner = 1;
+  mockGoal = undefined;
   client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity } } });
   client.setQueryData(['auth', 'me'], { id: mockOwner });
   jest
@@ -116,6 +121,104 @@ it('does not call unresolved practice ordinary and keeps the same ID in two name
   expect(colors()).toEqual(expect.arrayContaining(['#887DA1', '#3B82F6']));
   expect(goalApi.list).not.toHaveBeenCalled();
   expect(goalOccurrenceApi.forTask).toHaveBeenCalledTimes(2);
+});
+
+it('filters by the stored goal, keeps its snapshot, and clears without rereading the week', async () => {
+  jest
+    .mocked(taskApi.getDone)
+    .mockImplementation(async (date) =>
+      date === day
+        ? [
+            book,
+            { ...book, id: 2, title: '산책하기', ddayGoalId: 7, ddayGoalTitle: '기존 목표' },
+            { ...book, id: 3, title: '청소하기' },
+          ]
+        : [],
+    );
+  jest
+    .mocked(goalOccurrenceApi.forTask)
+    .mockImplementation(async (id) => (id === 1 ? occurrence : null));
+  await mount();
+  const buttons = () => screen.root.findAllByType(Button);
+  const filters = buttons().filter((n) => n.props.children === '이 목표만 보기');
+  expect(filters).toHaveLength(2);
+  act(() => filters[0].props.onPress());
+  expect(mockSetParams).toHaveBeenCalledWith({ goal: 'goal:7' });
+  mockGoal = 'goal:7';
+  await act(async () => screen.update(tree()));
+  expect(copy()).toEqual(expect.arrayContaining(['매일 책 읽기', '책 한 쪽', '작은 행동']));
+  expect(copy()).not.toContain('산책하기');
+  expect(copy()).not.toContain('청소하기');
+  mockGoal = 'dday:7';
+  await act(async () => screen.update(tree()));
+  expect(copy()).toContain('산책하기');
+  expect(copy()).not.toContain('책 한 쪽');
+  act(() =>
+    buttons()
+      .find((n) => n.props.children === '전체 기록 보기')!
+      .props.onPress(),
+  );
+  expect(mockSetParams).toHaveBeenLastCalledWith({ goal: undefined });
+  mockGoal = undefined;
+  await act(async () => screen.update(tree()));
+  expect(copy()).toEqual(expect.arrayContaining(['책 한 쪽', '산책하기', '청소하기']));
+  expect(taskApi.getDone).toHaveBeenCalledTimes(7);
+  expect(goalOccurrenceApi.forTask).toHaveBeenCalledTimes(3);
+  expect(goalApi.list).not.toHaveBeenCalled();
+});
+
+it('distinguishes a missing filter from an empty week and scopes the title to the account', async () => {
+  mockGoal = 'goal:7';
+  jest.mocked(taskApi.getDone).mockResolvedValue([]);
+  await mount();
+  expect(copy()).toContain('일회 목표');
+  mockOwner = 2;
+  client.setQueryData(['auth', 'me'], { id: mockOwner });
+  jest.mocked(goalApi.list).mockResolvedValue([]);
+  await act(async () => screen.update(tree()));
+  await flush();
+  await flush();
+  expect(copy()).not.toContain('일회 목표');
+  expect(copy()).toContain('목표가 없거나 사용할 수 없어요. 전체 기록을 확인해 주세요.');
+});
+
+it('only loads legacy metadata for a selected D-Day without matching records', async () => {
+  mockGoal = 'dday:7';
+  jest
+    .spyOn(ddayApi, 'list')
+    .mockResolvedValue([
+      { id: 7, title: '기존 목표', daysLeft: 1, targetDate: '2026-12-27', createdAt: null },
+    ]);
+  await mount();
+  await flush();
+  expect(copy()).toContain('기존 목표');
+  expect(copy()).not.toContain(book.title);
+  expect(goalApi.list).not.toHaveBeenCalled();
+});
+
+it('never falls back to all records for malformed or repeated filter parameters', async () => {
+  mockGoal = ['goal:7', 'dday:7'];
+  await mount();
+  expect(copy()).toContain('목표를 찾을 수 없어요');
+  expect(copy()).not.toContain(book.title);
+  expect(goalOccurrenceApi.forTask).not.toHaveBeenCalled();
+});
+
+it('offers retry instead of reporting an empty goal when a lookup fails', async () => {
+  mockGoal = 'goal:7';
+  jest
+    .mocked(goalOccurrenceApi.forTask)
+    .mockRejectedValueOnce(new Error('offline'))
+    .mockResolvedValue(occurrence);
+  await mount();
+  expect(copy()).not.toContain(book.title);
+  expect(goalApi.list).not.toHaveBeenCalled();
+  const retry = screen.root
+    .findAllByType(Button)
+    .find((n) => n.props.children === '실천 기록 다시 확인')!;
+  act(() => retry.props.onPress());
+  await flush();
+  expect(copy()).toContain('책 한 쪽');
 });
 
 it('keeps stale account data out while a goal list and a preference read finish late', async () => {

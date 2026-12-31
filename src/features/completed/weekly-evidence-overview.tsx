@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -18,10 +18,13 @@ import { env } from '@/config/env';
 import { useAuthState } from '@/features/auth';
 import { getWeekDates } from '@/features/calendar/calendar-date';
 import { getDdayGoalFallbackColor, useDdayGoalColors } from '@/features/dday';
+import { ddayApi } from '@/features/dday/dday-api';
+import { ddayQueryKeys } from '@/features/dday/dday-query-keys';
 import { goalApi } from '@/features/goals/goal-api';
 import { goalQueryKeys } from '@/features/goals/goal-query-keys';
 import { projectGoalPractice } from '@/features/goals/goal-practice-projection';
-import { readPlanGoalPreferences } from '@/features/goals/plan-goal-preferences';
+import { parsePlanGoalKey } from '@/features/goals/plan-goal-navigation';
+import { type PlanGoalKey, readPlanGoalPreferences } from '@/features/goals/plan-goal-preferences';
 import { useTaskGoalOccurrences } from '@/features/goals/use-task-goal-occurrence';
 import { getUserFacingApiErrorMessage } from '@/services/api';
 import { useAppToday } from '@/services/time/use-app-today';
@@ -35,6 +38,8 @@ import {
   getCompletedEvidence,
 } from './completed-evidence';
 import { useCompletedWeek } from './use-completed-week';
+import { filterEvidenceByGoal } from './filter-evidence-by-goal';
+import { formatReviewWeek } from './format-review-week';
 
 const RECORD_BATCH_SIZE = 20;
 const MAX_CONCURRENT_LOOKUPS = 6;
@@ -50,8 +55,11 @@ export function WeeklyEvidenceOverview() {
 
 function MemberWeek({ scope }: { scope: string }) {
   const router = useRouter();
+  const { goal } = useLocalSearchParams<{ goal?: string | string[] }>();
+  const selectedGoal = parsePlanGoalKey(goal);
   const theme = useAppTheme();
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
+  const [dateWidth, setDateWidth] = useState(0);
   const today = useAppToday();
   const [browsedDate, setBrowsedDate] = useState<string | null>(null);
   const [currentWeekFocused, setCurrentWeekFocused] = useState(false);
@@ -68,18 +76,6 @@ function MemberWeek({ scope }: { scope: string }) {
       setBrowsedDate(nextWeek.includes(today) ? null : next);
     }
   };
-  const rangeOptions: Intl.DateTimeFormatOptions = {
-    ...(start.slice(0, 4) !== today.slice(0, 4) || end.slice(0, 4) !== today.slice(0, 4)
-      ? { year: 'numeric' }
-      : {}),
-    month: 'numeric',
-    day: 'numeric',
-  };
-  const startLabel = formatDateLabel(start, rangeOptions);
-  const endLabel = formatDateLabel(end, rangeOptions);
-  const compactYearRange = width <= 360 && 'year' in rangeOptions;
-  const compactDate = (date: string, withYear: boolean) =>
-    `${withYear ? `${date.slice(2, 4)}.` : ''}${Number(date.slice(5, 7))}.${Number(date.slice(8, 10))}`;
   const isEmpty = !week.isPending && !week.error && records.length === 0;
 
   return (
@@ -103,18 +99,22 @@ function MemberWeek({ scope }: { scope: string }) {
               <AppIcon name="chevron-left" color={theme.colors.textSecondary} />
             </View>
           </IconButton>
-          <AppText
-            {...uiAuditProps({ uiText: 'block' })}
-            accessibilityLabel={`${formatDateLabel(start, { dateStyle: 'full' })}부터 ${formatDateLabel(end, { dateStyle: 'full' })}까지`}
-            variant={compactYearRange ? 'caption' : width <= 360 ? 'label' : 'body'}
-            weight="semibold"
-            align="center"
-            style={styles.rangeLabel}
+          <View
+            style={styles.dateSlot}
+            onLayout={(event) => setDateWidth(event.nativeEvent.layout.width)}
           >
-            {width <= 360
-              ? `${compactDate(start, compactYearRange)}${compactYearRange ? '–' : ' – '}${compactDate(end, compactYearRange)}`
-              : `${startLabel} – ${endLabel}`}
-          </AppText>
+            <AppText
+              {...uiAuditProps({ uiText: 'block' })}
+              accessibilityLabel={`${formatDateLabel(start, { dateStyle: 'full' })}부터 ${formatDateLabel(end, { dateStyle: 'full' })}까지`}
+              variant="label"
+              weight="semibold"
+              align="center"
+              numberOfLines={1}
+              adjustsFontSizeToFit
+            >
+              {formatReviewWeek(start, end, today, dateWidth / fontScale)}
+            </AppText>
+          </View>
           <IconButton
             accessibilityLabel="다음 주 기록 보기"
             disabled={isCurrentWeek}
@@ -157,7 +157,23 @@ function MemberWeek({ scope }: { scope: string }) {
         </Pressable>
       </View>
 
-      {week.isPending ? (
+      {goal !== undefined ? (
+        <View style={styles.filterBar}>
+          <AppText variant="sectionTitle" weight="bold" style={styles.rangeLabel}>
+            {selectedGoal ? '목표별 기록' : '목표를 찾을 수 없어요'}
+          </AppText>
+          <Button
+            variant="ghost"
+            size="compact"
+            onPress={() => router.setParams({ goal: undefined })}
+          >
+            전체 기록 보기
+          </Button>
+        </View>
+      ) : null}
+      {goal !== undefined && !selectedGoal ? (
+        <InlineNotice message="목표가 없거나 사용할 수 없어요. 전체 기록을 확인해 주세요." />
+      ) : week.isPending ? (
         <ListSkeleton accessibilityLabel="주간 완료 기록을 불러오는 중" />
       ) : week.error ? (
         <InlineNotice
@@ -172,11 +188,15 @@ function MemberWeek({ scope }: { scope: string }) {
         />
       ) : records.length ? (
         <View style={styles.evidence}>
-          <AppText accessibilityRole="header" variant="sectionTitle" weight="bold">
-            {isCurrentWeek ? '이번 주' : '이 주'}에 남긴 기록
-          </AppText>
-          <EvidenceList key={start} records={records} scope={scope} />
+          {!selectedGoal ? (
+            <AppText accessibilityRole="header" variant="sectionTitle" weight="bold">
+              {isCurrentWeek ? '이번 주' : '이 주'}에 남긴 기록
+            </AppText>
+          ) : null}
+          <EvidenceList key={start} records={records} scope={scope} selectedGoal={selectedGoal} />
         </View>
+      ) : selectedGoal ? (
+        <EmptyGoalWeek goal={selectedGoal} scope={scope} />
       ) : (
         <View style={styles.emptyArea}>
           <EmptyState
@@ -191,6 +211,33 @@ function MemberWeek({ scope }: { scope: string }) {
         </View>
       )}
     </Screen>
+  );
+}
+
+// Only look up a current title when no historical group can supply one.
+function EmptyGoalWeek({ goal, scope }: { goal: PlanGoalKey; scope: string }) {
+  const id = Number(goal.slice(5));
+  const legacy = goal.startsWith('dday:');
+  const title = useQuery({
+    queryKey: [...(legacy ? ddayQueryKeys.list() : goalQueryKeys.list()), scope],
+    queryFn: async ({ signal }) => (legacy ? ddayApi.list(signal) : goalApi.list(signal)),
+    select: (rows) => rows.find((row) => row.id === id)?.title,
+  });
+  if (title.isPending) return <ListSkeleton accessibilityLabel="목표를 확인하는 중" />;
+  if (title.isError) {
+    return (
+      <Button variant="ghost" onPress={() => void title.refetch()}>
+        목표 이름 다시 확인
+      </Button>
+    );
+  }
+  if (!title.data)
+    return <InlineNotice message="목표가 없거나 사용할 수 없어요. 전체 기록을 확인해 주세요." />;
+  return (
+    <EmptyState
+      title={title.data}
+      description="이 주에 완료한 기록이 없어요. 다른 주의 기록이나 전체 기록을 살펴볼 수 있어요."
+    />
   );
 }
 
@@ -219,9 +266,11 @@ function useEvidenceMetadata(scope: string, needsTitles: boolean) {
 function EvidenceList({
   records,
   scope,
+  selectedGoal,
 }: {
   records: ReturnType<typeof completedRecords>;
   scope: string;
+  selectedGoal: PlanGoalKey | null;
 }) {
   const theme = useAppTheme();
   const queries = useTaskGoalOccurrences(
@@ -239,7 +288,10 @@ function EvidenceList({
     return row ? row.goalId != null && !row.snapshotGoalTitle?.trim() : task.linkedGoalId != null;
   });
   const { goals, preferences } = useEvidenceMetadata(scope, needsTitles);
-  const groups = getCompletedEvidence(records, lookups, goals.data ?? []);
+  const groups = filterEvidenceByGoal(
+    getCompletedEvidence(records, lookups, goals.data ?? []),
+    selectedGoal,
+  );
   const colors = useDdayGoalColors(
     groups.flatMap(({ key }) => (key?.startsWith('dday:') ? [Number(key.slice(5))] : [])),
   );
@@ -248,7 +300,7 @@ function EvidenceList({
     return <ListSkeleton accessibilityLabel="실천 기록을 확인하는 중" />;
   return (
     <>
-      {needsTitles && goals.isError ? (
+      {needsTitles && goals.isError && groups.length ? (
         <Button variant="ghost" size="compact" onPress={() => void goals.refetch()}>
           목표 이름 다시 확인
         </Button>
@@ -262,6 +314,9 @@ function EvidenceList({
           실천 기록 다시 확인
         </Button>
       ) : null}
+      {selectedGoal && !groups.length && !failed.length ? (
+        <EmptyGoalWeek goal={selectedGoal} scope={scope} />
+      ) : null}
       {groups.map((group) => {
         const key = group.key;
         const color =
@@ -269,13 +324,28 @@ function EvidenceList({
             ? theme.colors.textMuted
             : ((key.startsWith('goal:') ? preferences.data?.colors[key] : colors[key.slice(5)]) ??
               getDdayGoalFallbackColor(Number(key.slice(5))));
-        return <EvidenceGroup key={key ?? 'unlinked'} group={group} color={color} />;
+        return (
+          <EvidenceGroup
+            key={key ?? 'unlinked'}
+            group={group}
+            color={color}
+            filtered={!!selectedGoal}
+          />
+        );
       })}
     </>
   );
 }
 
-function EvidenceGroup({ group, color }: { group: CompletedEvidenceGroup; color: string }) {
+function EvidenceGroup({
+  group,
+  color,
+  filtered,
+}: {
+  group: CompletedEvidenceGroup;
+  color: string;
+  filtered: boolean;
+}) {
   const router = useRouter();
   const theme = useAppTheme();
   const [visibleCount, setVisibleCount] = useState(RECORD_BATCH_SIZE);
@@ -295,6 +365,16 @@ function EvidenceGroup({ group, color }: { group: CompletedEvidenceGroup; color:
             완료 기록 {group.records.length}개 · {group.activeDays}일
           </AppText>
         </View>
+        {!filtered && group.key && group.key !== 'unresolved' ? (
+          <Button
+            variant="ghost"
+            size="compact"
+            accessibilityLabel={`${group.title} 목표 기록만 보기`}
+            onPress={() => router.setParams({ goal: group.key })}
+          >
+            이 목표만 보기
+          </Button>
+        ) : null}
       </View>
       <View style={styles.records}>
         {visible.map(({ task, date, occurrence }) => {
@@ -369,6 +449,7 @@ const styles = StyleSheet.create({
     columnGap: 2,
   },
   rangeLabel: { flexShrink: 1 },
+  dateSlot: { flex: 1, minWidth: 0 },
   arrow: { backgroundColor: 'transparent' },
   currentWeek: { width: 54, minHeight: 44, alignItems: 'flex-end', justifyContent: 'center' },
   narrowCurrentWeek: { width: 56 },
@@ -382,6 +463,12 @@ const styles = StyleSheet.create({
   },
   narrowCurrentWeekOutline: { paddingHorizontal: 6 },
   evidence: { gap: spacing[4] },
+  filterBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing[2],
+  },
   group: { gap: spacing[2] },
   groupHeading: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing[3] },
   dot: { height: 10, width: 10, borderRadius: 5, marginTop: 8 },
